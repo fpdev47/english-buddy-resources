@@ -772,16 +772,40 @@
           ${s.story ? `${glossary(x) ? `<p class="gloss-hint">${esc(t("glossHint"))}</p>` : ""}<div class="story glossable" lang="en">${storyHTML(x, si)}</div>` : ""}
           ${!s.story && si === 0 && glossary(x) ? `<p class="gloss-hint">${esc(t("glossHint"))}</p>` : ""}
           <div class="qs${glossary(x) ? " glossable" : ""}">${s.items.map((_, ii) => questionHTML(x, si, ii)).join("")}</div>
-        </section>`).join("")}`;
+        </section>`).join("")}
+      ${speakingHTML(x)}`;
+  }
+
+  // ——— Speaking (optional per topic): questions to answer out loud, with model answers behind «Help».
+  // It's the last section on the page but doesn't count in the score ———
+  function speakingHTML(x) {
+    const sp = x.speaking;
+    if (!sp || !sp.items || !sp.items.length) return "";
+    const L = isEN() ? { help: "Help: model answers", hint: "Tip", n: (k) => `${k} questions` } : { help: "Ayuda: respuestas modelo", hint: "Pista", n: (k) => `${k} preguntas` };
+    return `
+      <section class="ex-section sp-section" id="sec-${x.sections.length}">
+        <h3>${esc(pickLang(sp.title))} <span class="sec-count">${esc(L.n(sp.items.length))}</span></h3>
+        <p class="ex-instr">${esc(pickLang(sp.instructions))}</p>
+        <ol class="sp-list">${sp.items.map((it, i) => `
+          <li class="sp-q">
+            <div class="sp-top"><span class="sp-n">${i + 1}</span><p class="sp-text" lang="en">${sayWords(it.q)}</p>
+              <button type="button" class="q-say sp-say" data-say="${esc(it.q)}" aria-label="${esc(t("listenSentence"))}">${ICONS.speaker}</button></div>
+            ${it.hint ? `<p class="sp-hint"><b>${esc(L.hint)}:</b> ${esc(pickLang(it.hint))}</p>` : ""}
+            <details class="sp-help"><summary>${esc(L.help)}</summary>
+              <ul>${it.a.map((a) => `<li lang="en">${sayWords(a)}<button type="button" class="q-say sp-say sm" data-say="${esc(a)}" aria-label="${esc(t("listenSentence"))}">${ICONS.speaker}</button></li>`).join("")}</ul>
+            </details>
+          </li>`).join("")}</ol>
+      </section>`;
   }
 
   // ——— Section menu (sticky, under the score): jump to a section; the one on screen is highlighted ———
   function secNavHTML(x) {
-    if (x.sections.length < 2) return "";
+    const sp = x.speaking && x.speaking.items && x.speaking.items.length;
+    if (x.sections.length + (sp ? 1 : 0) < 2) return "";
     return `<nav class="sec-nav" aria-label="${esc(t("sections"))}">${x.sections.map((_, si) => {
       const c = chipCount(x, si), title = secTitle(x, si);
       return `<button type="button" class="sec-chip${c.done ? " done" : ""}" data-sec="${si}" title="${esc(title)}"><span class="sec-n">${si + 1}</span><span class="sec-t">${esc(title)}</span><small>${c.text}</small></button>`;
-    }).join("")}</nav>`;
+    }).join("")}${sp ? `<button type="button" class="sec-chip sp-chip" data-sec="${x.sections.length}" title="Speaking"><span class="sec-n">${x.sections.length + 1}</span><span class="sec-t">Speaking</span><small>${sp}</small></button>` : ""}</nav>`;
   }
   // Where the sticky bar ends once it's stuck (the sections scroll under it)
   function stickyBottom() {
