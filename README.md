@@ -234,10 +234,13 @@ El botón de las cuatro esquinas (junto a PDF) pone la pizarra en pantalla compl
 ## Canciones (#canciones)
 
 - Lista de canciones en `data/songs.js` (video oficial de YouTube, duración, nivel, enfoque y guía para clase). Ejercicios de gramática en `data/exercises-songs.js`.
-- **Letra sincronizada automática:** la página la pide a LRCLIB (lrclib.net) en el navegador de quien abre la canción y elige la versión con la duración más parecida al video. No se guarda en el repositorio. Si va adelantada o atrasada: «Más» → «Ajustar tiempo».
+- **Letra sincronizada automática:** la página la pide a LRCLIB (lrclib.net) en el navegador de quien abre la canción. No se guarda en el repositorio.
+- **Sin desfase:** cada canción suena con su audio oficial (canal «Topic» / «Official Audio», misma duración que el disco). De las versiones de LRCLIB con esa duración se elige la que más coincide con las demás (consenso). El videoclip queda como enlace. «Más» → «Ajustar tiempo» solo para casos raros.
+- **«Seguir la canción»** (interruptor): sí = se marca la línea que suena y la letra avanza; no = la letra queda quieta.
+- **Cada estudiante guarda lo suyo:** notas, ajustes, preferencias y resultados de «Practicar con la letra» se guardan en su sesión (`state.songs` y `state.songPrefs`, que se sincronizan con la nube cuando Supabase está activo). Las respuestas cuentan en su actividad del día y su racha.
 - La línea que suena se marca y las palabras se pintan mientras se cantan. Tocar una línea la reproduce.
 - Hover (o toque) en una palabra: traducción de la palabra y de la línea completa (MyMemory), nota del profesor, reproducir la línea, mostrar la traducción bajo la línea y agregar nota. «Traducción» muestra todas las líneas traducidas.
 - Notas: selecciona palabras → tipo de nota → escribe. «Exportar / Importar cuaderno» pasa notas (y letra) a otra persona.
 - «Practicar con la letra»: completar mientras escuchas, ¿qué línea escuchaste?, ordenar la línea y ¿qué significa? Se generan con la letra; «Nueva ronda» cambia las preguntas.
 - Reproductor: línea anterior / play / siguiente, velocidad, pausa por línea, repetir línea y seguir la letra. Teclas: Espacio, ← →, ↑ ↓, P, R.
-- Para agregar una canción: un objeto más en `data/songs.js` (`yt` y `dur` del video; `lrc` si el nombre en LRCLIB es distinto).
+- Para agregar una canción: un objeto más en `data/songs.js` (`yt` = audio oficial y `dur` su duración; `video` = videoclip; `lrc` si el nombre en LRCLIB es distinto).

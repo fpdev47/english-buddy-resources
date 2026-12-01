@@ -1538,3 +1538,60 @@ html.sg-open .bw-fab { bottom: 130px; }
 .sg-g-line { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--text); font-size: 13.5px; }
 .sg-g-line small { display: block; font-weight: 700; color: var(--muted); font-size: 11.5px; margin-bottom: 2px; }
 @media (max-width: 720px) { .sg-acts { display: none; } .sg-row.on .sg-acts { display: flex; opacity: 1; } }
+/* «Follow the song» switch */
+.sg-switch { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 700 14px var(--font-body); cursor: pointer; }
+.sg-sw { position: relative; width: 38px; height: 22px; border-radius: 999px; background: var(--muted-2); transition: background .2s; flex: none; }
+.sg-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .2s; }
+.sg-switch[aria-checked="true"] { border-color: var(--brand); background: var(--tag-bg); color: var(--brand-ink); }
+.sg-switch[aria-checked="true"] .sg-sw { background: var(--brand); }
+.sg-switch[aria-checked="true"] .sg-sw::after { transform: translateX(16px); }
+:root[data-theme="dark"] .sg-switch[aria-checked="true"] .sg-sw::after { background: var(--teal-900); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sg-switch[aria-checked="true"] .sg-sw::after { background: var(--teal-900); } }
+.sg-vlink { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--brand); font-weight: 700; font-size: 14px; text-decoration: none; }
+.sg-vlink svg { width: 15px; height: 15px; } .sg-vlink svg path { fill: currentColor; }
+@media (hover: hover) { .sg-vlink:hover { text-decoration: underline; } }
+@media (max-width: 720px) {
+  .sg-opts2 { width: 100%; }
+  .sg-switch { flex: 1; justify-content: flex-start; }
+}
+/* Phone: the Drive card puts its button under the text, so the title gets the full width */
+@media (max-width: 560px) {
+  .home-drive { display: grid; grid-template-columns: auto 1fr; align-items: center; row-gap: 12px; }
+  .home-drive .home-drive-btn { grid-column: 1 / -1; justify-self: stretch; justify-content: center; padding: 11px 16px; font-size: 14px; }
+}
+/* Phone, Practice: «All topics» shrinks to its icon so the current topic fits in one row */
+@media (max-width: 560px) {
+  .topics:has(.all-topics) { overflow: visible; }
+  .topics:has(.all-topics) .all-topics { flex: none; padding: 6px; }
+  .topics:has(.all-topics) .all-topics > :not(.topic-icon) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .topics:has(.all-topics) .topic:not(.all-topics) { flex: 1 1 auto; min-width: 0; }
+  .topics:has(.all-topics) .topic:not(.all-topics) > :not(.topic-icon) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 560px) {
+  .topics:has(.all-topics) .topic:not(.all-topics) .topic-text { display: grid; min-width: 0; }
+  .topics:has(.all-topics) .topic:not(.all-topics) .topic-text strong, .topics:has(.all-topics) .topic:not(.all-topics) .topic-text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 560px) {
+  .sg-grid { gap: 10px; }
+  .sg-card { grid-template-columns: 128px minmax(0, 1fr); align-items: stretch; border-radius: 16px; }
+  .sg-thumb { aspect-ratio: auto; min-height: 100%; }
+  .sg-play-ico { width: 32px; height: 32px; right: 8px; bottom: 8px; }
+  .sg-play-ico svg { width: 15px; height: 15px; }
+  .sg-card-txt { padding: 10px 12px; gap: 2px; }
+  .sg-card-txt strong { font-size: 16px; }
+  .sg-artist, .sg-focus { font-size: 12.5px; }
+  .sg-focus { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+.sg-views .l-short, .sg-bl { display: none; }
+@media (max-width: 720px) {
+  .sg-views .l-long { display: none; } .sg-views .l-short { display: inline; }
+  .sg-views button { min-height: 36px; padding: 6px 8px; }
+  .sg-bar2 { gap: 6px; padding: 6px 0; margin: 14px 0 10px; }
+  .sg-switch, .sg-tool { min-height: 36px; }
+  .sg-player .sg-side-btns { justify-content: stretch; gap: 6px; }
+  .sg-player .sg-side-btns button { width: auto; flex: 1; height: 34px; border-radius: 999px; gap: 6px; padding: 0 10px; display: inline-flex; justify-content: center; align-items: center; font: 600 12.5px var(--font-body); }
+  .sg-player .sg-side-btns .sg-rate { flex: 0 0 56px; }
+  .sg-player .sg-side-btns svg { width: 16px; height: 16px; }
+  .sg-bl { display: inline; white-space: nowrap; }
+}
+.sg-opts2[hidden] { display: none; }

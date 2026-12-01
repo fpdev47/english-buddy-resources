@@ -2,14 +2,17 @@
   Canciones (pestaña «Songs», #canciones). Cada canción usa el video oficial de YouTube.
 
   La letra sincronizada NO está en este repositorio: la página la pide a LRCLIB (lrclib.net,
-  base de datos pública de letras sincronizadas) en el navegador de quien abre la canción, y elige
-  la versión cuya duración se parece más a la del video (dur, en segundos). Si el tiempo no calza,
-  «Ajustar tiempo» la adelanta o la atrasa. También se puede pegar una letra propia.
+  base de datos pública de letras sincronizadas) en el navegador de quien abre la canción. Toma las
+  versiones con la misma duración que el audio y elige la que más coincide con las demás (consenso),
+  así una versión mal sincronizada no gana. «Ajustar tiempo» queda para casos raros.
   Las traducciones al pasar el mouse vienen de MyMemory (api.mymemory.translated.net); las notas
   del profesor tienen prioridad.
 
   Campos:
-    id, title, artist, year, yt (id del video), dur (duración del video en s), level
+    id, title, artist, year, level
+    yt     = audio oficial en YouTube (canal «Topic» o «Official Audio»): su duración es la del disco,
+             la misma que la letra sincronizada, así no hay desfase. dur = su duración en segundos.
+    video  = (opcional) videoclip oficial, se abre en YouTube
     lrc    = { track, artist }   (opcional) nombre exacto para buscar en LRCLIB
     focus  = { es, en }   qué gramática y vocabulario trabaja
     about  = { es, en }   de qué trata
@@ -18,7 +21,7 @@
 */
 window.YEB_SONGS = [
   {
-    id: "i-dont-care", title: "I Don't Care", artist: "Ed Sheeran & Justin Bieber", lrc: { track: "I Don't Care", artist: "Ed Sheeran" }, year: 2019, yt: "y83x7MgzWOA", dur: 223, level: "A1–A2",
+    id: "i-dont-care", title: "I Don't Care", artist: "Ed Sheeran & Justin Bieber", lrc: { track: "I Don't Care", artist: "Ed Sheeran" }, year: 2019, yt: "7hDam9i-Aps", video: "y83x7MgzWOA", dur: 220, level: "A1–A2",
     focus: { es: "like / don't like + sustantivos y verbos (-ing), sentimientos", en: "like / don't like + nouns and verbs (-ing), feelings" },
     about: {
       es: "Dos personas en una fiesta que no disfrutan: no les gusta el lugar ni la gente, se sienten fuera de lugar… pero con la persona que quieren al lado, todo está bien.",
@@ -42,7 +45,7 @@ window.YEB_SONGS = [
     }
   },
   {
-    id: "night-changes", title: "Night Changes", artist: "One Direction", year: 2014, yt: "syFZfO_wfMQ", dur: 240, level: "A2–B1",
+    id: "night-changes", title: "Night Changes", artist: "One Direction", year: 2014, yt: "8BiLurrzFRw", video: "syFZfO_wfMQ", dur: 227, level: "A2–B1",
     focus: { es: "Presente continuo para cambios (getting older), comparativos, futuro con gonna / will", en: "Present continuous for change (getting older), comparatives, future with gonna / will" },
     about: {
       es: "Una pareja sale de noche. El tiempo pasa, crecen y las noches cambian, pero el cantante promete que lo que siente por ella no va a cambiar.",
@@ -65,7 +68,7 @@ window.YEB_SONGS = [
     }
   },
   {
-    id: "end-of-beginning", title: "End of Beginning", artist: "Djo", year: 2022, yt: "xy3AcmW0lrQ", dur: 159, level: "B1–B2",
+    id: "end-of-beginning", title: "End of Beginning", artist: "Djo", year: 2022, yt: "xy3AcmW0lrQ", video: "oXSw8DGjf5E", dur: 159, level: "B1–B2",
     focus: { es: "Pasado vs. presente, nostalgia y sentimientos; extra: used to", en: "Past vs. present, nostalgia and feelings; extra: used to" },
     about: {
       es: "El cantante vuelve con la memoria a Chicago, la ciudad de su juventud. Siente nostalgia por la persona que era y entiende que esa etapa terminó: es «el fin del comienzo».",
@@ -84,6 +87,29 @@ window.YEB_SONGS = [
       after: [
         ["¿Cómo se siente el cantante sobre su pasado: feliz, triste o las dos cosas?", "How does the singer feel about his past: happy, sad or both?"],
         ["Escribe 4 frases con used to sobre tu vida hace 10 años.", "Write 4 sentences with used to about your life 10 years ago."]
+      ]
+    }
+  },
+  {
+    id: "shivers", title: "Shivers", artist: "Ed Sheeran", year: 2021, yt: "G1ej5up7JG0", video: "otp3PbPLSI4", dur: 208, level: "A2–B1",
+    focus: { es: "Sentimientos y sensaciones, make + persona + verbo / adjetivo, want to / wanna", en: "Feelings and sensations, make + person + verb / adjective, want to / wanna" },
+    about: {
+      es: "Una canción alegre para bailar: el cantante está muy atraído por alguien y lo que siente es tan fuerte que le da escalofríos (shivers). Quiere estar con esa persona todo el tiempo.",
+      en: "A happy dance song: the singer is very attracted to someone and the feeling is so strong it gives him shivers. He wants to be with that person all the time."
+    },
+    practice: "song-shivers",
+    tasks: {
+      before: [
+        ["¿Qué significa «shivers»? ¿Cuándo sientes escalofríos: de frío, de miedo, de emoción?", "What does “shivers” mean? When do you get shivers: when you're cold, scared or excited?"],
+        ["Di tres cosas que te hacen sentir feliz: «… makes me feel happy».", "Say three things that make you feel happy: “… makes me feel happy”."]
+      ],
+      while: [
+        ["Marca las palabras de sentimientos y del cuerpo.", "Highlight the words about feelings and the body."],
+        ["Anota cada vez que oigas wanna o gonna y escribe la forma completa en la nota.", "Note every wanna or gonna you hear and write the full form in the note."]
+      ],
+      after: [
+        ["¿Cómo se siente el cantante? ¿Es una canción triste o feliz? ¿Por qué?", "How does the singer feel? Is it a sad or a happy song? Why?"],
+        ["Habla 1 minuto: «A person / a song that gives me shivers is…»", "Speak for 1 minute: “A person / a song that gives me shivers is…”"]
       ]
     }
   }

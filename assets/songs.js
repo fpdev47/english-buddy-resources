@@ -34,7 +34,7 @@
   const TXT = {
     en: {
       tab: "Songs", title: "Learn with songs", intro: "Listen with synced lyrics, hover any word to see what it means, pause line by line and practice with the lyrics.",
-      back: "All songs", vLyrics: "Lyrics", vPractice: "Practice with the lyrics", vGrammar: "Grammar exercises",
+      back: "All songs", vLyrics: "Lyrics", vPractice: "Practice with the lyrics", vGrammar: "Grammar exercises", vPracticeS: "Practice", vGrammarS: "Grammar",
       trAll: "Translation", notesOn: "Notes", more: "More", guide: "Class guide", before: "Before listening", whileL: "While listening", after: "After listening",
       loading: "Loading the synced lyrics…", lrcFail: "Couldn't load the lyrics automatically.", retry: "Try again", useOwn: "Use my own lyrics", useAuto: "Back to the automatic lyrics",
       ownT: "Paste the lyrics", ownHelp: "One line per line. [Chorus] for sections. LRC lines with times ([00:12.50] …) are synced automatically. Then use «Sync lines» if they have no times.",
@@ -44,9 +44,9 @@
       kinds: { vocab: "Vocabulary", grammar: "Grammar / tense", phrase: "Expression", pron: "Pronunciation", culture: "Culture", note: "Note" },
       notePh: "Explain it here…", del: "Delete note", playLine: "Play line", trLine: "Translate line", trUnder: "Show under the line", lineMeans: "The whole line:", addNote: "Add note", teacher: "Teacher's note", translating: "Translating…", trFail: "No translation right now.",
       syncOn: "Sync: play the song and tap «Mark» (or press Enter) when each highlighted line starts.", mark: "Mark", undoMark: "Undo", done: "Done", syncDone: "All lines have a time.",
-      play: "Play", pause: "Pause", prevLine: "Previous line", nextLine: "Next line", speed: "Speed", linePause: "Pause each line", loop: "Repeat line", follow: "Follow lyrics",
+      play: "Play", pause: "Pause", prevLine: "Previous line", nextLine: "Next line", speed: "Speed", linePause: "Pause each line", loop: "Repeat line", follow: "Follow the song", followHelp: "On: the line being sung is highlighted and the lyrics scroll with the song. Off: the lyrics stay still.", followOff: "Following the song: off", followOn: "Following the song: on", video: "Watch the music video",
       ytError: "This video can't play here.", openYT: "Open on YouTube", imported: "Notebook imported.", importErr: "That file isn't a song notebook.",
-      otherSong: (t) => `This notebook is for «${t}». Import it anyway?`, stats: (n) => `${n} notes`, keys: "Keys: Space play/pause · ← → 5 s · ↑ ↓ line · P pause each line · R repeat line",
+      otherSong: (t) => `This notebook is for «${t}». Import it anyway?`, stats: (n) => `${n} notes`, lastRound: (a, b, best) => `Practice: ${a}/${b} (best ${best})`, keys: "Keys: Space play/pause · ← → 5 s · ↑ ↓ line · P pause each line · R repeat line",
       focus: "Focus", selTip: "Select words to add a note for a whole phrase.",
       // Practice
       pIntro: "Exercises made with the lyrics. Each round is different.", newRound: "New round", score: (a, b) => `${a} / ${b} correct`,
@@ -56,7 +56,7 @@
     },
     es: {
       tab: "Canciones", title: "Aprende con canciones", intro: "Escucha con la letra sincronizada, pasa el mouse por cualquier palabra para ver qué significa, pausa línea por línea y practica con la letra.",
-      back: "Todas las canciones", vLyrics: "Letra", vPractice: "Practicar con la letra", vGrammar: "Ejercicios de gramática",
+      back: "Todas las canciones", vLyrics: "Letra", vPractice: "Practicar con la letra", vGrammar: "Ejercicios de gramática", vPracticeS: "Practicar", vGrammarS: "Gramática",
       trAll: "Traducción", notesOn: "Notas", more: "Más", guide: "Guía para clase", before: "Antes de escuchar", whileL: "Mientras escuchas", after: "Después de escuchar",
       loading: "Cargando la letra sincronizada…", lrcFail: "No se pudo cargar la letra automáticamente.", retry: "Intentar de nuevo", useOwn: "Usar mi propia letra", useAuto: "Volver a la letra automática",
       ownT: "Pega la letra", ownHelp: "Una línea por renglón. [Chorus] para las secciones. Las líneas LRC con tiempo ([00:12.50] …) se sincronizan solas. Si no tienen tiempo, usa «Sincronizar a mano».",
@@ -66,9 +66,9 @@
       kinds: { vocab: "Vocabulario", grammar: "Gramática / tiempo", phrase: "Expresión", pron: "Pronunciación", culture: "Cultura", note: "Nota" },
       notePh: "Explícalo aquí…", del: "Borrar nota", playLine: "Reproducir línea", trLine: "Traducir línea", trUnder: "Mostrar bajo la línea", lineMeans: "La línea completa:", addNote: "Agregar nota", teacher: "Nota del profesor", translating: "Traduciendo…", trFail: "Sin traducción por ahora.",
       syncOn: "Sincronizar: reproduce la canción y toca «Marcar» (o Enter) cuando empiece cada línea resaltada.", mark: "Marcar", undoMark: "Deshacer", done: "Listo", syncDone: "Todas las líneas tienen tiempo.",
-      play: "Reproducir", pause: "Pausar", prevLine: "Línea anterior", nextLine: "Línea siguiente", speed: "Velocidad", linePause: "Pausa por línea", loop: "Repetir línea", follow: "Seguir la letra",
+      play: "Reproducir", pause: "Pausar", prevLine: "Línea anterior", nextLine: "Línea siguiente", speed: "Velocidad", linePause: "Pausa por línea", loop: "Repetir línea", follow: "Seguir la canción", followHelp: "Sí: se marca la línea que suena y la letra avanza con la canción. No: la letra se queda quieta.", followOff: "Seguir la canción: desactivado", followOn: "Seguir la canción: activado", video: "Ver el videoclip",
       ytError: "Este video no se puede reproducir aquí.", openYT: "Abrir en YouTube", imported: "Cuaderno importado.", importErr: "Ese archivo no es un cuaderno de canción.",
-      otherSong: (t) => `Este cuaderno es de «${t}». ¿Importarlo igual?`, stats: (n) => `${n} notas`, keys: "Teclas: Espacio reproducir/pausar · ← → 5 s · ↑ ↓ línea · P pausa por línea · R repetir línea",
+      otherSong: (t) => `Este cuaderno es de «${t}». ¿Importarlo igual?`, stats: (n) => `${n} notas`, lastRound: (a, b, best) => `Práctica: ${a}/${b} (mejor ${best})`, keys: "Teclas: Espacio reproducir/pausar · ← → 5 s · ↑ ↓ línea · P pausa por línea · R repetir línea",
       focus: "Enfoque", selTip: "Selecciona varias palabras para agregar una nota a una frase.",
       pIntro: "Ejercicios hechos con la letra. Cada ronda es distinta.", newRound: "Nueva ronda", score: (a, b) => `${a} / ${b} correctas`,
       pCloze: "Completa mientras escuchas", pClozeI: "Reproduce la línea y escribe la palabra que falta.", pHeard: "¿Qué línea escuchaste?", pHeardI: "Reprodúcela y elige la línea que escuchaste.",
@@ -78,21 +78,40 @@
   };
   const tx = (k) => TXT[isEN() ? "en" : "es"][k];
   const KINDS = ["vocab", "grammar", "phrase", "pron", "culture", "note"];
+  // A word, with its contraction if it has one (don't, I'm, heading')
+  const WORD = /[A-Za-z]+(?:['’ʼ][A-Za-z]+)*/g;
   const STOP = new Set("the a an and or but so to of in on at for with from by is are was were be been am i you he she it we they me my your his her our their its this that these those oh ooh yeah la na hey uh no not do does did don't i'm you're it's that's can't won't just".split(" "));
 
-  // ——— Storage: one notebook per person and song ———
-  let uid = "guest";
-  const key = (id) => `yeb-song:${uid}:${id}`;
-  const blank = () => ({ lyrics: "", times: {}, notes: [], src: "", offset: 0 });
+  // ——— Storage ———
+  // Each person's notebook (notes, timing, own lyrics, practice results) lives in their own session
+  // (app.js → state.songs, synced with the cloud when Supabase is on). The automatic lyrics are the
+  // same for everyone, so they're cached once per browser.
+  let uid = "guest", store = null;
+  const blank = () => ({ lyrics: "", times: {}, notes: [], src: "", offset: 0, prac: null });
+  const LRC_KEY = (id) => `yeb-lrc2:${id}`;
+  const lrcCache = (id) => { try { const d = JSON.parse(localStorage.getItem(LRC_KEY(id)) || "null"); return d && typeof d.lyrics === "string" ? d : null; } catch (e) { return null; } };
   function load(id) {
-    try { const d = JSON.parse(localStorage.getItem(key(id)) || "null"); return d && typeof d.lyrics === "string" ? { ...blank(), ...d } : blank(); } catch (e) { return blank(); }
+    let d = store && store.get(id);
+    // Notebooks saved by the first version (one key per person and song)
+    if (!d) { try { const old = JSON.parse(localStorage.getItem(`yeb-song:${uid}:${id}`) || "null"); if (old && typeof old.lyrics === "string") d = old; } catch (e) {} }
+    const b = { ...blank(), ...(d || {}) };
+    if (b.src !== "own") {
+      const c = lrcCache(id);
+      if (c && (!b.src || b.src === c.src)) { b.lyrics = c.lyrics; b.times = c.times; b.src = c.src; }
+      else { b.lyrics = ""; b.times = {}; }
+    }
+    return b;
   }
   let saveT = 0;
   function save(now) {
     clearTimeout(saveT);
     const s = song, b = book;
-    const run = () => { try { localStorage.setItem(key(s.id), JSON.stringify(b)); } catch (e) {} };
-    if (now) run(); else saveT = setTimeout(run, 300);
+    const run = () => {
+      if (!store) return;
+      const own = b.src === "own";
+      store.set(s.id, { notes: b.notes, offset: b.offset || 0, src: b.src, prac: b.prac || null, ...(own ? { lyrics: b.lyrics, times: b.times } : {}) });
+    };
+    if (now) run(); else saveT = setTimeout(run, 400);
   }
 
   // ——— Lyrics ———
@@ -115,6 +134,22 @@
   const timedAll = () => Object.keys(book.times).map(Number).filter((i) => book.times[i] != null).sort((a, b) => book.times[a] - book.times[b]);
   const timed = () => timedAll().filter((i) => (lines()[i] || "").trim());
 
+  // Versions with the audio's duration; among them, the one whose line times agree most with the
+  // others (a badly synced version loses). Lines are compared by their text.
+  function bestLRC(list, dur) {
+    const close = list.filter((x) => Math.abs(x.duration - dur) <= 1.5);
+    const pool = close.length ? close : list.slice().sort((a, b) => Math.abs(a.duration - dur) - Math.abs(b.duration - dur)).slice(0, 1);
+    if (pool.length < 3) return pool[0];
+    const maps = pool.map((x) => { const p = parseLRC(x.syncedLyrics), m = {}, ls = p.lyrics.split("\n"); Object.keys(p.times).forEach((i) => { const k = norm(ls[i] || ""); if (k && !(k in m)) m[k] = p.times[i]; }); return m; });
+    const score = maps.map((m, a) => {
+      const keys = Object.keys(m); if (keys.length < 5) return Infinity;
+      let sum = 0, n = 0;
+      keys.forEach((k) => { const others = maps.filter((o, b) => b !== a && k in o).map((o) => o[k]).sort((x, y) => x - y); if (others.length) { sum += Math.min(3, Math.abs(m[k] - others[Math.floor(others.length / 2)])); n++; } });
+      return n ? sum / n : Infinity;
+    });
+    let best = 0; score.forEach((v, i) => { if (v < score[best]) best = i; });
+    return pool[best];
+  }
   let lrcState = "";   // "", "loading", "fail"
   async function fetchLRC() {
     const s = song, q = s.lrc || { track: s.title, artist: s.artist };
@@ -123,9 +158,9 @@
       const r = await fetch(`https://lrclib.net/api/search?track_name=${encodeURIComponent(q.track)}&artist_name=${encodeURIComponent(q.artist)}`);
       const list = (await r.json()).filter((x) => x.syncedLyrics && !x.instrumental);
       if (!list.length) throw new Error("none");
-      list.sort((a, b) => Math.abs(a.duration - (s.dur || a.duration)) - Math.abs(b.duration - (s.dur || b.duration)));
-      const pick = list[0], p = parseLRC(pick.syncedLyrics);
+      const pick = bestLRC(list, s.dur), p = parseLRC(pick.syncedLyrics);
       if (song !== s) return;
+      try { localStorage.setItem(LRC_KEY(s.id), JSON.stringify({ lyrics: p.lyrics, times: p.times, src: `lrclib:${pick.id}` })); } catch (e) {}
       book.lyrics = p.lyrics; book.times = p.times; book.src = `lrclib:${pick.id}`; book.notes = book.notes.filter((n) => (p.lyrics.split("\n")[n.line] || "").length >= n.end);
       lrcState = ""; save(true);
     } catch (e) { if (song === s) lrcState = "fail"; }
@@ -160,8 +195,8 @@
   let player = null, ready = false, tick = 0, cur = -1, stopAt = null, loopIdx = null, segEnd = null;
   let view = "lyrics", linePause = false, follow = true, showNotes = true, showTr = false, syncing = false, syncPtr = 0, syncHist = [], editing = false, menu = false, rate = 1;
   const openTr = new Set();
-  try { const p = JSON.parse(localStorage.getItem("yeb-song-prefs") || "{}"); linePause = !!p.linePause; follow = p.follow !== false; showNotes = p.showNotes !== false; showTr = !!p.showTr; } catch (e) {}
-  const prefs = () => { try { localStorage.setItem("yeb-song-prefs", JSON.stringify({ linePause, follow, showNotes, showTr })); } catch (e) {} };
+  function readPrefs() { const p = (store && store.prefs()) || {}; linePause = !!p.linePause; follow = p.follow !== false; showNotes = p.showNotes !== false; showTr = !!p.showTr; }
+  const prefs = () => { if (store) store.setPrefs({ linePause, follow, showNotes, showTr }); };
 
   // ——— List ———
   function listHTML() {
@@ -169,11 +204,11 @@
       <div class="sg-grid">${SONGS.map((s) => {
         const b = load(s.id);
         return `<button type="button" class="sg-card" data-sg="open" data-id="${esc(s.id)}">
-          <span class="sg-thumb"><img src="https://i.ytimg.com/vi/${esc(s.yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="sg-play-ico">${svg(IC.play)}</span></span>
+          <span class="sg-thumb"><img src="https://i.ytimg.com/vi/${esc(s.video || s.yt)}/mqdefault.jpg" alt="" loading="lazy"><span class="sg-play-ico">${svg(IC.play)}</span></span>
           <span class="sg-card-txt">
             <strong>${esc(s.title)}</strong><span class="sg-artist">${esc(s.artist)} · ${esc(s.year)}</span>
             <span class="sg-focus"><span class="level-pill">${esc(s.level)}</span> ${esc(L(s.focus))}</span>
-            ${b.notes.length ? `<span class="sg-stat">${esc(tx("stats")(b.notes.length))}</span>` : ""}
+            ${b.notes.length || b.prac ? `<span class="sg-stat">${[b.prac ? tx("lastRound")(b.prac.last, b.prac.total, b.prac.best) : "", b.notes.length ? tx("stats")(b.notes.length) : ""].filter(Boolean).map(esc).join(" · ")}</span>` : ""}
           </span>
         </button>`;
       }).join("")}</div>`;
@@ -192,7 +227,7 @@
     });
     const t = T(i), lnNotes = book.notes.filter((n) => n.line === i), tr = trGet(s);
     const trOn = showTr || openTr.has(i);
-    return `<div class="sg-row${i === cur ? " on" : ""}${syncing && i === syncPtr ? " ptr" : ""}" data-i="${i}">
+    return `<div class="sg-row${follow && i === cur ? " on" : ""}${syncing && i === syncPtr ? " ptr" : ""}" data-i="${i}">
       <span class="sg-time">${t != null ? fmt(t) : ""}</span>
       <div class="sg-lw"><div class="sg-line" data-i="${i}">${html}</div>${trOn ? `<div class="sg-tr" data-i="${i}">${tr != null ? esc(tr || tx("trFail")) : `<span class="sg-dim">${esc(tx("translating"))}</span>`}</div>` : ""}</div>
       <span class="sg-acts"><button type="button" data-sg="trline" title="${esc(tx("trLine"))}" aria-label="${esc(tx("trLine"))}"${openTr.has(i) ? ' aria-pressed="true"' : ""}>${svg(IC.tr)}</button><button type="button" data-sg="addline" title="${esc(tx("addNote"))}" aria-label="${esc(tx("addNote"))}">${svg(IC.plus)}</button></span>
@@ -236,8 +271,9 @@
     if (pool.length < 6) { prac = { empty: true }; return; }
     const take = (n) => pool.splice(0, n);
     const cloze = take(5).map((i) => {
-      const words = (lines()[i].match(/[A-Za-z][A-Za-z'’]*/g) || []);
-      const cands = words.map((w, k) => ({ w, k })).filter((x) => x.w.length >= 3 && !STOP.has(x.w.toLowerCase()));
+      const words = (lines()[i].match(WORD) || []);
+      // Whole words only (no contractions like don't), not the very common ones
+      const cands = words.map((w, k) => ({ w, k })).filter((x) => /^[A-Za-z]{3,}$/.test(x.w) && !STOP.has(x.w.toLowerCase()));
       const pick = (cands.length ? shuffle(cands) : words.map((w, k) => ({ w, k })))[0];
       return { i, word: pick.w, nth: pick.k, tries: 0, done: false, msg: "" };
     });
@@ -253,17 +289,37 @@
     // Translations for «What does it mean?»
     mean.forEach((q) => q.opts.forEach((o) => translate(lines()[o]).then(() => { if (view === "practice") renderPracticePart("mean"); })));
   }
+  // Results of the current round (best and last), saved in the person's notebook
+  function recordPractice() {
+    if (!prac || prac.empty) return;
+    const total = prac.cloze.length + prac.heard.length + prac.order.length + prac.mean.length;
+    const answered = prac.cloze.filter((q) => q.done).length + prac.heard.filter((q) => q.pick != null).length + prac.order.filter((q) => q.done).length + prac.mean.filter((q) => q.pick != null).length;
+    const good = prac.cloze.filter((q) => q.done && !q.revealed).length + prac.heard.filter((q) => q.pick === q.i).length + prac.order.filter((q) => q.done && !q.revealed).length + prac.mean.filter((q) => q.pick === q.i).length;
+    const pr0 = book.prac || { rounds: 0, best: 0 };
+    if (!prac.counted && answered) { prac.counted = true; pr0.rounds = (pr0.rounds || 0) + 1; }
+    book.prac = { ...pr0, last: good, total, best: Math.max(pr0.best || 0, good), at: Date.now() };
+    save();
+  }
+  const answered = (ok) => { if (opts.onAnswer) opts.onAnswer(ok); recordPractice(); };
   const playBtn = (i) => `<button type="button" class="sg-pl" data-sg="seg" data-i="${i}" title="${esc(tx("playLine"))}" aria-label="${esc(tx("playLine"))}">${svg(IC.play)}</button>`;
   function clozeLine(q) {
-    let n = -1;
-    return esc(lines()[q.i]).replace(/[A-Za-z][A-Za-z'’]*/g, (w) => { n++; return n === q.nth ? (q.done ? `<b class="sg-ok">${w}</b>` : `<input class="sg-gapin" data-c="${q.i}" autocomplete="off" autocapitalize="none" spellcheck="false" size="${Math.max(4, w.length + 1)}" aria-label="?">`) : w; });
+    // Split the raw line (escaping after) so contractions count as one word, as in newRound
+    let n = -1, out = "", last = 0;
+    const line = lines()[q.i];
+    line.replace(WORD, (w, off) => {
+      n++; out += esc(line.slice(last, off)); last = off + w.length;
+      out += n === q.nth ? (q.done ? `<b class="sg-ok">${esc(w)}</b>` : `<input class="sg-gapin" data-c="${q.i}" autocomplete="off" autocapitalize="none" spellcheck="false" size="${Math.max(4, w.length + 1)}" aria-label="?">`) : esc(w);
+      return w;
+    });
+    return out + esc(line.slice(last));
   }
+
   function practiceHTML() {
     if (!book.lyrics.trim()) return `<div class="sg-paper sg-state"><p>${esc(tx("needLyrics"))}</p></div>`;
     if (!prac) newRound();
     if (prac.empty) return `<div class="sg-paper sg-state"><p>${esc(tx("needLyrics"))}</p></div>`;
     const total = prac.cloze.length + prac.heard.length + prac.order.length + prac.mean.length;
-    const good = prac.cloze.filter((q) => q.done && q.tries <= 2 && !q.revealed).length + prac.heard.filter((q) => q.pick === q.i).length + prac.order.filter((q) => q.done && !q.revealed).length + prac.mean.filter((q) => q.pick === q.i).length;
+    const good = prac.cloze.filter((q) => q.done && !q.revealed).length + prac.heard.filter((q) => q.pick === q.i).length + prac.order.filter((q) => q.done && !q.revealed).length + prac.mean.filter((q) => q.pick === q.i).length;
     return `<div class="sg-prac">
       <div class="sg-prac-head"><p>${esc(tx("pIntro"))}</p><span class="sg-score">${esc(tx("score")(good, total))}</span><button type="button" class="sg-tool" data-sg="round">${svg("M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5")}${esc(tx("newRound"))}</button></div>
       <section class="sg-ps" data-part="cloze"><h3>${esc(tx("pCloze"))}</h3><p class="sg-muted">${esc(tx("pClozeI"))}</p>${clozeHTML()}</section>
@@ -299,11 +355,12 @@
     return `<div class="sg-page">
       <button type="button" class="sg-back" data-sg="back">${svg(IC.back)}${esc(tx("back"))}</button>
       <div class="sg-head">
-        <img class="sg-cover" src="https://i.ytimg.com/vi/${esc(s.yt)}/mqdefault.jpg" alt="">
+        <img class="sg-cover" src="https://i.ytimg.com/vi/${esc(s.video || s.yt)}/mqdefault.jpg" alt="">
         <div class="sg-head-txt">
           <h2>${esc(s.title)}</h2><p class="sg-artist">${esc(s.artist)} · ${esc(s.year)} · <span class="level-pill">${esc(s.level)}</span></p>
           <p class="sg-about">${esc(L(s.about))}</p>
           <p class="sg-focus"><strong>${esc(tx("focus"))}:</strong> ${esc(L(s.focus))}</p>
+          ${s.video ? `<a class="sg-vlink" href="https://www.youtube.com/watch?v=${esc(s.video)}" target="_blank" rel="noopener">${svg("M8 5v14l11-7z")}${esc(tx("video"))}</a>` : ""}
           <details class="sg-guide"><summary>${esc(tx("guide"))}</summary>
             <div class="sg-guide-grid"><div><h4>${esc(tx("before"))}</h4>${list(tk.before)}</div><div><h4>${esc(tx("whileL"))}</h4>${list(tk.while)}</div><div><h4>${esc(tx("after"))}</h4>${list(tk.after)}</div></div>
           </details>
@@ -311,11 +368,12 @@
       </div>
       <div class="sg-bar2">
         <div class="sg-views" role="tablist">
-          <button type="button" role="tab" data-sg="view" data-v="lyrics" aria-selected="${view === "lyrics"}">${svg(IC.lyrics)}${esc(tx("vLyrics"))}</button>
-          <button type="button" role="tab" data-sg="view" data-v="practice" aria-selected="${view === "practice"}">${svg(IC.game)}${esc(tx("vPractice"))}</button>
-          ${s.practice ? `<button type="button" data-sg="exercises">${svg(IC.ex)}${esc(tx("vGrammar"))}</button>` : ""}
+          <button type="button" role="tab" data-sg="view" data-v="lyrics" aria-selected="${view === "lyrics"}">${svg(IC.lyrics)}<span>${esc(tx("vLyrics"))}</span></button>
+          <button type="button" role="tab" data-sg="view" data-v="practice" aria-selected="${view === "practice"}">${svg(IC.game)}<span class="l-long">${esc(tx("vPractice"))}</span><span class="l-short">${esc(tx("vPracticeS"))}</span></button>
+          ${s.practice ? `<button type="button" data-sg="exercises">${svg(IC.ex)}<span class="l-long">${esc(tx("vGrammar"))}</span><span class="l-short">${esc(tx("vGrammarS"))}</span></button>` : ""}
         </div>
-        <div class="sg-opts2">
+        <div class="sg-opts2"${view === "practice" ? " hidden" : ""}>
+          <button type="button" class="sg-switch" role="switch" data-sg="follow" aria-checked="${follow}" title="${esc(tx("followHelp"))}"><span class="sg-sw" aria-hidden="true"></span><span class="sg-sw-l">${esc(tx("follow"))}</span></button>
           <button type="button" class="sg-tool" data-sg="tr"${pr(showTr)}>${svg(IC.tr)}<span>${esc(tx("trAll"))}</span></button>
           <button type="button" class="sg-tool" data-sg="notes"${pr(showNotes)}>${svg(IC.note)}<span>${esc(tx("notesOn"))}</span></button>
           <div class="sg-more-w"><button type="button" class="sg-tool" data-sg="menu" aria-expanded="${menu}">${svg(IC.more)}<span>${esc(tx("more"))}</span></button>
@@ -348,9 +406,8 @@
           </div>
           <div class="sg-side-btns">
             <button type="button" class="sg-rate" data-sg="rate" title="${esc(tx("speed"))}" aria-label="${esc(tx("speed"))}">${rate}×</button>
-            <button type="button" class="sg-tog" data-sg="lp"${pr(linePause)} title="${esc(tx("linePause"))}" aria-label="${esc(tx("linePause"))}">${svg(IC.lp)}</button>
-            <button type="button" class="sg-tog" data-sg="loop"${pr(loopIdx != null)} title="${esc(tx("loop"))}" aria-label="${esc(tx("loop"))}">${svg(IC.loop)}</button>
-            <button type="button" class="sg-tog" data-sg="follow"${pr(follow)} title="${esc(tx("follow"))}" aria-label="${esc(tx("follow"))}">${svg(IC.follow)}</button>
+            <button type="button" class="sg-tog" data-sg="lp"${pr(linePause)} title="${esc(tx("linePause"))}" aria-label="${esc(tx("linePause"))}">${svg(IC.lp)}<span class="sg-bl">${esc(tx("linePause"))}</span></button>
+            <button type="button" class="sg-tog" data-sg="loop"${pr(loopIdx != null)} title="${esc(tx("loop"))}" aria-label="${esc(tx("loop"))}">${svg(IC.loop)}<span class="sg-bl">${esc(tx("loop"))}</span></button>
           </div>
         </div>
       </div>
@@ -363,6 +420,7 @@
     const m = $(".sg-main"); if (!m) return;
     m.innerHTML = view === "practice" ? practiceHTML() : lyricsHTML();
     host.querySelectorAll(".sg-views [data-v]").forEach((b) => b.setAttribute("aria-selected", b.dataset.v === view));
+    const o2 = $(".sg-opts2"); if (o2) o2.hidden = view === "practice";
     const tb = $('[data-sg="tr"]'); if (tb) tb.setAttribute("aria-pressed", showTr);
     const nb = $('[data-sg="notes"]'); if (nb) nb.setAttribute("aria-pressed", showNotes);
     cur = -1; if (ready) onTick();
@@ -462,7 +520,7 @@
   }
   // Words fill as they are sung (estimated from the line's duration)
   function karaoke(t) {
-    if (cur < 0 || view !== "lyrics") return;
+    if (!follow || cur < 0 || view !== "lyrics") return;
     const row = host.querySelector(`.sg-row[data-i="${cur}"]`); if (!row) return;
     const st = T(cur), en = Math.min(lineEnd(cur) || st + 4, st + 8), dur = Math.max(0.8, (en - st) * 0.9);
     const fr = (t - st) / dur, ws = row.querySelectorAll(".sg-line .w"), total = lines()[cur].length || 1;
@@ -473,6 +531,8 @@
     const prevRow = host.querySelector(".sg-row.on");
     if (prevRow) { prevRow.classList.remove("on"); prevRow.querySelectorAll(".w.sung").forEach((w) => w.classList.remove("sung")); }
     cur = i;
+    const nowEl0 = $(".sg-now"), nxt0 = $(".sg-nxt");
+    if (!follow) { if (nowEl0) nowEl0.textContent = song.title; if (nxt0) nxt0.textContent = song.artist; return; }
     // Past lines look dimmer
     const tl = timed(), k = tl.indexOf(i);
     host.querySelectorAll(".sg-row").forEach((r) => { const ri = tl.indexOf(+r.dataset.i); r.classList.toggle("past", k >= 0 && ri >= 0 && ri < k); });
@@ -484,7 +544,7 @@
     if (!row) return;
     row.classList.add("on");
     const a = document.activeElement;
-    if (follow && view === "lyrics" && !(a && (a.isContentEditable || a.tagName === "TEXTAREA")) && !glossOpen && !($(".sg-gloss") && !$(".sg-gloss").hidden)) {
+    if (view === "lyrics" && !(a && (a.isContentEditable || a.tagName === "TEXTAREA")) && !glossOpen && !($(".sg-gloss") && !$(".sg-gloss").hidden)) {
       const r = row.getBoundingClientRect(), pl = $(".sg-player"), bottom = (pl ? pl.getBoundingClientRect().top : innerHeight);
       const target = 80 + (bottom - 80) * 0.38;
       if (Math.abs(r.top - target) > 40) scrollBy({ top: r.top - target, behavior: "smooth" });
@@ -689,23 +749,23 @@
           const it = prac.cloze[q], inp = host.querySelector(`.sg-pq[data-q="${q}"] .sg-gapin`), v = norm(inp ? inp.value : "");
           const want = norm(it.word);
           it.tries++;
-          if (v === want) { it.done = true; it.msg = tx("ok"); }
+          if (v === want) { it.done = true; it.msg = tx("ok"); answered(true); }
           else if (v && lev(v, want) <= 2) it.msg = tx("close");
-          else if (it.tries >= 3) { it.done = true; it.revealed = true; it.msg = tx("answerIs")(it.word); }
+          else if (it.tries >= 3) { it.done = true; it.revealed = true; it.msg = tx("answerIs")(it.word); answered(false); }
           else it.msg = tx("again");
           renderPracticePart("cloze");
           if (!it.done) { const ni = host.querySelector(`.sg-pq[data-q="${q}"] .sg-gapin`); if (ni) { ni.value = inp ? inp.value : ""; ni.focus(); } }
           break;
         }
-        case "heard": prac.heard[q].pick = +b.dataset.o; renderPracticePart("heard"); break;
-        case "mean": prac.mean[q].pick = +b.dataset.o; renderPracticePart("mean"); break;
+        case "heard": prac.heard[q].pick = +b.dataset.o; answered(prac.heard[q].pick === prac.heard[q].i); renderPracticePart("heard"); break;
+        case "mean": prac.mean[q].pick = +b.dataset.o; answered(prac.mean[q].pick === prac.mean[q].i); renderPracticePart("mean"); break;
         case "ord-pick": case "ord-back": {
           const it = prac.order[q];
           if (act === "ord-pick") it.picked.push(+b.dataset.w); else it.picked.splice(+b.dataset.p, 1);
           it.msg = "";
           if (it.picked.length === it.words.length) {
             const got = norm(it.picked.map((w) => it.words[w]).join(" ")), want = norm(it.words.join(" "));
-            if (got === want) { it.done = true; it.msg = tx("ok"); } else { it.tries = (it.tries || 0) + 1; if (it.tries >= 3) { it.done = true; it.revealed = true; it.picked = it.words.map((x, k) => k); it.msg = tx("answerIs")(it.words.join(" ")); } else it.msg = tx("again"); }
+            if (got === want) { it.done = true; it.msg = tx("ok"); answered(true); } else { it.tries = (it.tries || 0) + 1; if (it.tries >= 3) { it.done = true; it.revealed = true; it.picked = it.words.map((x, k) => k); it.msg = tx("answerIs")(it.words.join(" ")); answered(false); } else it.msg = tx("again"); }
           }
           renderPracticePart("order"); break;
         }
@@ -716,7 +776,11 @@
         case "rate": rate = rate === 1 ? 0.75 : rate === 0.75 ? 0.5 : 1; b.textContent = `${rate}×`; if (ready) player.setPlaybackRate(rate); break;
         case "lp": linePause = !linePause; prefs(); b.setAttribute("aria-pressed", linePause); armStop(); toast(tx("linePause") + (linePause ? " ✓" : " ✗")); break;
         case "loop": loopIdx = loopIdx == null ? (lineAt(now()) >= 0 ? lineAt(now()) : null) : null; b.setAttribute("aria-pressed", loopIdx != null); toast(tx("loop") + (loopIdx != null ? " ✓" : " ✗")); break;
-        case "follow": follow = !follow; prefs(); b.setAttribute("aria-pressed", follow); toast(tx("follow") + (follow ? " ✓" : " ✗")); break;
+        case "follow": {
+          follow = !follow; prefs(); b.setAttribute("aria-checked", follow); toast(tx(follow ? "followOn" : "followOff"));
+          if (!follow) { host.querySelectorAll(".sg-row.on, .sg-row.past").forEach((r) => r.classList.remove("on", "past")); host.querySelectorAll(".w.sung").forEach((w) => w.classList.remove("sung")); }
+          cur = -2; onTick(); break;
+        }
       }
     });
     // Press Enter in a gap = check
@@ -789,7 +853,7 @@
     index: () => SONGS.map((s) => ({ id: s.id, title: s.title, artist: s.artist, level: s.level, focus: L(s.focus), about: L(s.about) })),
     mount(el, o) {
       wire();
-      host = el; opts = o || {}; uid = opts.uid || "guest";
+      host = el; opts = o || {}; uid = opts.uid || "guest"; store = opts.store || null; readPrefs();
       song = SONGS.find((s) => s.id === opts.songId) || null;
       book = song ? load(song.id) : blank(); editing = false; prac = null; lrcState = ""; menu = false; openTr.clear();
       renderAll();

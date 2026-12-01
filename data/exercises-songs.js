@@ -145,5 +145,52 @@
       a: ["I think it's both: it's nice to remember, but it can be sad.", "It's good because it reminds us of what's important.", "It's bad when you live in the past and forget the present."] }
   ]);
 
-  window.YEB_EXERCISES.push(care, night, end);
+  // ——— Ed Sheeran · Shivers ———
+  const shiv = T("song-shivers", ["Canción: Shivers (Ed Sheeran)", "Song: Shivers (Ed Sheeran)"], "A2–B1",
+    ["Sentimientos, make + persona + verbo y wanna / gonna con una canción.", "Feelings, make + person + verb and wanna / gonna with a song."], [
+    S(["Comprensión", "Comprehension"], ["Escucha la canción y elige la mejor respuesta.", "Listen to the song and choose the best answer."], [
+      M(["¿Qué tipo de canción es?", "What kind of song is it?"], "A happy song to dance to", ["A sad song about goodbye", "A song about a city", "A song about work"], ["Es alegre y bailable.", "It's happy and good for dancing."]),
+      M(["¿Qué siente el cantante?", "How does the singer feel?"], "Very attracted to someone", ["Bored", "Angry with a friend", "Tired of dancing"], ["Está muy atraído por alguien.", "He's very attracted to someone."]),
+      M(["«Shivers» significa…", "“Shivers” means…"], "Escalofríos", ["Estrellas", "Sombras", "Zapatos"], ["shiver = temblar / escalofrío (de frío, miedo o emoción).", "shiver = shake a little (from cold, fear or excitement)."]),
+      M(["Aquí, los escalofríos vienen de…", "Here, the shivers come from…"], "Emotion and excitement", ["Cold weather", "Fear of the dark", "Being sick"], ["Es la emoción de estar con esa persona.", "It's the excitement of being with that person."]),
+      M(["¿Qué quiere el cantante?", "What does the singer want?"], "To be with that person all the time", ["To go home early", "To find a new job", "To travel alone"], ["Quiere estar con ella todo el tiempo.", "He wants to be with her all the time."])
+    ]),
+    S(["Gramática: make + persona + verbo / adjetivo", "Grammar: make + person + verb / adjective"], [
+      "make + persona + verbo (sin to) = hacer que alguien haga algo: You make me smile. make + persona + adjetivo: You make me happy.",
+      "make + person + verb (no to) = cause someone to do something: You make me smile. make + person + adjective: You make me happy."
+    ], [
+      M("Music makes me ___ good.", "feel", ["to feel", "feeling"], ["make + persona + verbo sin to: makes me feel.", "make + person + base verb: makes me feel."], { "to feel": ["Después de make + persona, el verbo va sin to.", "After make + person, the verb has no to."] }),
+      M("My friends always make me ___.", "laugh", ["to laugh", "laughing"], ["make me laugh (sin to).", "make me laugh (no to)."]),
+      M("This song ___ me want to dance.", "makes", ["make", "is make"], ["This song = it → makes.", "This song = it → makes."]),
+      M("Cold weather makes me ___.", "tired", ["tiredly", "to tired"], ["make + persona + adjetivo: tired.", "make + person + adjective: tired."]),
+      W(["You make me ___ (smile).", "You make me ___ (smile)."], ["smile"], ["make me + smile.", "make me + smile."]),
+      W(["She ___ (make) me happy.", "She ___ (make) me happy."], ["makes"], ["she → makes.", "she → makes."]),
+      W(["Scary movies make me ___ (scream).", "Scary movies make me ___ (scream)."], ["scream"], ["make me + scream.", "make me + scream."])
+    ]),
+    S(["Inglés informal: wanna / gonna", "Informal English: wanna / gonna"], ["Elige la forma completa.", "Choose the full form."], [
+      M("I wanna dance = I ___ dance.", "want to", ["going to", "want"], ["wanna = want to.", "wanna = want to."]),
+      M("I'm gonna call you = I'm ___ call you.", "going to", ["want to", "got to"], ["gonna = going to.", "gonna = going to."]),
+      M("Do you wanna come? = Do you ___ come?", "want to", ["want", "going to"], ["wanna = want to.", "wanna = want to."]),
+      M(["¿Cuándo se usa wanna / gonna?", "When do we use wanna / gonna?"], "In speaking and songs (informal)", ["In formal emails", "In written exams"], ["Son formas habladas e informales.", "They are spoken, informal forms."])
+    ]),
+    S(["Vocabulario para hablar de la canción", "Vocabulary to talk about the song"], ["Elige el significado.", "Choose the meaning."], [
+      M("to shiver", "temblar / tener escalofríos", ["brillar", "gritar"], ["shiver = temblar un poco.", "shiver = shake a little."]),
+      M("to be attracted to someone", "sentirse atraído por alguien", ["estar atrasado", "atraer clientes"], ["attracted = atraído.", "attracted = you like someone a lot."]),
+      M("dance floor", "pista de baile", ["piso de la casa", "clase de baile"], ["the dance floor = donde se baila.", "the dance floor = where people dance."]),
+      M("excited", "emocionado", ["excitado (solo sexual)", "cansado"], ["excited = emocionado (falso amigo).", "excited = very happy about something."], { "excitado (solo sexual)": ["Falso amigo: excited = emocionado.", "False friend: excited = emocionado."] }),
+      M("to hold hands", "tomarse de la mano", ["esperar las manos", "lavarse las manos"], ["hold hands = ir de la mano.", "hold hands = take each other's hands."])
+    ])
+  ]);
+  shiv.speaking = speak([
+    { q: "What gives you shivers?", hint: ["… gives me shivers / I get shivers when…", "… gives me shivers / I get shivers when…"],
+      a: ["Horror movies give me shivers.", "I get shivers when I hear my favorite song live.", "Cold water gives me shivers."] },
+    { q: "What makes you happy?", hint: ["… makes me happy / … makes me smile.", "… makes me happy / … makes me smile."],
+      a: ["My dog makes me happy.", "Sunny days make me smile.", "Good music makes me feel great."] },
+    { q: "Do you like dancing? Where do you like to dance?", hint: ["I like dancing at… / I don't like dancing because…", "I like dancing at… / I don't like dancing because…"],
+      a: ["Yes, I love dancing at weddings.", "I like dancing at home in the kitchen.", "Not really. I feel shy on the dance floor."] },
+    { q: "What do you wanna do this weekend?", hint: ["I wanna… / I'm gonna…", "I wanna… / I'm gonna…"],
+      a: ["I wanna go to the beach.", "I'm gonna visit my family.", "I wanna sleep and watch movies."] }
+  ]);
+
+  window.YEB_EXERCISES.push(care, night, end, shiv);
 })();

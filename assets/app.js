@@ -1322,6 +1322,14 @@
     if (state.mode === "pizarra") BOARD.mountPage($("#bd-host"));
     if (state.mode === "canciones") SONGS.mount($("#sg-host"), {
       uid: VIEWAS ? `view-${VIEWAS.id}` : student ? student.id : "guest", songId: state.song,
+      // Notebook, practice results and preferences are saved in this person's session (and cloud)
+      store: {
+        get: (id) => (state.songs || {})[id] || null,
+        set: (id, data) => { state.songs = { ...(state.songs || {}), [id]: data }; save(); },
+        prefs: () => state.songPrefs || {},
+        setPrefs: (p) => { state.songPrefs = p; save(); }
+      },
+      onAnswer: (ok) => { const d = today(); d.n++; if (ok) d.ok++; if (d.n === 1) { renderStreak(); renderHello(); } save(); },
       onNav: (id) => { state.song = id; save(); writeHash(); },
       onExercises: (id) => { if (!EXERCISES.some((x) => x.id === id)) return; state.mode = "practicar"; state.exTopic = id; save(); writeHash(); render(); $(".topics-label").scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
