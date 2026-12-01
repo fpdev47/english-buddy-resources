@@ -506,6 +506,70 @@
   // ——— Practice: exercises ———
   const normalize = (s) => String(s).toLowerCase().replace(/[‐-―-]/g, " ").replace(/[.,!?;:"'«»“”‘’()]/g, "").replace(/\s+/g, " ").trim();
 
+  // ——— Written answers: the missing part alone or the whole sentence are both right ———
+  // The whole sentence is the prompt with the gaps filled (after «→» when there is one, without hints in brackets)
+  function fullSentences(item, tr) {
+    const q = (tr && tr.q) || item.q || "";
+    if (!/___/.test(q)) return [];
+    const base = (q.includes("→") ? q.slice(q.lastIndexOf("→") + 1) : q).replace(/\([^)]*\)/g, " ");
+    // Answers that are already whole sentences only add harmless extra strings here
+    return item.a.map((a) => { const parts = a.split(" / "); let g = 0; return base.replace(/___/g, () => (parts.length > 1 ? parts[g++] || "" : a)); });
+  }
+  const writeAccepted = (item, tr) => [...item.a, ...fullSentences(item, tr)].map(normalize);
+  const writeOK = (item, value, tr) => writeAccepted(item, tr).includes(normalize(value));
+
+  // ——— A wrong try: a short nudge that makes them think (where to look), never the answer ———
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 3) return 9;
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  function nudge(value, accepted) {
+    const v = normalize(value);
+    if (!v || !accepted.length) return "";
+    const vt = v.split(" ");
+    // Compare with the closest right answer (fewest different words)
+    const diff = (a) => { const at = a.split(" "); return at.filter((w) => !vt.includes(w)).length + vt.filter((w) => !at.includes(w)).length; };
+    const exp = accepted.slice().sort((a, b) => diff(a) - diff(b))[0], et = exp.split(" ");
+    const has = (re, str) => re.test(str);
+    const EN = isEN();
+    const say = (es, en) => (EN ? en : es);
+    // doesn't / does + verb with -s
+    if (has(/\b(doesnt|does not|does)\s+\w+s\b/, v) && !has(/\b(doesnt|does not|does)\s+\w+s\b/, exp))
+      return say("Fíjate en el verbo que va después de does / doesn't: ¿cómo debe quedar?", "Look at the verb after does / doesn't: what form should it have?");
+    // don't ↔ doesn't, do ↔ does
+    const neg = (str) => (has(/\b(doesnt|does not)\b/, str) ? "s" : has(/\b(dont|do not)\b/, str) ? "p" : "");
+    if (neg(v) && neg(exp) && neg(v) !== neg(exp))
+      return say("¿Quién es el sujeto? Piensa si es he / she / it o I / you / we / they, y elige el auxiliar según eso.", "Who is the subject? Think: he / she / it, or I / you / we / they? Choose the helper verb for it.");
+    if (has(/\bdo\b/, v) !== has(/\bdo\b/, exp) && has(/\bdoes\b/, v) !== has(/\bdoes\b/, exp))
+      return say("Mira el sujeto de la pregunta: ¿va con do o con does?", "Look at the subject of the question: does it take do or does?");
+    // to + -ing together
+    if (has(/\bto \w+ing\b/, v) && !has(/\bto \w+ing\b/, exp))
+      return say("¿Se pueden usar «to» y «-ing» juntos? Elige una de las dos formas.", "Can “to” and “-ing” go together? Choose one of the two.");
+    // Same words, other order
+    if (vt.length === et.length && vt.slice().sort().join(" ") === et.slice().sort().join(" "))
+      return say("Tienes las palabras correctas. ¿Están en el orden correcto?", "You have the right words. Are they in the right order?");
+    // One word that only differs by -s / -es
+    const onlyV = vt.filter((w) => !et.includes(w)), onlyE = et.filter((w) => !vt.includes(w));
+    if (onlyV.length === 1 && onlyE.length === 1) {
+      const a = onlyV[0], b = onlyE[0];
+      if (b === a + "s" || b === a + "es" || b === a.replace(/y$/, "ies"))
+        return say(`Mira el sujeto: ¿«${a}» necesita algo más con ese sujeto?`, `Look at the subject: does “${a}” need something more with it?`);
+      if (a === b + "s" || a === b + "es" || a === b.replace(/y$/, "ies"))
+        return say(`¿«${a}» lleva -s con ese sujeto? Piénsalo otra vez.`, `Does “${a}” take -s with that subject? Think again.`);
+      if (lev(a, b) <= 2) return say(`Casi: revisa cómo se escribe «${a}».`, `Almost: check how you spelled “${a}”.`);
+      if (a === b + "ing" || b === a + "ing" || a.replace(/ing$/, "") === b || a.replace(/ing$/, "e") === b)
+        return say(`Revisa la forma de «${a}»: ¿qué forma pide la palabra que va antes?`, `Check the form of “${a}”: what form does the word before it need?`);
+      return say(`Revisa «${a}»: ¿es la palabra que pide la frase?`, `Check “${a}”: is it the word the sentence needs?`);
+    }
+    if (lev(v, exp) <= 2) return say("Estás muy cerca: revisa cómo se escribe.", "You're very close: check the spelling.");
+    if (!onlyV.length && onlyE.length) return say(onlyE.length === 1 ? "Te falta una palabra. ¿Cuál necesita la frase?" : "Te faltan palabras. Vuelve a leer la frase completa.", onlyE.length === 1 ? "A word is missing. Which one does the sentence need?" : "Some words are missing. Read the whole sentence again.");
+    if (onlyV.length && !onlyE.length) return say(onlyV.length === 1 ? `Sobra algo: ¿hace falta «${onlyV[0]}»?` : "Sobran palabras. ¿Qué puedes quitar?", onlyV.length === 1 ? `Something's extra: do you need “${onlyV[0]}”?` : "There are extra words. What can you remove?");
+    return "";
+  }
+
   // Stable shuffle so options don't jump around between visits
   function seeded(str) {
     let h = 2166136261;
@@ -664,7 +728,7 @@
       </div>` : tried !== null ? `
       <div class="fb try" role="status">
         <strong>${esc(t("notThis")(isWrite ? tried : label(tr, tried)))}</strong>
-        ${why(tried, true)}
+        ${why(tried, true) || (() => { const n = nudge(tried, isWrite ? writeAccepted(item, tr) : [normalize(item.a)]); return n ? `<span class="why">${esc(n)}</span>` : ""; })()}
         <span>${esc(t("tryOnceMore"))}</span>
       </div>` : "";
 
@@ -855,7 +919,7 @@
     const x = currentTopic();
     const [si, ii] = key.split("-").map(Number);
     const item = x.sections[si].items[ii];
-    const ok = item.type === "write" ? item.a.some((a) => normalize(a) === normalize(value)) : value === item.a;
+    const ok = item.type === "write" ? writeOK(item, value, (isEN() && item.en) || itemT(x, si, ii)) : value === item.a;
     const prev = rawAnswer(x, si, ii);
     state.answers[x.id] = state.answers[x.id] || {};
     // First mistake: say why and let them try again; the answer is only shown after the second one
