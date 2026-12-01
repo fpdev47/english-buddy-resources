@@ -1,21 +1,24 @@
 /*
   Canciones (pestaña «Songs», #canciones). Cada canción usa el video oficial de YouTube.
 
-  Las letras NO se publican aquí (tienen derechos de autor). Cada persona pega la letra en su
-  cuaderno de la canción y queda guardada en su navegador, junto con sus notas y los tiempos de
-  cada línea. El profesor puede exportar su cuaderno (letra + notas + tiempos) y compartirlo
-  con el estudiante, que lo importa.
+  La letra sincronizada NO está en este repositorio: la página la pide a LRCLIB (lrclib.net,
+  base de datos pública de letras sincronizadas) en el navegador de quien abre la canción, y elige
+  la versión cuya duración se parece más a la del video (dur, en segundos). Si el tiempo no calza,
+  «Ajustar tiempo» la adelanta o la atrasa. También se puede pegar una letra propia.
+  Las traducciones al pasar el mouse vienen de MyMemory (api.mymemory.translated.net); las notas
+  del profesor tienen prioridad.
 
   Campos:
-    id, title, artist, year, yt (id del video), level
+    id, title, artist, year, yt (id del video), dur (duración del video en s), level
+    lrc    = { track, artist }   (opcional) nombre exacto para buscar en LRCLIB
     focus  = { es, en }   qué gramática y vocabulario trabaja
-    about  = { es, en }   de qué trata (sin citar la letra)
+    about  = { es, en }   de qué trata
     practice = id del tema de ejercicios (data/exercises-songs.js)
     tasks  = { before: [[es, en], …], while: […], after: […] }   guía para usarla en clase
 */
 window.YEB_SONGS = [
   {
-    id: "i-dont-care", title: "I Don't Care", artist: "Ed Sheeran & Justin Bieber", year: 2019, yt: "y83x7MgzWOA", level: "A1–A2",
+    id: "i-dont-care", title: "I Don't Care", artist: "Ed Sheeran & Justin Bieber", lrc: { track: "I Don't Care", artist: "Ed Sheeran" }, year: 2019, yt: "y83x7MgzWOA", dur: 223, level: "A1–A2",
     focus: { es: "like / don't like + sustantivos y verbos (-ing), sentimientos", en: "like / don't like + nouns and verbs (-ing), feelings" },
     about: {
       es: "Dos personas en una fiesta que no disfrutan: no les gusta el lugar ni la gente, se sienten fuera de lugar… pero con la persona que quieren al lado, todo está bien.",
@@ -39,7 +42,7 @@ window.YEB_SONGS = [
     }
   },
   {
-    id: "night-changes", title: "Night Changes", artist: "One Direction", year: 2014, yt: "syFZfO_wfMQ", level: "A2–B1",
+    id: "night-changes", title: "Night Changes", artist: "One Direction", year: 2014, yt: "syFZfO_wfMQ", dur: 240, level: "A2–B1",
     focus: { es: "Presente continuo para cambios (getting older), comparativos, futuro con gonna / will", en: "Present continuous for change (getting older), comparatives, future with gonna / will" },
     about: {
       es: "Una pareja sale de noche. El tiempo pasa, crecen y las noches cambian, pero el cantante promete que lo que siente por ella no va a cambiar.",
@@ -62,7 +65,7 @@ window.YEB_SONGS = [
     }
   },
   {
-    id: "end-of-beginning", title: "End of Beginning", artist: "Djo", year: 2022, yt: "xy3AcmW0lrQ", level: "B1–B2",
+    id: "end-of-beginning", title: "End of Beginning", artist: "Djo", year: 2022, yt: "xy3AcmW0lrQ", dur: 159, level: "B1–B2",
     focus: { es: "Pasado vs. presente, nostalgia y sentimientos; extra: used to", en: "Past vs. present, nostalgia and feelings; extra: used to" },
     about: {
       es: "El cantante vuelve con la memoria a Chicago, la ciudad de su juventud. Siente nostalgia por la persona que era y entiende que esa etapa terminó: es «el fin del comienzo».",

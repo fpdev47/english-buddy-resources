@@ -233,9 +233,11 @@ El botón de las cuatro esquinas (junto a PDF) pone la pizarra en pantalla compl
 
 ## Canciones (#canciones)
 
-- Lista de canciones en `data/songs.js` (video oficial de YouTube, nivel, enfoque, de qué trata y guía para clase). Ejercicios en `data/exercises-songs.js` (grupo «Aprende con canciones»).
-- **Las letras no se publican** (derechos de autor). Cada persona pega la letra en el cuaderno de la canción; queda en su navegador junto con sus notas y tiempos. «Exportar cuaderno» descarga un archivo `.json` que el estudiante puede «Importar».
-- Cuaderno: selecciona palabras → elige tipo de nota (vocabulario, gramática / tiempo, expresión, pronunciación, cultura, nota) → escribe. El «+» de cada línea agrega una nota a la línea completa. Toca el tipo de una nota para cambiarlo.
-- «Sincronizar»: con la canción sonando, Enter (o «Marcar») al empezar cada línea; Backspace deshace. También acepta letras LRC (`[00:12.50] línea`).
-- Reproductor fijo: ±5 s, línea anterior / siguiente, velocidad, «Pausa por línea», «Repetir línea», «Seguir la letra». Teclas: Espacio, ← →, ↑ ↓, P, R.
-- Para agregar una canción: un objeto más en `data/songs.js` (id del video en `yt`) y, si quieres, su tema de ejercicios.
+- Lista de canciones en `data/songs.js` (video oficial de YouTube, duración, nivel, enfoque y guía para clase). Ejercicios de gramática en `data/exercises-songs.js`.
+- **Letra sincronizada automática:** la página la pide a LRCLIB (lrclib.net) en el navegador de quien abre la canción y elige la versión con la duración más parecida al video. No se guarda en el repositorio. Si va adelantada o atrasada: «Más» → «Ajustar tiempo».
+- La línea que suena se marca y las palabras se pintan mientras se cantan. Tocar una línea la reproduce.
+- Hover (o toque) en una palabra: traducción de la palabra y de la línea completa (MyMemory), nota del profesor, reproducir la línea, mostrar la traducción bajo la línea y agregar nota. «Traducción» muestra todas las líneas traducidas.
+- Notas: selecciona palabras → tipo de nota → escribe. «Exportar / Importar cuaderno» pasa notas (y letra) a otra persona.
+- «Practicar con la letra»: completar mientras escuchas, ¿qué línea escuchaste?, ordenar la línea y ¿qué significa? Se generan con la letra; «Nueva ronda» cambia las preguntas.
+- Reproductor: línea anterior / play / siguiente, velocidad, pausa por línea, repetir línea y seguir la letra. Teclas: Espacio, ← →, ↑ ↓, P, R.
+- Para agregar una canción: un objeto más en `data/songs.js` (`yt` y `dur` del video; `lrc` si el nombre en LRCLIB es distinto).
