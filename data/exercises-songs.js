@@ -1,0 +1,149 @@
+/*
+  Ejercicios de las canciones (pestaña «Songs» → «Ejercicios»). Grupo «Aprende con canciones».
+  No citan la letra (tiene derechos de autor): preguntan por el tema, la historia y la gramática
+  que aparece en la canción, con frases propias.
+  Formato: ver data/groups.js.
+*/
+(function () {
+  const { M, W, S, T } = window.YEB_X;
+  const speak = (items) => ({
+    title: { es: "Speaking: después de escuchar", en: "Speaking: after listening" },
+    instructions: {
+      es: "Responde en voz alta con frases completas. Si te trabas, abre «Ayuda» para ver respuestas modelo.",
+      en: "Answer out loud in full sentences. If you get stuck, open «Help» to see model answers."
+    },
+    items
+  });
+
+  // ——— Ed Sheeran & Justin Bieber · I Don't Care ———
+  const care = T("song-i-dont-care", ["Canción: I Don't Care (Ed Sheeran)", "Song: I Don't Care (Ed Sheeran)"], "A1–A2",
+    ["Like / don't like y sentimientos con una canción.", "Like / don't like and feelings with a song."], [
+    S(["Comprensión", "Comprehension"], ["Escucha la canción y elige la mejor respuesta.", "Listen to the song and choose the best answer."], [
+      M(["¿Dónde están los cantantes?", "Where are the singers?"], "At a party", ["At school", "At the beach", "At work"], ["Toda la canción pasa en una fiesta.", "The whole song happens at a party."]),
+      M(["¿Cómo se sienten en ese lugar?", "How do they feel in that place?"], "Uncomfortable", ["Very excited", "Hungry", "Sleepy"], ["No disfrutan la fiesta: se sienten incómodos, fuera de lugar.", "They don't enjoy the party: they feel uncomfortable, out of place."]),
+      M(["¿Por qué al final «no les importa»?", "Why don't they “care” in the end?"], "Because the person they love is with them", ["Because the music is great", "Because the party ends", "Because they go home"], ["Con la persona que aman al lado, el lugar no importa.", "With the person they love next to them, the place doesn't matter."]),
+      M(["¿Cuál es el mensaje principal?", "What's the main message?"], "Love makes a bad situation OK", ["Parties are always fun", "Don't go out at night", "Dancing is important"], ["El amor hace que una mala situación esté bien.", "Love makes a bad situation OK."]),
+      M(["«I don't care» significa…", "“I don't care” means…"], "No me importa", ["No me gusta", "No tengo cuidado", "No sé"], ["care = importar (preocuparse por algo).", "care = to feel that something matters."], { "No tengo cuidado": ["Ojo: «be careful» es tener cuidado. «I don't care» es «no me importa».", "Careful: “be careful” is tener cuidado. “I don't care” is no me importa."] })
+    ]),
+    S(["Gramática: like / don't like", "Grammar: like / don't like"], ["Elige la forma correcta. Son frases sobre la historia de la canción.", "Choose the correct form. These sentences are about the story in the song."], [
+      M("The singer ___ big parties.", "doesn't like", ["don't like", "doesn't likes"], ["The singer = he → doesn't like.", "The singer = he → doesn't like."], { "don't like": ["El sujeto es he → doesn't.", "The subject is he → doesn't."], "doesn't likes": ["Después de doesn't, like va sin -s.", "After doesn't, like has no -s."] }),
+      M("He likes ___ time with his girlfriend.", "spending", ["spend", "spends"], ["like + -ing: likes spending.", "like + -ing: likes spending."]),
+      M("They ___ crowded places.", "don't like", ["doesn't like", "not like"], ["They → don't like.", "They → don't like."]),
+      M("___ she like the party?", "Does", ["Do", "Is"], ["she → Does she like…?", "she → Does she like…?"]),
+      W(["She doesn't like ___ (dance) with strangers.", "She doesn't like ___ (dance) with strangers."], ["dancing", "to dance"], ["like + -ing o to + verbo: dancing / to dance.", "like + -ing or to + verb: dancing / to dance."]),
+      W(["I ___ (not / like) loud music at parties.", "I ___ (not / like) loud music at parties."], ["don't like", "do not like"], ["I → don't like.", "I → don't like."]),
+      W(["He ___ (love) being with her.", "He ___ (love) being with her."], ["loves"], ["he → loves (con -s).", "he → loves (with -s)."]),
+      W(["What ___ you like about parties?", "What ___ you like about parties?"], ["do"], ["you → What do you like…?", "you → What do you like…?"])
+    ]),
+    S(["Vocabulario para hablar de la canción", "Vocabulary to talk about the song"], ["Elige el significado.", "Choose the meaning."], [
+      M("crowd", "multitud", ["corona", "nube"], ["a crowd = mucha gente junta.", "a crowd = a lot of people together."]),
+      M("out of place", "fuera de lugar", ["fuera de casa", "sin espacio"], ["Sentirse out of place = sentir que no perteneces.", "To feel out of place = to feel you don't belong."]),
+      M("to hold someone", "abrazar / sostener a alguien", ["esperar a alguien", "llamar a alguien"], ["hold = sostener; hold me = abrázame.", "hold = keep in your arms."]),
+      M("I'm fine", "estoy bien", ["estoy multado", "es fino"], ["fine = bien.", "fine = OK."]),
+      M("social", "sociable (que disfruta estar con gente)", ["socio", "social media"], ["Not very social = no muy sociable.", "Not very social = doesn't enjoy groups much."])
+    ])
+  ]);
+  care.speaking = speak([
+    { q: "Do you like parties? Why or why not?", hint: ["Yes, I do / No, I don't + una razón.", "Yes, I do / No, I don't + a reason."],
+      a: ["Yes, I do. I like dancing and meeting new people.", "Not really. I don't like loud music and crowded places.", "I like small parties with my friends, but I don't like big parties."] },
+    { q: "What don't you like about big parties?", hint: ["I don't like + sustantivo / -ing.", "I don't like + noun / -ing."],
+      a: ["I don't like the noise and the long lines.", "I don't like talking to strangers.", "I don't like staying up very late."] },
+    { q: "Who makes a bad day better for you?", hint: ["My … + makes me feel …", "My … + makes me feel …"],
+      a: ["My sister. She always makes me laugh.", "My best friend. When I'm with him, I don't care about problems.", "My partner. With her, everything is OK."] },
+    { q: "When do you feel out of place?", hint: ["I feel out of place when…", "I feel out of place when…"],
+      a: ["I feel out of place when I don't know anybody.", "I feel out of place at formal events.", "I feel out of place when people speak very fast in English."] }
+  ]);
+
+  // ——— One Direction · Night Changes ———
+  const night = T("song-night-changes", ["Canción: Night Changes (One Direction)", "Song: Night Changes (One Direction)"], "A2–B1",
+    ["Presente continuo para cambios y comparativos con una canción.", "Present continuous for change and comparatives with a song."], [
+    S(["Comprensión", "Comprehension"], ["Escucha la canción y elige la mejor respuesta.", "Listen to the song and choose the best answer."], [
+      M(["¿Qué hace la pareja en la canción?", "What is the couple doing in the song?"], "Going out at night", ["Studying for an exam", "Moving to another country", "Working late"], ["Salen de noche (una cita).", "They go out at night (a date)."]),
+      M(["¿Qué cambia según la canción?", "What changes, according to the song?"], "Time, the nights and the people", ["Only the weather", "Their names", "Nothing"], ["El tiempo pasa, ellos crecen y las noches cambian.", "Time passes, they grow up and the nights change."]),
+      M(["¿Qué NO va a cambiar?", "What is NOT going to change?"], "His love for her", ["Their age", "The city", "Their car"], ["La promesa: lo que siente por ella no cambia.", "The promise: his feelings for her don't change."]),
+      M(["El tono de la canción es…", "The mood of the song is…"], "Romantic and a little nostalgic", ["Angry", "Funny", "Scary"], ["Romántica y un poco nostálgica (por el paso del tiempo).", "Romantic and a bit nostalgic (about time passing)."]),
+      M(["«Night changes» significa…", "“Night changes” means…"], "Las noches cambian", ["Cambios de noche de trabajo", "Noche de cambios de ropa", "Cambia la noche por el día"], ["Aquí changes es verbo: the night changes = la noche cambia.", "Here changes is a verb: the night changes."])
+    ]),
+    S(["Gramática: presente continuo para cambios", "Grammar: present continuous for change"], [
+      "get + comparativo en presente continuo = algo está cambiando: We're getting older (nos estamos haciendo mayores).",
+      "get + comparative in the present continuous = something is changing: We're getting older."
+    ], [
+      M("We ___ older every year.", "are getting", ["get are", "is getting"], ["we → are getting.", "we → are getting."], { "is getting": ["Con we se usa are.", "With we, use are."] }),
+      M("My English ___ better.", "is getting", ["are getting", "getting"], ["My English = it → is getting.", "My English = it → is getting."], { getting: ["Falta el verbo be: is getting.", "The verb be is missing: is getting."] }),
+      M("The days are getting ___ in winter.", "shorter", ["short", "more short"], ["Comparativo de short: shorter.", "Comparative of short: shorter."], { "more short": ["Adjetivos cortos: -er, no more.", "Short adjectives take -er, not more."] }),
+      M("Prices ___ more expensive.", "are getting", ["is getting", "gets"], ["Prices (plural) → are getting.", "Prices (plural) → are getting."]),
+      W(["The city ___ (get) bigger.", "The city ___ (get) bigger."], ["is getting", "'s getting"], ["the city = it → is getting.", "the city = it → is getting."]),
+      W(["I ___ (get) tired.", "I ___ (get) tired."], ["am getting", "'m getting"], ["I → am getting.", "I → am getting."]),
+      W(["old → ___ (comparativo)", "old → ___ (comparative)"], ["older"], ["old → older.", "old → older."]),
+      W(["fast → ___ (comparativo)", "fast → ___ (comparative)"], ["faster"], ["fast → faster.", "fast → faster."]),
+      M("Nothing ___ going to change my love for you.", "is", ["are", "do"], ["Nothing va con is (singular).", "Nothing takes is (singular)."]),
+      M(["«gonna» es la forma informal de…", "“gonna” is the informal form of…"], "going to", ["want to", "got to"], ["gonna = going to (futuro, planes y promesas).", "gonna = going to (future, plans and promises)."], { "want to": ["want to informal es «wanna».", "The informal form of want to is “wanna”."] })
+    ]),
+    S(["Vocabulario para hablar de la canción", "Vocabulary to talk about the song"], ["Elige el significado.", "Choose the meaning."], [
+      M("to grow up", "crecer (hacerse adulto)", ["subir", "cultivar"], ["grow up = pasar de niño a adulto.", "grow up = become an adult."]),
+      M("to chase", "perseguir", ["cambiar", "cantar"], ["chase = correr detrás de algo para alcanzarlo.", "chase = run after something."]),
+      M("doubts", "dudas", ["deudas", "puertas"], ["a doubt = una duda.", "a doubt = when you're not sure."], { deudas: ["Deudas = debts. Doubts = dudas.", "Deudas = debts. Doubts = dudas."] }),
+      M("to wear a dress", "llevar puesto un vestido", ["comprar un vestido", "lavar un vestido"], ["wear = llevar puesto (ropa).", "wear = have clothes on."]),
+      M("to drive", "manejar / conducir", ["dibujar", "beber"], ["drive a car = manejar un carro.", "drive a car."])
+    ])
+  ]);
+  night.speaking = speak([
+    { q: "What is changing in your life right now?", hint: ["Usa presente continuo: I'm getting… / My … is getting…", "Use present continuous: I'm getting… / My … is getting…"],
+      a: ["I'm getting more confident at work.", "My English is getting better every week.", "My kids are getting bigger and more independent."] },
+    { q: "What doesn't change, even when time passes?", hint: ["Algo que se queda igual.", "Something that stays the same."],
+      a: ["My love for my family doesn't change.", "My best friend is always there for me.", "I still love the same music."] },
+    { q: "Describe a perfect night out.", hint: ["I like to… / We go to…", "I like to… / We go to…"],
+      a: ["A perfect night out is dinner and a movie with my partner.", "I like going to a small concert with friends.", "We go to a nice restaurant and then walk by the beach."] },
+    { q: "Is your city getting better or worse? Why?", hint: ["is getting + comparativo.", "is getting + comparative."],
+      a: ["My city is getting more expensive.", "It's getting better: there are more parks.", "It's getting busier and the traffic is worse."] }
+  ]);
+
+  // ——— Djo · End of Beginning ———
+  const end = T("song-end-of-beginning", ["Canción: End of Beginning (Djo)", "Song: End of Beginning (Djo)"], "B1–B2",
+    ["Pasado vs. presente, used to y nostalgia con una canción.", "Past vs. present, used to and nostalgia with a song."], [
+    S(["Comprensión", "Comprehension"], ["Escucha la canción y elige la mejor respuesta.", "Listen to the song and choose the best answer."], [
+      M(["¿Qué ciudad es importante en la canción?", "Which city is important in the song?"], "Chicago", ["New York", "London", "Los Angeles"], ["La canción vuelve una y otra vez a Chicago.", "The song keeps going back to Chicago."]),
+      M(["¿Qué representa esa ciudad para el cantante?", "What does that city mean to the singer?"], "His youth and the person he used to be", ["His new job", "A holiday he wants to take", "A place he has never visited"], ["Chicago = su juventud, quien era antes.", "Chicago = his youth, who he was before."]),
+      M(["¿Qué sentimiento domina?", "Which feeling is strongest?"], "Nostalgia", ["Anger", "Fear", "Boredom"], ["Nostalgia: extrañar una época que ya pasó.", "Nostalgia: missing a time that is over."]),
+      M(["«The end of the beginning» quiere decir…", "“The end of the beginning” means…"], "Una primera etapa de la vida terminó", ["La canción termina", "Empieza el invierno", "Se acaba la fiesta"], ["La etapa de la juventud (el comienzo) se terminó.", "The youth stage (the beginning) is over."]),
+      M(["¿Cómo ve su pasado?", "How does he see his past?"], "With love, but he knows it's gone", ["He hates it", "He doesn't remember it", "He wants to forget it"], ["Lo recuerda con cariño, pero sabe que no vuelve.", "He remembers it with love, but knows it won't come back."])
+    ]),
+    S(["Gramática: used to", "Grammar: used to"], [
+      "used to + verbo = algo que hacías antes y ya no: I used to live in Chicago. Negativa: didn't use to. Pregunta: Did you use to…?",
+      "used to + verb = something you did before but not now: I used to live in Chicago. Negative: didn't use to. Question: Did you use to…?"
+    ], [
+      M("I ___ live in Chicago, but now I live in LA.", "used to", ["use to", "am used to"], ["Hábito o estado del pasado: used to + verbo.", "Past habit or state: used to + verb."], { "am used to": ["be used to = estar acostumbrado. Aquí es used to (antes).", "be used to = be accustomed to. Here it's used to (before)."] }),
+      M("She didn't ___ like coffee.", "use to", ["used to", "uses to"], ["Con didn't, sin -d: didn't use to.", "With didn't, no -d: didn't use to."], { "used to": ["Después de didn't el verbo vuelve a la forma base: use to.", "After didn't, the verb goes back to the base form: use to."] }),
+      M("___ you use to play in a band?", "Did", ["Do", "Were"], ["Pregunta en pasado: Did you use to…?", "Past question: Did you use to…?"]),
+      M("We used to ___ out every weekend.", "go", ["going", "went"], ["used to + verbo base: go.", "used to + base verb: go."]),
+      W(["He ___ (be) shy, but now he's very confident.", "He ___ (be) shy, but now he's very confident."], ["used to be"], ["Antes sí, ahora no → used to be.", "Before yes, now no → used to be."]),
+      W(["I ___ (not / have) a car when I was young.", "I ___ (not / have) a car when I was young."], ["didn't use to have", "did not use to have"], ["Negativa: didn't use to + verbo.", "Negative: didn't use to + verb."]),
+      W(["They ___ (live) near the lake.", "They ___ (live) near the lake."], ["used to live"], ["used to + live.", "used to + live."])
+    ]),
+    S(["Pasado o presente", "Past or present"], ["¿Qué tiempo verbal necesita la frase?", "Which tense does the sentence need?"], [
+      M("When I was 20, I ___ in a small apartment.", "lived", ["live", "am living"], ["When I was 20 → pasado: lived.", "When I was 20 → past: lived."]),
+      M("Now I ___ in a big city.", "live", ["lived", "used to live"], ["Now → presente: live.", "Now → present: live."], { "used to live": ["used to habla del pasado. Con now: live.", "used to is about the past. With now: live."] }),
+      M("I ___ my old friends a lot.", "miss", ["lose", "lost"], ["miss = extrañar.", "miss = feel sad because someone is not with you."], { lose: ["lose = perder. Extrañar = miss.", "lose = perder. Extrañar = miss."] }),
+      M("Every time I go back home, I ___ young again.", "feel", ["felt", "feels"], ["Every time + presente (hábito): I feel.", "Every time + present (habit): I feel."])
+    ]),
+    S(["Vocabulario para hablar de la canción", "Vocabulary to talk about the song"], ["Elige el significado.", "Choose the meaning."], [
+      M("nostalgia", "nostalgia (extrañar el pasado)", ["dolor de cabeza", "nuevo comienzo"], ["Feeling nostalgic = extrañar una época.", "Feeling nostalgic = missing an old time."]),
+      M("hometown", "ciudad natal", ["centro de la ciudad", "pueblo vecino"], ["hometown = donde creciste.", "hometown = where you grew up."]),
+      M("to go back", "volver / regresar", ["ir hacia atrás de espaldas", "devolver"], ["go back = regresar a un lugar.", "go back = return to a place."]),
+      M("to miss", "extrañar", ["perder", "fallar"], ["I miss you = te extraño (también puede ser «fallar» un tiro).", "I miss you = I feel sad you're not here."]),
+      M("youth", "juventud", ["tú", "jugo"], ["youth = la época de joven.", "youth = the time when you are young."])
+    ])
+  ]);
+  end.speaking = speak([
+    { q: "Is there a place that reminds you of your youth?", hint: ["… reminds me of… / When I go there, I feel…", "… reminds me of… / When I go there, I feel…"],
+      a: ["My grandmother's house reminds me of my childhood.", "When I go back to my hometown, I feel young again.", "The beach near my school reminds me of my friends."] },
+    { q: "What did you use to do when you were a teenager?", hint: ["I used to… / I didn't use to…", "I used to… / I didn't use to…"],
+      a: ["I used to play soccer every afternoon.", "I used to listen to rock music all day.", "I didn't use to like vegetables, but now I love them."] },
+    { q: "How are you different now from 10 years ago?", hint: ["I used to…, but now I…", "I used to…, but now I…"],
+      a: ["I used to be very shy, but now I talk to everybody.", "I used to live with my parents, but now I live alone.", "I used to work at night; now I have a normal schedule."] },
+    { q: "Do you think nostalgia is a good or a bad feeling?", hint: ["Da tu opinión y una razón.", "Give your opinion and a reason."],
+      a: ["I think it's both: it's nice to remember, but it can be sad.", "It's good because it reminds us of what's important.", "It's bad when you live in the past and forget the present."] }
+  ]);
+
+  window.YEB_EXERCISES.push(care, night, end);
+})();

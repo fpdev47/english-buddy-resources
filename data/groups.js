@@ -25,6 +25,8 @@ window.YEB_EX_GROUPS = [
     topics: ["going-to", "can", "should-have-to", "imperativo", "adverbios-modo"] },
   { id: "mas", title: { es: "Más allá del libro", en: "Beyond the book" }, sub: { es: "A2–B2", en: "A2–B2" },
     topics: ["pasado-simple", "presente-perfecto", "comparativos", "segundo-condicional", "whose-posesivo", "dobles-negativos", "falsos-amigos", "make-do"] },
+  { id: "canciones", title: { es: "Aprende con canciones", en: "Learn with songs" }, sub: { es: "A1–B2 · pestaña Songs", en: "A1–B2 · Songs tab" },
+    topics: ["song-i-dont-care", "song-night-changes", "song-end-of-beginning"] },
   { id: "lecturas", title: { es: "Vocabulario de lecturas", en: "Vocabulary from readings" }, sub: { es: "B2", en: "B2" },
     topics: ["steve-jobs"] }
 ];

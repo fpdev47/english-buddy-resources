@@ -38,6 +38,8 @@
   // Classes: calendar, package, syllabus and Zoom link (assets/classes.js + data/classes.js)
   const CLASSES = window.YEB_CLASSES_UI || { has: () => false, studentHTML: () => "", mountTeacher() {}, refresh() {}, tab: () => "", editorTitle: () => "" };
   const HAS_CLASSES = !TEACHER && !!(student && CLASSES.has(student.id));
+  // Songs: lyrics notebook, notes and a sticky player (assets/songs.js + data/songs.js)
+  const SONGS = window.YEB_SONGS_UI || { has: () => false, tab: () => "", exists: () => false, index: () => [], mount() {}, unmount() {} };
 
   const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const TOPIC_ICONS = {
@@ -175,6 +177,9 @@
       state.mode = "alumnos";
     } else if (a === "clases" && HAS_CLASSES) {
       state.mode = "clases";
+    } else if (a === "canciones" && SONGS.has()) {
+      state.mode = "canciones";
+      state.song = SONGS.exists(b) ? b : null;
     } else if (a === "leer") {
       state.mode = "leer";
       if (READINGS.some((x) => x.id === b)) state.readTopic = b;
@@ -184,10 +189,10 @@
     }
   }
   function writeHash() {
-    const h = state.mode === "inicio" ? "" : state.mode === "progreso" ? "#progreso" : state.mode === "pizarra" ? "#pizarra" : state.mode === "alumnos" ? "#alumnos" : state.mode === "clases" ? "#clases" : state.mode === "practicar" ? `#practicar/${state.exTopic}` : state.mode === "leer" ? `#leer/${state.readTopic}` : state.topic === "guardados" ? "" : `#${state.topic}`;
+    const h = state.mode === "inicio" ? "" : state.mode === "progreso" ? "#progreso" : state.mode === "pizarra" ? "#pizarra" : state.mode === "alumnos" ? "#alumnos" : state.mode === "clases" ? "#clases" : state.mode === "canciones" ? `#canciones${state.song ? `/${state.song}` : ""}` : state.mode === "practicar" ? `#practicar/${state.exTopic}` : state.mode === "leer" ? `#leer/${state.readTopic}` : state.topic === "guardados" ? "" : `#${state.topic}`;
     history.replaceState(null, "", h || location.pathname);
     // Remember the last place they studied, to offer it on the home screen
-    if (h && state.mode !== "progreso" && state.mode !== "pizarra" && state.mode !== "alumnos" && state.mode !== "clases" && state.last !== h) { state.last = h; save(); }
+    if (h && state.mode !== "progreso" && state.mode !== "pizarra" && state.mode !== "alumnos" && state.mode !== "clases" && state.mode !== "canciones" && state.last !== h) { state.last = h; save(); }
   }
   readHash();
 
@@ -204,7 +209,7 @@
     document.querySelectorAll(".mode-btn").forEach((b) => b.setAttribute("aria-selected", b.dataset.mode === state.mode));
     $("#topics-title").textContent = state.mode === "practicar" ? t("topicsPractice") : state.mode === "leer" ? t("topicsRead") : t("topicsListen");
     // The progress page has no topics row
-    const noTopics = state.mode === "progreso" || state.mode === "inicio" || state.mode === "pizarra" || state.mode === "alumnos" || state.mode === "clases";
+    const noTopics = state.mode === "progreso" || state.mode === "inicio" || state.mode === "pizarra" || state.mode === "alumnos" || state.mode === "clases" || state.mode === "canciones";
     // The teacher's board: a full page here, or the floating window everywhere else
     BOARD.pageMode(state.mode === "pizarra");
     $(".topics-label").style.display = $(".topics-wrap").style.display = noTopics ? "none" : "";
@@ -227,7 +232,7 @@
 
   // ——— Topics row ———
   function renderTopics() {
-    if (state.mode === "progreso" || state.mode === "inicio" || state.mode === "pizarra" || state.mode === "alumnos" || state.mode === "clases") return;
+    if (state.mode === "progreso" || state.mode === "inicio" || state.mode === "pizarra" || state.mode === "alumnos" || state.mode === "clases" || state.mode === "canciones") return;
     let tiles;
     if (state.mode === "practicar") {
       // Only the current topic, plus a button that opens every topic grouped like the book
@@ -1312,8 +1317,14 @@
   function renderPanel() {
     stopSpeaking();
     hideGloss();
-    $("#panel").innerHTML = state.mode === "clases" ? `<div class="cl">${CLASSES.studentHTML(student.id)}</div>` : state.mode === "alumnos" ? renderTeacher() : state.mode === "pizarra" ? `<div class="bd-page" id="bd-host"></div>` : state.mode === "inicio" ? renderHome() : state.mode === "progreso" ? renderProgress() : state.mode === "practicar" ? renderPractice() : state.mode === "leer" ? renderRead() : renderListen();
+    SONGS.unmount();
+    $("#panel").innerHTML = state.mode === "canciones" ? `<div id="sg-host"></div>` : state.mode === "clases" ? `<div class="cl">${CLASSES.studentHTML(student.id)}</div>` : state.mode === "alumnos" ? renderTeacher() : state.mode === "pizarra" ? `<div class="bd-page" id="bd-host"></div>` : state.mode === "inicio" ? renderHome() : state.mode === "progreso" ? renderProgress() : state.mode === "practicar" ? renderPractice() : state.mode === "leer" ? renderRead() : renderListen();
     if (state.mode === "pizarra") BOARD.mountPage($("#bd-host"));
+    if (state.mode === "canciones") SONGS.mount($("#sg-host"), {
+      uid: VIEWAS ? `view-${VIEWAS.id}` : student ? student.id : "guest", songId: state.song,
+      onNav: (id) => { state.song = id; save(); writeHash(); },
+      onExercises: (id) => { if (!EXERCISES.some((x) => x.id === id)) return; state.mode = "practicar"; state.exTopic = id; save(); writeHash(); render(); $(".topics-label").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
     if (state.mode === "alumnos" && $("#cl-host")) CLASSES.mountTeacher($("#cl-host"));
     syncStuck(); spySection();
   }
@@ -1804,6 +1815,7 @@
         ${card("practicar", TOPIC_ICONS.ejercicio, t("practice"), t("homePractice")(EXERCISES.length), ex && p.done && ex.id !== resumeId ? t("homeContinue")(topicTitle(ex), p.done, p.total) : "")}
         ${card("escuchar", TOPIC_ICONS.aprender, t("listen"), t("homeListen")(shadow, channels.length), "")}
         ${card("leer", TOPIC_ICONS.lectura, t("reading"), t("homeRead")(READINGS.length), rd && progress(rd).done && rd.id !== resumeId ? t("homeContinue")(rd.title, progress(rd).done, progress(rd).total) : "")}
+        ${SONGS.has() ? card("canciones", svg("M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"), SONGS.tab(), t("homeSongs"), "") : ""}
         ${card("progreso", svg("M4 20V11M10 20V5M16 20v-6M3 20h18"), t("progressTab"), t("homeProgress"), student ? t("homeStreak")(n, fmtTime(totalMs())) : "")}
         ${HAS_CLASSES ? card("clases", svg("M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"), CLASSES.tab(), t("homeClasses"), "") : ""}
         ${TEACHER ? card("alumnos", svg("M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"), tt("tab"), tt("homeText"), "") : ""}
@@ -1818,7 +1830,7 @@
   function searchIndex() {
     const lang = isEN() ? "en" : "es";
     if (sIndex && sIndexLang === lang) return sIndex;
-    const KIND = isEN() ? { ex: "Practice", rd: "Reading", sec: "Listen", ch: "Channel / podcast", vid: "Shadowing video" } : { ex: "Practicar", rd: "Lectura", sec: "Escuchar", ch: "Canal / podcast", vid: "Video de shadowing" };
+    const KIND = isEN() ? { ex: "Practice", rd: "Reading", sec: "Listen", ch: "Channel / podcast", vid: "Shadowing video", song: "Song" } : { ex: "Practicar", rd: "Lectura", sec: "Escuchar", ch: "Canal / podcast", vid: "Video de shadowing", song: "Canción" };
     const entry = (kind, label, sub, hash, titles, meta, body) => ({ kind: KIND[kind], label, sub, hash, title: sNorm(titles.join(" ")), meta: sNorm(meta.join(" ")), body: body.filter((v) => v && v.length > 1), bodyN: null });
     sIndex = [
       ...EXERCISES.map((x) => { const tr = exT(x) || {}, g = topicGroup(x.id); return entry("ex", topicTitle(x), `${x.level} · ${pickLang((exT(x) || x).text) || ""}`, `#practicar/${x.id}`,
@@ -1826,6 +1838,7 @@
       ...READINGS.map((x) => entry("rd", x.title, `${x.level}${x.minutes ? ` · ${t("minRead")(x.minutes)}` : ""}`, `#leer/${x.id}`, [x.title, sStrings(x.titleEn || "").join(" ")], [x.level, sStrings(x.tags || "").join(" ")], [...sStrings(x.text), ...sStrings(x.vocab || [])])),
       ...sections.map((sc) => entry("sec", secT(sc).title || sc.title, secT(sc).text || sc.text || "", `#${sc.id}`, [sc.title, sc.short, (EN.sections[sc.id] || {}).title, (EN.sections[sc.id] || {}).short], [], [sc.text, (EN.sections[sc.id] || {}).text])),
       ...channels.map((c) => { const sc = sections.find((x) => x.id === c.section); return entry("ch", c.name, `${sc ? secT(sc).short || sc.short : ""}${c.host ? ` · ${c.host}` : ""}`, `#${c.section}`, [c.name], [c.host, sStrings(c.level).join(" "), c.accent, c.format], [c.text, EN.channels[c.name]]); }),
+      ...SONGS.index().map((s) => entry("song", `${s.title} · ${s.artist}`, `${s.level} · ${s.focus}`, `#canciones/${s.id}`, [s.title, s.artist, "song cancion music musica"], [s.level, s.focus], [s.about])),
       ...(window.YEB_SHADOWING || []).map((v) => entry("vid", v.title, v.channel || "", "#shadowing", [v.title], [v.channel, v.cat], []))
     ];
     sIndexLang = lang;

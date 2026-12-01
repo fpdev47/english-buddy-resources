@@ -1,0 +1,87 @@
+/*
+  Canciones (pestaña «Songs», #canciones). Cada canción usa el video oficial de YouTube.
+
+  Las letras NO se publican aquí (tienen derechos de autor). Cada persona pega la letra en su
+  cuaderno de la canción y queda guardada en su navegador, junto con sus notas y los tiempos de
+  cada línea. El profesor puede exportar su cuaderno (letra + notas + tiempos) y compartirlo
+  con el estudiante, que lo importa.
+
+  Campos:
+    id, title, artist, year, yt (id del video), level
+    focus  = { es, en }   qué gramática y vocabulario trabaja
+    about  = { es, en }   de qué trata (sin citar la letra)
+    practice = id del tema de ejercicios (data/exercises-songs.js)
+    tasks  = { before: [[es, en], …], while: […], after: […] }   guía para usarla en clase
+*/
+window.YEB_SONGS = [
+  {
+    id: "i-dont-care", title: "I Don't Care", artist: "Ed Sheeran & Justin Bieber", year: 2019, yt: "y83x7MgzWOA", level: "A1–A2",
+    focus: { es: "like / don't like + sustantivos y verbos (-ing), sentimientos", en: "like / don't like + nouns and verbs (-ing), feelings" },
+    about: {
+      es: "Dos personas en una fiesta que no disfrutan: no les gusta el lugar ni la gente, se sienten fuera de lugar… pero con la persona que quieren al lado, todo está bien.",
+      en: "Two people at a party they don't enjoy: they don't like the place or the crowd and feel out of place… but with the person they love next to them, everything is fine."
+    },
+    practice: "song-i-dont-care",
+    tasks: {
+      before: [
+        ["¿Te gustan las fiestas grandes? ¿Qué te gusta y qué no te gusta de ellas?", "Do you like big parties? What do you like and not like about them?"],
+        ["Mira el título: «I don't care». ¿Qué crees que no le importa al cantante?", "Look at the title: “I don't care”. What do you think the singer doesn't care about?"]
+      ],
+      while: [
+        ["Primera escucha: ¿dónde están? ¿Cómo se siente el cantante al principio?", "First listen: where are they? How does the singer feel at the beginning?"],
+        ["Marca con una nota cada negativa con don't (don't care…) y cada like / don't like.", "Add a note for every negative with don't (don't care…) and every like / don't like."],
+        ["Usa «Pausa por línea» y repite cada línea en voz alta (shadowing).", "Turn on “Pause each line” and repeat each line out loud (shadowing)."]
+      ],
+      after: [
+        ["¿Por qué al final al cantante «no le importa»? Explícalo con tus palabras.", "Why doesn't the singer “care” in the end? Explain it in your own words."],
+        ["Escribe tres cosas que no te gustan de las fiestas y una persona con quien todo es mejor.", "Write three things you don't like about parties and one person who makes everything better."]
+      ]
+    }
+  },
+  {
+    id: "night-changes", title: "Night Changes", artist: "One Direction", year: 2014, yt: "syFZfO_wfMQ", level: "A2–B1",
+    focus: { es: "Presente continuo para cambios (getting older), comparativos, futuro con gonna / will", en: "Present continuous for change (getting older), comparatives, future with gonna / will" },
+    about: {
+      es: "Una pareja sale de noche. El tiempo pasa, crecen y las noches cambian, pero el cantante promete que lo que siente por ella no va a cambiar.",
+      en: "A couple goes out at night. Time passes, they grow up and the nights change, but the singer promises that his feelings for her won't change."
+    },
+    practice: "song-night-changes",
+    tasks: {
+      before: [
+        ["¿Qué cosas cambian cuando creces? ¿Qué cosas no cambian?", "What changes when you grow up? What doesn't change?"],
+        ["Repasa el presente continuo: am / is / are + -ing.", "Review the present continuous: am / is / are + -ing."]
+      ],
+      while: [
+        ["Marca en verde los verbos en -ing y escribe en la nota si es acción ahora o un cambio.", "Highlight the -ing verbs and write in the note if it's an action now or a change."],
+        ["Busca un comparativo (older, faster…) y una promesa sobre el futuro (gonna / will).", "Find a comparative (older, faster…) and a promise about the future (gonna / will)."]
+      ],
+      after: [
+        ["¿Cuál es la idea principal de la canción en una frase?", "What's the main idea of the song in one sentence?"],
+        ["Habla 1 minuto: «Things are changing in my life: I'm getting…»", "Speak for 1 minute: “Things are changing in my life: I'm getting…”"]
+      ]
+    }
+  },
+  {
+    id: "end-of-beginning", title: "End of Beginning", artist: "Djo", year: 2022, yt: "xy3AcmW0lrQ", level: "B1–B2",
+    focus: { es: "Pasado vs. presente, nostalgia y sentimientos; extra: used to", en: "Past vs. present, nostalgia and feelings; extra: used to" },
+    about: {
+      es: "El cantante vuelve con la memoria a Chicago, la ciudad de su juventud. Siente nostalgia por la persona que era y entiende que esa etapa terminó: es «el fin del comienzo».",
+      en: "The singer goes back in his mind to Chicago, the city of his youth. He feels nostalgic for the person he used to be and understands that stage is over: it's “the end of the beginning”."
+    },
+    practice: "song-end-of-beginning",
+    tasks: {
+      before: [
+        ["¿Hay una ciudad o una época de tu vida que extrañas? ¿Por qué?", "Is there a city or a time in your life that you miss? Why?"],
+        ["¿Qué crees que significa «the end of the beginning»?", "What do you think “the end of the beginning” means?"]
+      ],
+      while: [
+        ["Marca los verbos en pasado y los verbos en presente: ¿cuándo habla del pasado y cuándo de ahora?", "Highlight past and present verbs: when is he talking about the past and when about now?"],
+        ["Anota las palabras de sentimientos y de lugares.", "Note the words about feelings and places."]
+      ],
+      after: [
+        ["¿Cómo se siente el cantante sobre su pasado: feliz, triste o las dos cosas?", "How does the singer feel about his past: happy, sad or both?"],
+        ["Escribe 4 frases con used to sobre tu vida hace 10 años.", "Write 4 sentences with used to about your life 10 years ago."]
+      ]
+    }
+  }
+];

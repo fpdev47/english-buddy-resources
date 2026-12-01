@@ -230,3 +230,12 @@ En **Students → Progress**, cada estudiante tiene el botón **View as …**: a
 ## Pizarra en pantalla completa
 
 El botón de las cuatro esquinas (junto a PDF) pone la pizarra en pantalla completa; **Esc** sale.
+
+## Canciones (#canciones)
+
+- Lista de canciones en `data/songs.js` (video oficial de YouTube, nivel, enfoque, de qué trata y guía para clase). Ejercicios en `data/exercises-songs.js` (grupo «Aprende con canciones»).
+- **Las letras no se publican** (derechos de autor). Cada persona pega la letra en el cuaderno de la canción; queda en su navegador junto con sus notas y tiempos. «Exportar cuaderno» descarga un archivo `.json` que el estudiante puede «Importar».
+- Cuaderno: selecciona palabras → elige tipo de nota (vocabulario, gramática / tiempo, expresión, pronunciación, cultura, nota) → escribe. El «+» de cada línea agrega una nota a la línea completa. Toca el tipo de una nota para cambiarlo.
+- «Sincronizar»: con la canción sonando, Enter (o «Marcar») al empezar cada línea; Backspace deshace. También acepta letras LRC (`[00:12.50] línea`).
+- Reproductor fijo: ±5 s, línea anterior / siguiente, velocidad, «Pausa por línea», «Repetir línea», «Seguir la letra». Teclas: Espacio, ← →, ↑ ↓, P, R.
+- Para agregar una canción: un objeto más en `data/songs.js` (id del video en `yt`) y, si quieres, su tema de ejercicios.
