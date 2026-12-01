@@ -1595,3 +1595,10 @@ html.sg-open .bw-fab { bottom: 130px; }
   .sg-bl { display: inline; white-space: nowrap; }
 }
 .sg-opts2[hidden] { display: none; }
+/* Expressions in the lyrics: dotted underline; the whole expression lights up on hover */
+.sg-line .w.ph { text-decoration: underline dotted 2px; text-decoration-color: color-mix(in srgb, var(--brand) 70%, transparent); text-underline-offset: 5px; }
+.sg-line .w.ph-on { background: color-mix(in srgb, var(--lime) 55%, transparent); color: var(--ink); }
+.sg-g-ph { display: grid; gap: 2px; margin-bottom: 8px; padding: 8px 10px; border-radius: 10px; background: var(--tag-bg); border-left: 3px solid var(--brand); }
+.sg-g-ph small { font-weight: 800; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+.sg-g-ph strong { font-family: var(--font-head); font-size: 16px; color: var(--brand-ink); }
+.sg-g-ph span { color: var(--ink); font-size: 14px; }

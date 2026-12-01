@@ -42,7 +42,7 @@
       offHelp: (v) => `If the highlighted line comes before or after the singer, move it. Now: ${v > 0 ? "+" : ""}${v.toFixed(1)} s`,
       exportB: "Export notebook", importB: "Import notebook", source: "Synced lyrics: LRCLIB · translations: MyMemory",
       kinds: { vocab: "Vocabulary", grammar: "Grammar / tense", phrase: "Expression", pron: "Pronunciation", culture: "Culture", note: "Note" },
-      notePh: "Explain it here…", del: "Delete note", playLine: "Play line", trLine: "Translate line", trUnder: "Show under the line", lineMeans: "The whole line:", addNote: "Add note", teacher: "Teacher's note", translating: "Translating…", trFail: "No translation right now.",
+      notePh: "Explain it here…", del: "Delete note", playLine: "Play line", trLine: "Translate line", trUnder: "Show under the line", lineMeans: "The whole line:", addNote: "Add note", teacher: "Teacher's note", expression: "Expression", pPhrase: "What does this expression mean?", pPhraseI: "It's in the song. Choose its natural meaning (not word for word).", translating: "Translating…", trFail: "No translation right now.",
       syncOn: "Sync: play the song and tap «Mark» (or press Enter) when each highlighted line starts.", mark: "Mark", undoMark: "Undo", done: "Done", syncDone: "All lines have a time.",
       play: "Play", pause: "Pause", prevLine: "Previous line", nextLine: "Next line", speed: "Speed", linePause: "Pause each line", loop: "Repeat line", follow: "Follow the song", followHelp: "On: the line being sung is highlighted and the lyrics scroll with the song. Off: the lyrics stay still.", followOff: "Following the song: off", followOn: "Following the song: on", video: "Watch the music video",
       ytError: "This video can't play here.", openYT: "Open on YouTube", imported: "Notebook imported.", importErr: "That file isn't a song notebook.",
@@ -64,7 +64,7 @@
       offHelp: (v) => `Si la línea marcada va antes o después del cantante, muévela. Ahora: ${v > 0 ? "+" : ""}${v.toFixed(1)} s`,
       exportB: "Exportar cuaderno", importB: "Importar cuaderno", source: "Letra sincronizada: LRCLIB · traducciones: MyMemory",
       kinds: { vocab: "Vocabulario", grammar: "Gramática / tiempo", phrase: "Expresión", pron: "Pronunciación", culture: "Cultura", note: "Nota" },
-      notePh: "Explícalo aquí…", del: "Borrar nota", playLine: "Reproducir línea", trLine: "Traducir línea", trUnder: "Mostrar bajo la línea", lineMeans: "La línea completa:", addNote: "Agregar nota", teacher: "Nota del profesor", translating: "Traduciendo…", trFail: "Sin traducción por ahora.",
+      notePh: "Explícalo aquí…", del: "Borrar nota", playLine: "Reproducir línea", trLine: "Traducir línea", trUnder: "Mostrar bajo la línea", lineMeans: "La línea completa:", addNote: "Agregar nota", teacher: "Nota del profesor", expression: "Expresión", pPhrase: "¿Qué significa esta expresión?", pPhraseI: "Está en la canción. Elige su significado natural (no palabra por palabra).", translating: "Traduciendo…", trFail: "Sin traducción por ahora.",
       syncOn: "Sincronizar: reproduce la canción y toca «Marcar» (o Enter) cuando empiece cada línea resaltada.", mark: "Marcar", undoMark: "Deshacer", done: "Listo", syncDone: "Todas las líneas tienen tiempo.",
       play: "Reproducir", pause: "Pausar", prevLine: "Línea anterior", nextLine: "Línea siguiente", speed: "Velocidad", linePause: "Pausa por línea", loop: "Repetir línea", follow: "Seguir la canción", followHelp: "Sí: se marca la línea que suena y la letra avanza con la canción. No: la letra se queda quieta.", followOff: "Seguir la canción: desactivado", followOn: "Seguir la canción: activado", video: "Ver el videoclip",
       ytError: "Este video no se puede reproducir aquí.", openYT: "Abrir en YouTube", imported: "Cuaderno importado.", importErr: "Ese archivo no es un cuaderno de canción.",
@@ -81,6 +81,30 @@
   // A word, with its contraction if it has one (don't, I'm, heading')
   const WORD = /[A-Za-z]+(?:['’ʼ][A-Za-z]+)*/g;
   const STOP = new Set("the a an and or but so to of in on at for with from by is are was were be been am i you he she it we they me my your his her our their its this that these those oh ooh yeah la na hey uh no not do does did don't i'm you're it's that's can't won't just".split(" "));
+
+  // ——— Expressions (data/song-phrases.js): found in each line, longest first ———
+  const PH = window.YEB_SONG_PHRASES || [];
+  const PH_RE = [];
+  PH.forEach((e, k) => (e.f || []).forEach((form) => {
+    const src = form.trim().split(/\s+/).map((w) => (w === "*" ? "[A-Za-z'’]+" : w.replace(/[.?+^$()[\]{}|\\]/g, "\\$&").replace(/'/g, "['’ʼ]?"))).join("\\s+");
+    PH_RE.push({ k, re: new RegExp(`(?<![A-Za-z'’])${src}(?![A-Za-z'’])`, "gi"), len: form.length });
+  }));
+  PH_RE.sort((a, b) => b.len - a.len);
+  const phCache = {};
+  function phrasesIn(line) {
+    if (line in phCache) return phCache[line];
+    const found = [];
+    PH_RE.forEach(({ k, re }) => {
+      re.lastIndex = 0; let m;
+      while ((m = re.exec(line))) {
+        const a = m.index, b = a + m[0].length;
+        if (!found.some((x) => a < x.end && b > x.start)) found.push({ start: a, end: b, k, text: m[0] });
+        if (m[0].length === 0) re.lastIndex++;
+      }
+    });
+    return (phCache[line] = found.sort((x, y) => x.start - y.start));
+  }
+  const phMeaning = (k) => { const e = PH[k], sp = e && e.songs && song && e.songs[song.id]; return sp ? L(sp) : e ? (isEN() ? e.en : e.es) : ""; };
 
   // ——— Storage ———
   // Each person's notebook (notes, timing, own lyrics, practice results) lives in their own session
@@ -219,9 +243,13 @@
   function lineHTML(s, i) {
     const notes = book.notes.filter((n) => n.line === i && n.end > n.start);
     const noteAt = (a, b) => notes.find((n) => a >= n.start && b <= n.end);
+    const phs = phrasesIn(s), phAt = (a, b) => phs.find((p) => a >= p.start && b <= p.end);
     let html = "", k = 0;
     s.replace(/([A-Za-z0-9][A-Za-z0-9'’\-]*)|([^A-Za-z0-9]+)/g, (m, w, other, off) => {
-      if (w) { const n = noteAt(off, off + w.length); html += `<span class="w${n ? ` hl k-${n.kind}` : ""}" data-k="${k++}" data-o="${off}"${n ? ` data-n="${n.id}"` : ""}>${esc(w)}</span>`; }
+      if (w) {
+        const n = noteAt(off, off + w.length), p = phAt(off, off + w.length);
+        html += `<span class="w${n ? ` hl k-${n.kind}` : ""}${p ? " ph" : ""}" data-k="${k++}" data-o="${off}"${n ? ` data-n="${n.id}"` : ""}${p ? ` data-pk="${p.k}" data-ps="${p.start}" data-pe="${p.end}"` : ""}>${esc(w)}</span>`;
+      }
       else html += esc(other);
       return m;
     });
@@ -285,16 +313,23 @@
       return { i, words: w, bank: sh, picked: [], done: false, msg: "" };
     });
     const mean = take(3).map((i) => ({ i, opts: shuffle([i, ...shuffle(others.filter((x) => x !== i && norm(lines()[x]) !== norm(lines()[i]))).slice(0, 2)]), pick: null }));
-    prac = { cloze, heard, order, mean };
+    // Expressions found in the lyrics (one question each, up to 4), with meanings of other expressions as options
+    const seenK = new Set(), phQs = [];
+    shuffle(lyricIdx()).forEach((i) => phrasesIn(lines()[i]).forEach((p) => { if (!seenK.has(p.k) && T(i) != null && phQs.length < 4) { seenK.add(p.k); phQs.push({ i, k: p.k, text: p.text }); } }));
+    const phrase = phQs.map((q) => {
+      const others = shuffle(PH.map((e, k) => k).filter((k) => k !== q.k && phMeaning(k) !== phMeaning(q.k))).slice(0, 2);
+      return { ...q, opts: shuffle([q.k, ...others]), pick: null };
+    });
+    prac = { cloze, heard, order, mean, phrase };
     // Translations for «What does it mean?»
     mean.forEach((q) => q.opts.forEach((o) => translate(lines()[o]).then(() => { if (view === "practice") renderPracticePart("mean"); })));
   }
   // Results of the current round (best and last), saved in the person's notebook
   function recordPractice() {
     if (!prac || prac.empty) return;
-    const total = prac.cloze.length + prac.heard.length + prac.order.length + prac.mean.length;
-    const answered = prac.cloze.filter((q) => q.done).length + prac.heard.filter((q) => q.pick != null).length + prac.order.filter((q) => q.done).length + prac.mean.filter((q) => q.pick != null).length;
-    const good = prac.cloze.filter((q) => q.done && !q.revealed).length + prac.heard.filter((q) => q.pick === q.i).length + prac.order.filter((q) => q.done && !q.revealed).length + prac.mean.filter((q) => q.pick === q.i).length;
+    const total = prac.cloze.length + prac.heard.length + prac.order.length + prac.mean.length + prac.phrase.length;
+    const answered = prac.cloze.filter((q) => q.done).length + prac.heard.filter((q) => q.pick != null).length + prac.order.filter((q) => q.done).length + prac.mean.filter((q) => q.pick != null).length + prac.phrase.filter((q) => q.pick != null).length;
+    const good = prac.cloze.filter((q) => q.done && !q.revealed).length + prac.heard.filter((q) => q.pick === q.i).length + prac.order.filter((q) => q.done && !q.revealed).length + prac.mean.filter((q) => q.pick === q.i).length + prac.phrase.filter((q) => q.pick === q.k).length;
     const pr0 = book.prac || { rounds: 0, best: 0 };
     if (!prac.counted && answered) { prac.counted = true; pr0.rounds = (pr0.rounds || 0) + 1; }
     book.prac = { ...pr0, last: good, total, best: Math.max(pr0.best || 0, good), at: Date.now() };
@@ -318,13 +353,14 @@
     if (!book.lyrics.trim()) return `<div class="sg-paper sg-state"><p>${esc(tx("needLyrics"))}</p></div>`;
     if (!prac) newRound();
     if (prac.empty) return `<div class="sg-paper sg-state"><p>${esc(tx("needLyrics"))}</p></div>`;
-    const total = prac.cloze.length + prac.heard.length + prac.order.length + prac.mean.length;
-    const good = prac.cloze.filter((q) => q.done && !q.revealed).length + prac.heard.filter((q) => q.pick === q.i).length + prac.order.filter((q) => q.done && !q.revealed).length + prac.mean.filter((q) => q.pick === q.i).length;
+    const total = prac.cloze.length + prac.heard.length + prac.order.length + prac.mean.length + prac.phrase.length;
+    const good = prac.cloze.filter((q) => q.done && !q.revealed).length + prac.heard.filter((q) => q.pick === q.i).length + prac.order.filter((q) => q.done && !q.revealed).length + prac.mean.filter((q) => q.pick === q.i).length + prac.phrase.filter((q) => q.pick === q.k).length;
     return `<div class="sg-prac">
       <div class="sg-prac-head"><p>${esc(tx("pIntro"))}</p><span class="sg-score">${esc(tx("score")(good, total))}</span><button type="button" class="sg-tool" data-sg="round">${svg("M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5")}${esc(tx("newRound"))}</button></div>
       <section class="sg-ps" data-part="cloze"><h3>${esc(tx("pCloze"))}</h3><p class="sg-muted">${esc(tx("pClozeI"))}</p>${clozeHTML()}</section>
       <section class="sg-ps" data-part="heard"><h3>${esc(tx("pHeard"))}</h3><p class="sg-muted">${esc(tx("pHeardI"))}</p>${heardHTML()}</section>
       <section class="sg-ps" data-part="order"><h3>${esc(tx("pOrder"))}</h3><p class="sg-muted">${esc(tx("pOrderI"))}</p>${orderHTML()}</section>
+      ${prac.phrase.length ? `<section class="sg-ps" data-part="phrase"><h3>${esc(tx("pPhrase"))}</h3><p class="sg-muted">${esc(tx("pPhraseI"))}</p>${phraseHTML()}</section>` : ""}
       <section class="sg-ps" data-part="mean"><h3>${esc(tx("pMean"))}</h3><p class="sg-muted">${esc(tx("pMeanI"))}</p>${meanHTML()}</section>
     </div>`;
   }
@@ -338,9 +374,10 @@
     const ready2 = q.opts.every((o) => trGet(lines()[o]) != null);
     return `<div class="sg-pq" data-q="${k}">${playBtn(q.i)}<div class="sg-pq-body"><p class="sg-mean-q">${esc(lines()[q.i])}</p><div class="sg-opts">${ready2 ? q.opts.map((o) => `<button type="button" class="sg-opt${q.pick != null ? (o === q.i ? " ok" : o === q.pick ? " bad" : "") : ""}" data-sg="mean" data-q="${k}" data-o="${o}"${q.pick != null ? " disabled" : ""}>${esc(trGet(lines()[o]) || "—")}</button>`).join("") : `<span class="sg-dim">${esc(tx("translating"))}</span>`}</div></div></div>`;
   }).join("");
+  const phraseHTML = () => prac.phrase.map((q, k) => `<div class="sg-pq" data-q="${k}">${playBtn(q.i)}<div class="sg-pq-body"><p class="sg-mean-q">«${esc(q.text)}»</p><div class="sg-opts">${q.opts.map((o) => `<button type="button" class="sg-opt${q.pick != null ? (o === q.k ? " ok" : o === q.pick ? " bad" : "") : ""}" data-sg="phrase" data-q="${k}" data-o="${o}"${q.pick != null ? " disabled" : ""}>${esc(phMeaning(o))}</button>`).join("")}</div></div></div>`).join("");
   function renderPracticePart(part) {
     const sec = host && host.querySelector(`.sg-ps[data-part="${part}"]`); if (!sec) return;
-    const body = { cloze: clozeHTML, heard: heardHTML, order: orderHTML, mean: meanHTML }[part]();
+    const body = { cloze: clozeHTML, heard: heardHTML, order: orderHTML, mean: meanHTML, phrase: phraseHTML }[part]();
     sec.querySelectorAll(".sg-pq").forEach((x) => x.remove());
     sec.insertAdjacentHTML("beforeend", body);
     const sc = host.querySelector(".sg-score");
@@ -634,7 +671,10 @@
     const n = w.dataset.n && book.notes.find((x) => x.id === w.dataset.n);
     const tr = trGet(word.toLowerCase()), line = lines()[i], ltr = trGet(line);
     const wait = `<span class="sg-dim">${esc(tx("translating"))}</span>`;
-    g.innerHTML = `<div class="sg-g-top"><strong>${esc(word)}</strong><span class="sg-g-tr">${tr != null ? esc(tr || "—") : wait}</span></div>
+    const phHTML = w.dataset.pk != null ? `<div class="sg-g-ph"><small>${esc(tx("expression"))}</small><strong>${esc(line.slice(+w.dataset.ps, +w.dataset.pe))}</strong><span>${esc(phMeaning(+w.dataset.pk))}</span></div>` : "";
+    row.querySelectorAll(".w.ph-on").forEach((x) => x.classList.remove("ph-on"));
+    if (w.dataset.pk != null) row.querySelectorAll(`.w[data-ps="${w.dataset.ps}"]`).forEach((x) => x.classList.add("ph-on"));
+    g.innerHTML = `${phHTML}<div class="sg-g-top"><strong>${esc(word)}</strong><span class="sg-g-tr">${tr != null ? esc(tr || "—") : wait}</span></div>
       <div class="sg-g-line"><small>${esc(tx("lineMeans"))}</small><span>${ltr != null ? esc(ltr || "—") : wait}</span></div>
       ${n && n.text ? `<div class="sg-g-note k-${n.kind}"><small>${esc(tx("teacher"))} · ${esc(tx("kinds")[n.kind])}</small>${esc(n.text)}</div>` : ""}
       <div class="sg-g-acts">
@@ -650,7 +690,7 @@
     if (tr == null) translate(word.toLowerCase()).then((v) => { if (glossWord === w && !g.hidden) { const s = g.querySelector(".sg-g-tr"); if (s) s.textContent = v || "—"; } });
     if (ltr == null) translate(line).then((v) => { if (glossWord === w && !g.hidden) { const s = g.querySelector(".sg-g-line span"); if (s) s.textContent = v || "—"; } });
   }
-  function hideGloss(force) { const g = $(".sg-gloss"); if (g && (force || !glossOpen)) { g.hidden = true; glossOpen = false; glossWord = null; } }
+  function hideGloss(force) { const g = $(".sg-gloss"); if (g && (force || !glossOpen)) { g.hidden = true; glossOpen = false; glossWord = null; host && host.querySelectorAll(".w.ph-on").forEach((x) => x.classList.remove("ph-on")); } }
 
   // ——— Export / import ———
   function exportBook() {
@@ -758,6 +798,7 @@
           break;
         }
         case "heard": prac.heard[q].pick = +b.dataset.o; answered(prac.heard[q].pick === prac.heard[q].i); renderPracticePart("heard"); break;
+        case "phrase": prac.phrase[q].pick = +b.dataset.o; answered(prac.phrase[q].pick === prac.phrase[q].k); renderPracticePart("phrase"); break;
         case "mean": prac.mean[q].pick = +b.dataset.o; answered(prac.mean[q].pick === prac.mean[q].i); renderPracticePart("mean"); break;
         case "ord-pick": case "ord-back": {
           const it = prac.order[q];

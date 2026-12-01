@@ -240,7 +240,8 @@ El botón de las cuatro esquinas (junto a PDF) pone la pizarra en pantalla compl
 - **Cada estudiante guarda lo suyo:** notas, ajustes, preferencias y resultados de «Practicar con la letra» se guardan en su sesión (`state.songs` y `state.songPrefs`, que se sincronizan con la nube cuando Supabase está activo). Las respuestas cuentan en su actividad del día y su racha.
 - La línea que suena se marca y las palabras se pintan mientras se cantan. Tocar una línea la reproduce.
 - Hover (o toque) en una palabra: traducción de la palabra y de la línea completa (MyMemory), nota del profesor, reproducir la línea, mostrar la traducción bajo la línea y agregar nota. «Traducción» muestra todas las líneas traducidas.
+- **Expresiones** (`data/song-phrases.js`): frases como «you got me», «gonna», «can't get enough» o «drive you crazy» se detectan solas en cualquier letra y quedan subrayadas con puntos. Al pasar el mouse (o tocar) se ilumina la frase entera y arriba del popup sale su traducción natural (no palabra por palabra). Una entrada puede tener un significado especial para una canción (`songs`). Para agregar una: copia una línea del archivo.
 - Notas: selecciona palabras → tipo de nota → escribe. «Exportar / Importar cuaderno» pasa notas (y letra) a otra persona.
-- «Practicar con la letra»: completar mientras escuchas, ¿qué línea escuchaste?, ordenar la línea y ¿qué significa? Se generan con la letra; «Nueva ronda» cambia las preguntas.
+- «Practicar con la letra»: completar mientras escuchas, ¿qué línea escuchaste?, ordenar la línea, ¿qué significa esta expresión? y ¿qué significa? Se generan con la letra; «Nueva ronda» cambia las preguntas.
 - Reproductor: línea anterior / play / siguiente, velocidad, pausa por línea, repetir línea y seguir la letra. Teclas: Espacio, ← →, ↑ ↓, P, R.
 - Para agregar una canción: un objeto más en `data/songs.js` (`yt` = audio oficial y `dur` su duración; `video` = videoclip; `lrc` si el nombre en LRCLIB es distinto).
