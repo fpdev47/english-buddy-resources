@@ -104,6 +104,41 @@
       ][i],
       en: Object.assign(it.en || {}, { q: FIND[1] })
     })))
+    ,
+    S(["De positivo a negativo", "From positive to negative"], [
+      "Escribe la frase en negativo. I / you / we / they → don't like. He / she / it → doesn't like (y like va sin -s).",
+      "Write the sentence in the negative. I / you / we / they → don't like. He / she / it → doesn't like (and like has no -s)."
+    ], [
+      W("I like fish. → I ___ fish.", ["don't like", "do not like", "I don't like fish", "I do not like fish"], ["I → don't like.", "I → don't like."]),
+      W("She likes cookies. → She ___ cookies.", ["doesn't like", "does not like", "She doesn't like cookies", "She does not like cookies"], ["likes → doesn't like (sin -s).", "likes → doesn't like (no -s)."]),
+      W("We like loud music. → ___", ["We don't like loud music", "We do not like loud music"], ["We → don't like.", "We → don't like."]),
+      W("My brother likes videogames. → ___", ["My brother doesn't like videogames", "My brother does not like videogames"], ["My brother = he → doesn't like.", "My brother = he → doesn't like."]),
+      W("They like airports. → ___", ["They don't like airports", "They do not like airports"], ["They → don't like.", "They → don't like."]),
+      W("My cat likes baths. → ___", ["My cat doesn't like baths", "My cat does not like baths"], ["My cat = it → doesn't like.", "My cat = it → doesn't like."]),
+      W("You like drama movies. → ___", ["You don't like drama movies", "You do not like drama movies"], ["You → don't like.", "You → don't like."]),
+      W("Sara loves cooking. → ___", ["Sara doesn't love cooking", "Sara does not love cooking"], ["loves → doesn't love. Igual que like.", "loves → doesn't love. Same as like."]),
+      W("I like to walk in the park. → ___", ["I don't like to walk in the park", "I do not like to walk in the park"], ["I → don't like to walk.", "I → don't like to walk."]),
+      W("My parents like classical music. → ___", ["My parents don't like classical music", "My parents do not like classical music"], ["My parents = they → don't like.", "My parents = they → don't like."]),
+      W("He hates buses. → ___", ["He doesn't hate buses", "He does not hate buses"], ["hates → doesn't hate.", "hates → doesn't hate."]),
+      W("Tom and I like jeans. → ___", ["Tom and I don't like jeans", "Tom and I do not like jeans"], ["Tom and I = we → don't like.", "Tom and I = we → don't like."])
+    ]),
+    S(["De negativo a positivo", "From negative to positive"], [
+      "Escribe la frase en positivo. Quita don't / doesn't. Con he / she / it, el verbo vuelve a llevar -s: doesn't like → likes.",
+      "Write the sentence in the positive. Remove don't / doesn't. With he / she / it, the verb takes -s again: doesn't like → likes."
+    ], [
+      W("I don't like buses. → I ___ buses.", ["like", "I like buses"], ["don't like → like.", "don't like → like."]),
+      W("He doesn't like classical music. → He ___ classical music.", ["likes", "He likes classical music"], ["doesn't like → likes (vuelve la -s).", "doesn't like → likes (the -s comes back)."]),
+      W("We don't like baths. → ___", ["We like baths"], ["We → like.", "We → like."]),
+      W("My sister doesn't like dogs. → ___", ["My sister likes dogs"], ["My sister = she → likes.", "My sister = she → likes."]),
+      W("They don't like parties. → ___", ["They like parties"], ["They → like.", "They → like."]),
+      W("It doesn't like cookies. → ___", ["It likes cookies"], ["It → likes.", "It → likes."]),
+      W("You don't like jeans. → ___", ["You like jeans"], ["You → like.", "You → like."]),
+      W("My dad doesn't love cooking. → ___", ["My dad loves cooking"], ["doesn't love → loves.", "doesn't love → loves."]),
+      W("I don't like to play videogames. → ___", ["I like to play videogames"], ["don't like to play → like to play.", "don't like to play → like to play."]),
+      W("Mary doesn't hate airports. → ___", ["Mary hates airports"], ["doesn't hate → hates.", "doesn't hate → hates."]),
+      W("My friends don't like drama movies. → ___", ["My friends like drama movies"], ["My friends = they → like.", "My friends = they → like."]),
+      W("She doesn't like walking. → ___", ["She likes walking"], ["doesn't like → likes.", "doesn't like → likes."])
+    ])
   ]);
 
   // Speaking: answer out loud. The model answers are hidden behind «Help» (they don't count in the progress).
