@@ -377,7 +377,7 @@
     destroyPlayer();
     host.innerHTML = `<div class="sg">${song ? songHTML() : listHTML()}</div>`;
     document.documentElement.classList.toggle("sg-open", !!song);
-    if (song) { makePlayer(); if (!book.lyrics.trim() && book.src !== "own") fetchLRC(); else if (showTr) fillTranslations(); }
+    if (song) { makePlayer(); if ((!book.lyrics.trim() && book.src !== "own") || (!book.src && !Object.keys(book.times).length)) fetchLRC(); else if (showTr) fillTranslations(); }
   }
   // Line translations appear as they arrive
   function fillTranslations() {
