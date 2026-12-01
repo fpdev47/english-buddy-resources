@@ -1450,3 +1450,18 @@ html.sg-open .site-footer { padding-bottom: 170px; }
 /* The teacher's board button floats above the song player */
 html.sg-open .bw-fab { bottom: 150px; }
 @media (max-width: 640px) { html.sg-open .bw-fab { bottom: 170px; } }
+
+/* Song player: its own color (deep teal with lime), so it stands apart from the page in light and dark */
+.sg-player { --pl-a: #0d3a3e; --pl-b: #1b6a5f; background: linear-gradient(120deg, var(--pl-a), var(--pl-b)); border-color: rgba(200, 228, 124, .35); color: #fff; box-shadow: 0 18px 44px -14px rgba(13, 58, 62, .7); }
+:root[data-theme="dark"] .sg-player { --pl-a: #1f5a5e; --pl-b: #2f7d5b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sg-player { --pl-a: #1f5a5e; --pl-b: #2f7d5b; } }
+.sg-player .sg-now { color: #fff; }
+.sg-player .sg-bar { color: rgba(255, 255, 255, .75); }
+.sg-player .sg-seek { accent-color: var(--lime); }
+.sg-player .sg-btns > button { background: rgba(255, 255, 255, .12); color: #fff; }
+@media (hover: hover) { .sg-player .sg-btns > button:hover { background: rgba(255, 255, 255, .22); } }
+.sg-player .sg-btns .sg-pp { background: var(--lime); color: var(--teal-900); }
+.sg-player .sg-tog[aria-pressed="true"] { background: rgba(200, 228, 124, .22); border-color: var(--lime); color: var(--lime); }
+.sg-player .sg-sep { background: rgba(255, 255, 255, .25); }
+.sg-player .sg-speed { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.sg-player .sg-speed option { color: #0f172a; }
