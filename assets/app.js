@@ -188,9 +188,14 @@
       state.topic = a;
     }
   }
+  let histReady = false, shownHash = location.hash || "";
   function writeHash() {
     const h = state.mode === "inicio" ? "" : state.mode === "progreso" ? "#progreso" : state.mode === "pizarra" ? "#pizarra" : state.mode === "alumnos" ? "#alumnos" : state.mode === "clases" ? "#clases" : state.mode === "canciones" ? `#canciones${state.song ? `/${state.song}` : ""}` : state.mode === "practicar" ? `#practicar/${state.exTopic}` : state.mode === "leer" ? `#leer/${state.readTopic}` : state.topic === "guardados" ? "" : `#${state.topic}`;
-    history.replaceState(null, "", h || location.pathname);
+    // A new screen (another tab, song, reading or topic) gets its own history entry, so the phone's «back» returns to it.
+    // Small changes inside a screen don't change the address, so they never pile up in the history.
+    const url = h || location.pathname + location.search;
+    if (histReady && (h || "") !== (location.hash || "")) history.pushState(null, "", url); else history.replaceState(null, "", url);
+    histReady = true; shownHash = h || "";
     // Remember the last place they studied, to offer it on the home screen
     if (h && state.mode !== "progreso" && state.mode !== "pizarra" && state.mode !== "alumnos" && state.mode !== "clases" && state.mode !== "canciones" && state.last !== h) { state.last = h; save(); }
   }
@@ -1977,7 +1982,10 @@
   }
   // Classes saved in the cloud (with Supabase) are newer than the published file
   // A link or an edited address with another #section opens it (writeHash uses replaceState, which doesn't fire this)
-  window.addEventListener("hashchange", () => { readHash(); save(); render(); });
+  // «Back» / «forward» and links to another #section: open that screen (once, even if both events fire)
+  const followAddress = () => { if ((location.hash || "") === shownHash) return; shownHash = location.hash || ""; readHash(); save(); render(); };
+  window.addEventListener("popstate", followAddress);
+  window.addEventListener("hashchange", followAddress);
   CLASSES.refresh(() => { if (state.mode === "clases" || state.mode === "alumnos" || state.mode === "inicio") renderPanel(); });
   // «Open as a full page» in the floating board
   BOARD.openPage = () => { state.mode = "pizarra"; save(); writeHash(); render(); $("#modes").scrollIntoView({ behavior: "smooth", block: "start" }); };
