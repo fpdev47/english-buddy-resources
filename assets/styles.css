@@ -1445,7 +1445,7 @@ button.cal-cell { cursor: pointer; }
 .sg-pq.is-ok { box-shadow: inset 4px 0 0 var(--ok-line); }
 .sg-pl { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--solid); color: #fff; cursor: pointer; display: grid; place-items: center; }
 .sg-pl svg { width: 18px; height: 18px; } .sg-pl svg path { fill: currentColor; }
-.sg-pq-body { display: grid; gap: 8px; min-width: 0; }
+.sg-pq-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
 .sg-cz { font-size: 18px; line-height: 2; color: var(--ink); }
 .sg-gapin { font: 600 17px var(--font-body); padding: 2px 8px; border: 0; border-bottom: 2px solid var(--brand); border-radius: 6px 6px 0 0; background: var(--surface); color: var(--ink); max-width: 100%; }
 .sg-gapin:focus { outline: 2px solid var(--brand); }
@@ -1644,8 +1644,8 @@ html.sg-open .bw-fab { bottom: 130px; }
 .sg-ps-end { display: flex; justify-content: flex-end; margin-top: 12px; }
 .sg-ps-end:empty { display: none; }
 /* Kind of question (Listen and discover) */
-.sg-kind { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
-.sg-kind span { display: inline-block; margin-right: 4px; padding: 2px 9px; border-radius: 999px; background: var(--tag-bg); color: var(--tag-fg); font-weight: 800; font-size: 12px; }
+.sg-qkind { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+.sg-qkind span { display: inline-block; margin-right: 4px; padding: 2px 9px; border-radius: 999px; background: var(--tag-bg); color: var(--tag-fg); font-weight: 800; font-size: 12px; }
 /* Tappable words: grammar hunt and spot the mistake */
 .sg-hunt-ask { margin: 0 0 8px; font-size: 14px; color: var(--text); }
 .sg-hunt-ask b { color: var(--ink); }

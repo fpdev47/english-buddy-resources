@@ -1976,6 +1976,8 @@
     $("#modes").classList.add("many");
   }
   // Classes saved in the cloud (with Supabase) are newer than the published file
+  // A link or an edited address with another #section opens it (writeHash uses replaceState, which doesn't fire this)
+  window.addEventListener("hashchange", () => { readHash(); save(); render(); });
   CLASSES.refresh(() => { if (state.mode === "clases" || state.mode === "alumnos" || state.mode === "inicio") renderPanel(); });
   // «Open as a full page» in the floating board
   BOARD.openPage = () => { state.mode = "pizarra"; save(); writeHash(); render(); $("#modes").scrollIntoView({ behavior: "smooth", block: "start" }); };

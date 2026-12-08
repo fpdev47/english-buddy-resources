@@ -588,7 +588,7 @@
   }
   const KIND_L = { next: "pNext", dict: "pDict", err: "pErr" };
   const listenHTML = () => prac.listen.map((q, k) => {
-    const head = `<p class="sg-kind"><span>${esc(tx(KIND_L[q.kind]))}</span> ${esc(tx(KIND_L[q.kind] + "I"))}</p>`;
+    const head = `<p class="sg-qkind"><span>${esc(tx(KIND_L[q.kind]))}</span> ${esc(tx(KIND_L[q.kind] + "I"))}</p>`;
     let body = "";
     if (q.kind === "next") {
       body = `<p class="sg-mean-q">${esc(lines()[q.i])}</p><div class="sg-opts">${q.opts.map((o) => `<button type="button" class="sg-opt${q.pick != null ? (o === q.j ? " ok" : o === q.pick ? " bad" : "") : ""}" data-sg="nx" data-q="${k}" data-o="${o}"${q.pick != null ? " disabled" : ""}>${esc(lines()[o])}</button>`).join("")}</div>
@@ -631,10 +631,12 @@
       if (idx.some((k) => pairES(m.pairs[k]) == null)) { out.push(`<div class="sg-pq sg-pq-match"><span class="sg-dim">${esc(tx("translating"))}</span></div>`); continue; }
       if (!m.boards[b]) {
         const seenEs = new Set(), keep = idx.filter((k) => { const e = norm(pairES(m.pairs[k]) || ""); if (!e || seenEs.has(e)) return false; seenEs.add(e); return true; });
-        idx.filter((k) => !keep.includes(k)).forEach((k) => { m.pairs[k].skip = true; });
+        idx.filter((k) => !keep.includes(k) || keep.length < 2).forEach((k) => { m.pairs[k].skip = true; });
         m.boards[b] = { en: shuffle(keep), es: shuffle(keep) };
       }
-      const bd = m.boards[b], doneAll = bd.en.every((k) => m.pairs[k].done);
+      const bd = m.boards[b];
+      if (bd.en.length < 2) continue; // translations unavailable (daily limit): no board
+      const doneAll = bd.en.every((k) => m.pairs[k].done);
       const cell = (side, k) => {
         const p = m.pairs[k], sel = m.sel && m.sel.side === side && m.sel.k === k, wr = m.wrong && m.wrong[side] === k;
         return `<button type="button" class="sg-mt${p.done ? " ok" : sel ? " sel" : wr ? " bad" : ""}" data-sg="mt" data-side="${side}" data-k="${k}"${p.done ? " disabled" : ""}>${esc(side === "en" ? p.en : pairES(p))}</button>`;
@@ -988,7 +990,12 @@
     g.hidden = false;
     const r = w.getBoundingClientRect(), gw = g.offsetWidth, gh = g.offsetHeight;
     g.style.left = `${Math.min(innerWidth - gw - 8, Math.max(8, r.left + r.width / 2 - gw / 2))}px`;
-    g.style.top = `${r.top - gh - 8 > 70 ? r.top - gh - 8 : r.bottom + 8}px`;
+    // Above the word if it fits below the sticky menu; otherwise below it, without going under the player
+    const bar = $(".sg-bar2"), pl = $(".sg-player"), topMin = Math.max(70, bar ? bar.getBoundingClientRect().bottom : 0) + 8;
+    const botMax = (pl ? pl.getBoundingClientRect().top : innerHeight) - 8;
+    let top = r.top - gh - 8 >= topMin ? r.top - gh - 8 : r.bottom + 8;
+    if (top + gh > botMax) top = Math.max(topMin, botMax - gh);
+    g.style.top = `${top}px`;
     if (tr == null) translate(word.toLowerCase()).then((v) => { if (glossWord === w && !g.hidden) { const s = g.querySelector(".sg-g-tr"); if (s) s.textContent = v || "—"; } });
     if (ltr == null) translate(line).then((v) => { if (glossWord === w && !g.hidden) { const s = g.querySelector(".sg-g-line span"); if (s) s.textContent = v || "—"; } });
   }
