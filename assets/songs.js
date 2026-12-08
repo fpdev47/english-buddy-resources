@@ -303,15 +303,15 @@
     + "believe forget remember follow listen whisper scream wonder belong escape travel wake sleep hide chase catch break build "
     + "glass bottle table chair door floor street corner bridge tower castle king queen soldier stranger lover ghost tiger wolf bird").split(" ");
   function tableRound() {
-    const inSong = new Set();
-    lyricIdx().forEach((i) => (lines()[i].match(WORD) || []).forEach((w) => inSong.add(w.toLowerCase().replace(/['’ʼ]/g, ""))));
+    const inSong = new Set(), plain = new Set();
+    lyricIdx().forEach((i) => (lines()[i].match(WORD) || []).forEach((w) => { inSong.add(w.toLowerCase().replace(/['’ʼ]/g, "")); if (/^[A-Za-z]+$/.test(w)) plain.add(w.toLowerCase()); }));
     const has = (w) => inSong.has(w) || inSong.has(w + "s") || inSong.has(w.replace(/s$/, "")) || inSong.has(w + "ing") || inSong.has(w.replace(/ing$/, ""));
-    const real = shuffle([...inSong].filter((w) => /^[a-z]{4,}$/.test(w) && !STOP.has(w))).slice(0, 8);
-    const fake = shuffle(DECOY.filter((w) => !has(w))).slice(0, Math.max(6, 16 - real.length));
+    const real = shuffle([...plain].filter((w) => /^[a-z]{4,}$/.test(w) && !STOP.has(w))).slice(0, 12);
+    const fake = shuffle(DECOY.filter((w) => !has(w))).slice(0, Math.max(10, 24 - real.length));
     const rnd = (a, b) => Math.round(a + Math.random() * (b - a));
     const where = (w) => lyricIdx().filter((i) => (lines()[i].match(WORD) || []).some((x) => x.toLowerCase().replace(/['’ʼ]/g, "") === w));
     const words = shuffle([...real.map((w) => ({ w, real: true, at: where(w) })), ...fake.map((w) => ({ w, real: false }))])
-      .map((x) => ({ ...x, picked: false, dx: rnd(-14, 14), dy: rnd(-10, 10), r: rnd(-14, 14), z: rnd(0, 2) }));
+      .map((x) => ({ ...x, picked: false, r: rnd(-20, 20), z: rnd(0, 2) }));
     return { words, show: false };
   }
   function tally() {
@@ -406,13 +406,43 @@
     const chips = tb.words.map((x, k) => {
       const st = x.picked ? (x.real ? " ok" : " bad") : tb.show && x.real ? " miss" : "";
       const green = st === " ok" || st === " miss";
-      return `<button type="button" class="sg-tw${st}" data-sg="tw" data-q="${k}" style="--dx:${x.dx}px;--dy:${x.dy}px;--r:${x.r}deg;--z:${x.z}"${green ? ` aria-describedby="sg-tw-tip"` : x.picked || tb.show ? " disabled" : ""}>${esc(x.w)}</button>`;
+      const pos = tb.layW ? `left:${x.x}px;top:${x.y}px;` : "visibility:hidden;";
+      return `<button type="button" class="sg-tw${st}" data-sg="tw" data-q="${k}" style="${pos}--r:${x.r}deg;--z:${x.z}"${green ? ` aria-describedby="sg-tw-tip"` : x.picked || tb.show ? " disabled" : ""}>${esc(x.w)}</button>`;
     }).join("");
     const done = found === real.length || tb.show;
-    return `<div class="sg-pq sg-pq-table"><div class="sg-table">${chips}</div>
+    requestAnimationFrame(() => layoutTable());
+    return `<div class="sg-pq sg-pq-table"><div class="sg-table"${tb.layW ? ` style="height:${tb.layH}px"` : ""}>${chips}</div>
       <div class="sg-tw-tip" id="sg-tw-tip" aria-live="polite">${tb.tip != null ? twTip(tb.tip) : real.some((x) => x.picked) || tb.show ? `<span class="sg-dim">${esc(tx("pTableTip"))}</span>` : ""}</div>
       <div class="sg-table-foot"><span class="sg-fb${found === real.length ? " ok" : ""}">${esc(tx("pTableMsg")(found, real.length, bad))}</span>${done ? "" : `<button type="button" class="sg-tool" data-sg="tw-show">${esc(tx("pTableShow"))}</button>`}</div></div>`;
   };
+  // Scatter the words over the whole table at random, without overlapping (kept until the table changes width)
+  function layoutTable(force) {
+    const box = host && host.querySelector(".sg-table"), tb = prac && prac.table;
+    if (!box || !tb) return;
+    const W = box.clientWidth; if (!W) return;
+    const chips = [...box.querySelectorAll(".sg-tw")];
+    if (!force && tb.layW === W) { chips.forEach((c) => { const x = tb.words[+c.dataset.q]; c.style.left = x.x + "px"; c.style.top = x.y + "px"; c.style.visibility = ""; }); box.style.height = tb.layH + "px"; return; }
+    const pad = W < 500 ? 8 : 14, gap = 12;
+    const sz = chips.map((c) => ({ k: +c.dataset.q, w: c.offsetWidth + gap, h: c.offsetHeight + gap }));
+    const area = sz.reduce((a, b) => a + b.w * b.h, 0);
+    let H = Math.max(W < 500 ? 360 : 260, Math.round((area * 1.9) / W)), placed;
+    for (let tries = 0; tries < 30; tries++, H += 24) {
+      placed = []; let ok = true;
+      for (const c of [...sz].sort((a, b) => b.w - a.w)) {
+        let spot = null;
+        for (let n = 0; n < 400 && !spot; n++) {
+          const x = pad + Math.random() * Math.max(1, W - 2 * pad - c.w), y = pad + Math.random() * Math.max(1, H - 2 * pad - c.h);
+          if (!placed.some((p) => x < p.x + p.w && x + c.w > p.x && y < p.y + p.h && y + c.h > p.y)) spot = { x, y };
+        }
+        if (!spot) { ok = false; break; }
+        placed.push({ ...c, ...spot });
+      }
+      if (ok) break;
+    }
+    placed.forEach((p) => { const x = tb.words[p.k]; x.x = Math.round(p.x); x.y = Math.round(p.y); });
+    tb.layW = W; tb.layH = H;
+    layoutTable();
+  }
   // Line(s) where a green word is, with its time; the word in bold
   function twTip(k) {
     const x = prac.table.words[k]; if (!x || !x.at) return "";
@@ -903,6 +933,8 @@
       const c = e.target.closest && e.target.closest(".sg-tw.ok, .sg-tw.miss");
       if (c && host && host.contains(c)) showTwTip(+c.dataset.q);
     });
+    let twResize; window.addEventListener("resize", () => { clearTimeout(twResize); twResize = setTimeout(() => layoutTable(), 200); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (prac && prac.table && !prac.table.picked) layoutTable(true); });
     document.addEventListener("input", (e) => {
       if (!host || !host.contains(e.target) || !e.target.classList.contains("sg-ntext")) return;
       const n = book.notes.find((x) => x.id === e.target.closest(".sg-note").dataset.n);
