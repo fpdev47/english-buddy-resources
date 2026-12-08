@@ -86,6 +86,10 @@ window.YEB_SONG_PHRASES = [
   { f: ["running 'round", "running round", "running around"], es: "dando vueltas (en la cabeza)", en: "moving around (in your mind)" },
 
   // ——— Tiempo y lugares ———
+  { f: ["the final countdown"], es: "la cuenta regresiva final", en: "the last seconds before something starts" },
+  { f: ["heading for", "head for", "headed for"], es: "rumbo a, en camino a", en: "going towards" },
+  { f: ["say goodbye", "said goodbye", "saying goodbye"], es: "despedirse", en: "say bye when you leave" },
+  { f: ["the same again"], es: "igual que antes", en: "like it was before" },
   { f: ["the end of the beginning"], es: "el fin del comienzo (se termina la primera etapa)", en: "the first stage is over" },
   { f: ["back in"], es: "de vuelta en; en aquel entonces en", en: "returning to a place / in the past" },
   { f: ["all night", "all night long"], es: "toda la noche", en: "the whole night" },

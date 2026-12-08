@@ -192,5 +192,52 @@
       a: ["I wanna go to the beach.", "I'm gonna visit my family.", "I wanna sleep and watch movies."] }
   ]);
 
-  window.YEB_EXERCISES.push(care, night, end, shiv);
+  const fc = T("song-final-countdown", ["Canción: The Final Countdown (Europe)", "Song: The Final Countdown (Europe)"], "A2–B1",
+    ["Planes con el presente continuo, futuro con will y vocabulario del espacio con una canción.", "Plans with the present continuous, future with will and space vocabulary with a song."], [
+    S(["Comprensión", "Comprehension"], ["Escucha la canción y elige la mejor respuesta.", "Listen to the song and choose the best answer."], [
+      M(["¿De qué trata la canción?", "What is the song about?"], "People leaving Earth for another planet", ["A football match", "A party on the beach", "A love story at school"], ["Se van de la Tierra en una nave.", "They are leaving Earth in a spaceship."]),
+      M(["¿Qué es «the final countdown»?", "What is “the final countdown”?"], "The last seconds before the launch", ["The end of a concert", "A math test", "A new year party"], ["countdown = cuenta regresiva (10, 9, 8…).", "countdown = counting down (10, 9, 8…)."]),
+      M(["¿Cómo se sienten al irse?", "How do they feel about leaving?"], "Excited but also a little sad", ["Only angry", "Bored", "Completely happy, no doubts"], ["Hay emoción y nostalgia a la vez.", "There's excitement and nostalgia at the same time."]),
+      M(["¿Qué se preguntan?", "What do they wonder?"], "If things will ever be the same again", ["What time it is", "Where their keys are", "Who won the game"], ["Se preguntan si algo volverá a ser igual.", "They wonder if anything will be the same again."]),
+      M(["¿De qué época es la canción?", "When is the song from?"], "The 1980s", ["The 1960s", "The 2000s", "The 2020s"], ["Es de 1986.", "It's from 1986."])
+    ]),
+    S(["Gramática: presente continuo para planes", "Grammar: present continuous for plans"], [
+      "Usamos am / is / are + -ing para planes ya decididos en el futuro: We're leaving tomorrow. I'm meeting Ana on Friday.",
+      "We use am / is / are + -ing for future plans that are already decided: We're leaving tomorrow. I'm meeting Ana on Friday."
+    ], [
+      M("We ___ for Paris next Monday. The tickets are booked.", "are leaving", ["leave", "leaving"], ["Plan decidido → are leaving.", "Fixed plan → are leaving."], { "leaving": ["Falta el verbo be: we are leaving.", "You need be: we are leaving."] }),
+      M("I ___ my grandma this weekend.", "am visiting", ["visiting", "am visit"], ["am + verbo-ing.", "am + verb-ing."]),
+      M(["¿Cuál habla de un plan futuro?", "Which one is about a future plan?"], "She's flying to Rome on Sunday.", ["She's flying a kite right now.", "She flies every week."], ["«on Sunday» indica el futuro.", "“on Sunday” shows the future."]),
+      W(["They ___ (move) to a new house in June.", "They ___ (move) to a new house in June."], ["are moving", "'re moving"], ["they → are + moving.", "they → are + moving."]),
+      W(["What ___ you ___ (do) tonight?", "What ___ you ___ (do) tonight?"], ["are doing", "are you doing"], ["Pregunta: What are you doing tonight?", "Question: What are you doing tonight?"])
+    ]),
+    S(["Gramática: will para predicciones y preguntas", "Grammar: will for predictions and questions"], [
+      "will + verbo para predicciones o dudas sobre el futuro. Pregunta: Will + sujeto + verbo? Negativa: won't.",
+      "will + verb for predictions or doubts about the future. Question: Will + subject + verb? Negative: won't."
+    ], [
+      M("___ things ever be the same?", "Will", ["Are", "Do"], ["Pregunta de futuro → Will.", "Future question → Will."]),
+      M("I think it ___ rain tomorrow.", "will", ["is", "going"], ["Predicción → will rain.", "Prediction → will rain."]),
+      M("Don't worry, I ___ forget you.", "won't", ["don't", "not will"], ["won't = will not.", "won't = will not."], { "not will": ["La negativa es will not → won't.", "The negative is will not → won't."] }),
+      W(["___ you miss me? (¿Me vas a extrañar?)", "___ you miss me?"], ["will"], ["Will you miss me?", "Will you miss me?"])
+    ]),
+    S(["Vocabulario: el espacio y los viajes", "Vocabulary: space and travel"], ["Elige el significado.", "Choose the meaning."], [
+      M("countdown", "cuenta regresiva", ["cuenta bancaria", "cuesta abajo"], ["10, 9, 8… = a countdown.", "10, 9, 8… = a countdown."]),
+      M("spaceship", "nave espacial", ["barco de vapor", "estación de tren"], ["space + ship.", "space + ship."]),
+      M("to head for", "ir rumbo a", ["tener dolor de cabeza", "ser el jefe"], ["We're heading for Venus = vamos rumbo a Venus.", "heading for = going towards."]),
+      M("to say goodbye", "despedirse", ["saludar", "decir que sí"], ["goodbye = adiós.", "goodbye = what you say when you leave."]),
+      M("to miss (a place)", "extrañar", ["perder el bus", "fallar el tiro"], ["Aquí miss = extrañar.", "Here miss = feel sad you're not there."])
+    ])
+  ]);
+  fc.speaking = speak([
+    { q: "What are you doing next weekend?", hint: ["I'm… / I'm going to…", "I'm… / I'm going to…"],
+      a: ["I'm visiting my parents.", "I'm playing football on Saturday.", "I'm staying at home and resting."] },
+    { q: "Would you like to travel to space? Why or why not?", hint: ["I'd love to… because… / No, because…", "I'd love to… because… / No, because…"],
+      a: ["Yes, I'd love to see the Earth from space.", "No, because I'm afraid of flying.", "Maybe, but only for a short trip."] },
+    { q: "What would you miss if you left your country?", hint: ["I'd miss… / I think I'll miss…", "I'd miss… / I think I'll miss…"],
+      a: ["I'd miss my family and my friends.", "I'd miss the food, especially arepas.", "I think I'll miss the weather."] },
+    { q: "Do you think life will be very different in 20 years?", hint: ["I think… will… / I don't think… will…", "I think… will… / I don't think… will…"],
+      a: ["I think robots will do a lot of jobs.", "I don't think people will live on Mars.", "Cars will probably fly."] }
+  ]);
+
+  window.YEB_EXERCISES.push(care, night, end, shiv, fc);
 })();

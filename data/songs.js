@@ -112,5 +112,29 @@ window.YEB_SONGS = [
         ["Habla 1 minuto: «A person / a song that gives me shivers is…»", "Speak for 1 minute: “A person / a song that gives me shivers is…”"]
       ]
     }
+  },
+  {
+    id: "final-countdown", title: "The Final Countdown", artist: "Europe", year: 1986, yt: "4hj8M8XZpis", video: "9jK-NcRmVcw", dur: 310, level: "A2–B1",
+    focus: { es: "Presente continuo para planes (we're leaving), futuro con will y preguntas con will; vocabulario del espacio y de viajes", en: "Present continuous for plans (we're leaving), future with will and will questions; space and travel vocabulary" },
+    about: {
+      es: "Un clásico del rock de los 80. Un grupo de personas deja la Tierra en una nave rumbo a otro planeta. Se despiden, sienten nostalgia y se preguntan si algo volverá a ser igual. La cuenta regresiva ya empezó.",
+      en: "An 80s rock classic. A group of people leave Earth in a spaceship, heading for another planet. They say goodbye, feel nostalgic and wonder if things will ever be the same. The countdown has started."
+    },
+    practice: "song-final-countdown",
+    tasks: {
+      before: [
+        ["¿Qué es una «countdown»? Cuenta de 10 a 0 en inglés.", "What is a “countdown”? Count from 10 to 0 in English."],
+        ["Si pudieras viajar a otro planeta, ¿irías? ¿Qué extrañarías de la Tierra?", "If you could travel to another planet, would you go? What would you miss about Earth?"]
+      ],
+      while: [
+        ["Primera escucha: ¿adónde van? ¿Cómo se sienten?", "First listen: where are they going? How do they feel?"],
+        ["Marca los verbos en presente continuo que hablan de un plan (no de ahora mismo).", "Highlight the present continuous verbs that talk about a plan (not right now)."],
+        ["Busca una pregunta con will y escribe en la nota cómo la responderías.", "Find a question with will and write in the note how you would answer it."]
+      ],
+      after: [
+        ["¿Es una canción feliz, triste o las dos cosas? ¿Por qué?", "Is it a happy song, a sad song or both? Why?"],
+        ["Escribe tus planes para el próximo mes con el presente continuo: «Next week I'm…»", "Write your plans for next month with the present continuous: “Next week I'm…”"]
+      ]
+    }
   }
 ];
