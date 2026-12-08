@@ -1582,7 +1582,7 @@ html.sg-open .bw-fab { bottom: 130px; }
   .sg-artist, .sg-focus { font-size: 12.5px; }
   .sg-focus { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
-.sg-views .l-short, .sg-bl { display: none; }
+.sg-views .l-short { display: none; }
 @media (max-width: 720px) {
   .sg-views .l-long { display: none; } .sg-views .l-short { display: inline; }
   .sg-views button { min-height: 36px; padding: 6px 8px; }
@@ -1602,3 +1602,30 @@ html.sg-open .bw-fab { bottom: 130px; }
 .sg-g-ph small { font-weight: 800; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
 .sg-g-ph strong { font-family: var(--font-head); font-size: 16px; color: var(--brand-ink); }
 .sg-g-ph span { color: var(--ink); font-size: 14px; }
+/* Songs practice: words scattered on a table */
+.sg-pq-table { display: block; }
+.sg-table { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 10px; padding: 22px 16px; border-radius: 16px;
+  background: radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--lime) 18%, transparent), transparent 55%), color-mix(in srgb, var(--brand) 10%, var(--bg-soft));
+  border: 1px dashed color-mix(in srgb, var(--brand) 35%, transparent); }
+.sg-tw { justify-self: center; transform: translate(var(--dx), var(--dy)) rotate(var(--r)); z-index: var(--z); font: 700 15px/1.1 var(--font-head, inherit);
+  padding: 9px 13px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); background: var(--surface); color: var(--ink);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .14), 0 6px 14px rgba(0, 0, 0, .12);
+  cursor: pointer; transition: transform .18s, background .18s, color .18s; white-space: nowrap; }
+.sg-tw:hover:not(:disabled) { transform: translate(var(--dx), calc(var(--dy) - 3px)) rotate(calc(var(--r) * .5)) scale(1.06); }
+.sg-tw.ok { background: #1f9d55; border-color: #1f9d55; color: #fff; }
+.sg-tw.bad { background: #d64545; border-color: #d64545; color: #fff; opacity: .9; }
+.sg-tw.miss { background: transparent; border: 2px dashed #1f9d55; color: #1f9d55; box-shadow: none; }
+.sg-tw.ok, .sg-tw.miss { cursor: help; }
+.sg-tw:disabled { cursor: default; }
+.sg-tw-tip { min-height: 24px; margin-top: 10px; display: grid; gap: 4px; }
+.sg-tw-tip small { font-weight: 800; font-size: 12px; color: var(--brand); }
+.sg-tw-line { display: flex; gap: 10px; align-items: baseline; text-align: left; padding: 8px 10px; border-radius: 10px; border: 0; background: var(--tag-bg); color: var(--ink); font: inherit; cursor: pointer; }
+.sg-tw-line b { background: color-mix(in srgb, #1f9d55 25%, transparent); color: inherit; padding: 0 3px; border-radius: 4px; }
+.sg-tw-t { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.sg-table-foot { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-top: 10px; }
+@media (max-width: 560px) { .sg-table { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 6px; padding: 18px 8px; } .sg-tw { font-size: 13.5px; padding: 8px 9px; } }
+
+/* Player toggles: icon + label on every screen, so «Pausa por línea» and «Repetir línea» can't be confused */
+.sg-player .sg-side-btns .sg-tog { width: auto; height: 40px; border-radius: 999px; padding: 0 14px; display: inline-flex; align-items: center; gap: 7px; font: 600 13px var(--font-body); white-space: nowrap; }
+.sg-player .sg-side-btns .sg-tog svg { width: 17px; height: 17px; flex: none; }
+.sg-bl { display: inline; white-space: nowrap; }

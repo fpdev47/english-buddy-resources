@@ -25,7 +25,7 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const IC = {
     play: "M8 5v14l11-7z", pause: "M8 5v14M16 5v14", prev: "M6 5v14M18 6l-8 6 8 6z", next: "M18 5v14M6 6l8 6-8 6z",
-    lp: "M9 6v12M15 6v12M3 12h2M19 12h2", loop: "M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3", follow: "M12 5v14M5 12l7 7 7-7",
+    lp: "M3 7h10M3 12h10M3 17h7M17 10v8M21 10v8", loop: "M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3M11 10l1.5-1v6", follow: "M12 5v14M5 12l7 7 7-7",
     tr: "M4 5h7M7.5 3v2M5 9c1.5 3 4 5 6 6M10 5c-.5 4-3 8-6 10M13 21l4-9 4 9M14.5 18h5", note: "M4 4h12l4 4v12H4zM8 12h8M8 16h5",
     more: "M5 12h.01M12 12h.01M19 12h.01", back: "M15 18l-6-6 6-6", ex: "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z", plus: "M12 5v14M5 12h14", x: "M18 6 6 18M6 6l12 12",
     lyrics: "M4 6h16M4 12h16M4 18h10", game: "M6 12h4M8 10v4M15 11h.01M18 13h.01M7 6h10a5 5 0 0 1 0 12H7A5 5 0 0 1 7 6z"
@@ -44,13 +44,13 @@
       kinds: { vocab: "Vocabulary", grammar: "Grammar / tense", phrase: "Expression", pron: "Pronunciation", culture: "Culture", note: "Note" },
       notePh: "Explain it here…", del: "Delete note", playLine: "Play line", trLine: "Translate line", trUnder: "Show under the line", lineMeans: "The whole line:", addNote: "Add note", teacher: "Teacher's note", expression: "Expression", pPhrase: "What does this expression mean?", pPhraseI: "It's in the song. Choose its natural meaning (not word for word).", translating: "Translating…", trFail: "No translation right now.",
       syncOn: "Sync: play the song and tap «Mark» (or press Enter) when each highlighted line starts.", mark: "Mark", undoMark: "Undo", done: "Done", syncDone: "All lines have a time.",
-      play: "Play", pause: "Pause", prevLine: "Previous line", nextLine: "Next line", speed: "Speed", linePause: "Pause each line", loop: "Repeat line", follow: "Follow the song", followHelp: "On: the line being sung is highlighted and the lyrics scroll with the song. Off: the lyrics stay still.", followOff: "Following the song: off", followOn: "Following the song: on", video: "Watch the music video",
+      play: "Play", pause: "Pause", prevLine: "Previous line", nextLine: "Next line", speed: "Speed", linePause: "Pause each line", loop: "Repeat line", linePauseH: "Stops at the end of every line so you can repeat it. Press play to go on.", loopH: "Plays the same line again and again until you turn it off.", follow: "Follow the song", followHelp: "On: the line being sung is highlighted and the lyrics scroll with the song. Off: the lyrics stay still.", followOff: "Following the song: off", followOn: "Following the song: on", video: "Watch the music video",
       ytError: "This video can't play here.", openYT: "Open on YouTube", imported: "Notebook imported.", importErr: "That file isn't a song notebook.",
       otherSong: (t) => `This notebook is for «${t}». Import it anyway?`, stats: (n) => `${n} notes`, lastRound: (a, b, best) => `Practice: ${a}/${b} (best ${best})`, keys: "Keys: Space play/pause · ← → 5 s · ↑ ↓ line · P pause each line · R repeat line",
       focus: "Focus", selTip: "Select words to add a note for a whole phrase.",
       // Practice
       pIntro: "Exercises made with the lyrics. Each round is different.", newRound: "New round", score: (a, b) => `${a} / ${b} correct`,
-      pCloze: "Complete while you listen", pClozeI: "Play the line and write the missing word.", pHeard: "Which line did you hear?", pHeardI: "Play it and choose the line you heard.",
+      pCloze: "Complete while you listen", pClozeI: "Play the line and write the missing word.", pTable: "Which words did you hear?", pTableI: "Listen to the song and tap the words you hear. Green = it's in the song; red = it isn't.", pTableMsg: (f, n, b) => `You found ${f} of ${n}` + (b ? ` · ${b} not in the song` : ""), pTableShow: "Show the missing words", pTableTip: "Hover over (or tap) a green word to see where it is in the song.", pTableWhere: (w, n) => `“${w}” in the song` + (n > 1 ? ` (${n} times)` : "") + " · tap a line to hear it", pHeard: "Which line did you hear?", pHeardI: "Play it and choose the line you heard.",
       pOrder: "Put the line in order", pOrderI: "Tap the words in order. Play the line to check.", pMean: "What does it mean?", pMeanI: "Choose the best translation.",
       check: "Check", ok: "Correct!", close: "Almost: check the spelling.", again: "Not yet. Listen again.", answerIs: (a) => `Answer: ${a}`, reset: "Reset", needLyrics: "The lyrics are needed for this practice."
     },
@@ -66,12 +66,12 @@
       kinds: { vocab: "Vocabulario", grammar: "Gramática / tiempo", phrase: "Expresión", pron: "Pronunciación", culture: "Cultura", note: "Nota" },
       notePh: "Explícalo aquí…", del: "Borrar nota", playLine: "Reproducir línea", trLine: "Traducir línea", trUnder: "Mostrar bajo la línea", lineMeans: "La línea completa:", addNote: "Agregar nota", teacher: "Nota del profesor", expression: "Expresión", pPhrase: "¿Qué significa esta expresión?", pPhraseI: "Está en la canción. Elige su significado natural (no palabra por palabra).", translating: "Traduciendo…", trFail: "Sin traducción por ahora.",
       syncOn: "Sincronizar: reproduce la canción y toca «Marcar» (o Enter) cuando empiece cada línea resaltada.", mark: "Marcar", undoMark: "Deshacer", done: "Listo", syncDone: "Todas las líneas tienen tiempo.",
-      play: "Reproducir", pause: "Pausar", prevLine: "Línea anterior", nextLine: "Línea siguiente", speed: "Velocidad", linePause: "Pausa por línea", loop: "Repetir línea", follow: "Seguir la canción", followHelp: "Sí: se marca la línea que suena y la letra avanza con la canción. No: la letra se queda quieta.", followOff: "Seguir la canción: desactivado", followOn: "Seguir la canción: activado", video: "Ver el videoclip",
+      play: "Reproducir", pause: "Pausar", prevLine: "Línea anterior", nextLine: "Línea siguiente", speed: "Velocidad", linePause: "Pausa por línea", loop: "Repetir línea", linePauseH: "Se detiene al final de cada línea para que la repitas. Dale a reproducir para seguir.", loopH: "Repite la misma línea una y otra vez hasta que lo apagues.", follow: "Seguir la canción", followHelp: "Sí: se marca la línea que suena y la letra avanza con la canción. No: la letra se queda quieta.", followOff: "Seguir la canción: desactivado", followOn: "Seguir la canción: activado", video: "Ver el videoclip",
       ytError: "Este video no se puede reproducir aquí.", openYT: "Abrir en YouTube", imported: "Cuaderno importado.", importErr: "Ese archivo no es un cuaderno de canción.",
       otherSong: (t) => `Este cuaderno es de «${t}». ¿Importarlo igual?`, stats: (n) => `${n} notas`, lastRound: (a, b, best) => `Práctica: ${a}/${b} (mejor ${best})`, keys: "Teclas: Espacio reproducir/pausar · ← → 5 s · ↑ ↓ línea · P pausa por línea · R repetir línea",
       focus: "Enfoque", selTip: "Selecciona varias palabras para agregar una nota a una frase.",
       pIntro: "Ejercicios hechos con la letra. Cada ronda es distinta.", newRound: "Nueva ronda", score: (a, b) => `${a} / ${b} correctas`,
-      pCloze: "Completa mientras escuchas", pClozeI: "Reproduce la línea y escribe la palabra que falta.", pHeard: "¿Qué línea escuchaste?", pHeardI: "Reprodúcela y elige la línea que escuchaste.",
+      pCloze: "Completa mientras escuchas", pClozeI: "Reproduce la línea y escribe la palabra que falta.", pTable: "¿Qué palabras escuchaste?", pTableI: "Escucha la canción y toca las palabras que oigas. Verde = está en la canción; rojo = no está.", pTableMsg: (f, n, b) => `Encontraste ${f} de ${n}` + (b ? ` · ${b} no están en la canción` : ""), pTableShow: "Ver las que faltan", pTableTip: "Pasa el mouse (o toca) una palabra verde para ver dónde está en la canción.", pTableWhere: (w, n) => `«${w}» en la canción` + (n > 1 ? ` (${n} veces)` : "") + " · toca una línea para oírla", pHeard: "¿Qué línea escuchaste?", pHeardI: "Reprodúcela y elige la línea que escuchaste.",
       pOrder: "Ordena la línea", pOrderI: "Toca las palabras en orden. Reproduce la línea para comprobar.", pMean: "¿Qué significa?", pMeanI: "Elige la mejor traducción.",
       check: "Revisar", ok: "¡Correcto!", close: "Casi: revisa cómo se escribe.", again: "Todavía no. Escucha otra vez.", answerIs: (a) => `Respuesta: ${a}`, reset: "Borrar", needLyrics: "Para esta práctica hace falta la letra."
     }
@@ -294,6 +294,34 @@
     const seen = new Set();
     return lyricIdx().filter((i) => { const n = norm(lines()[i]); if (n.split(" ").length < 3 || seen.has(n)) return false; seen.add(n); return T(i) != null; });
   }
+  // Words that often appear in songs: options for «Which words did you hear?» (only the ones not in this song are used)
+  const DECOY = ("heart love night dream fire rain light dance kiss smile tears world baby summer winter river ocean moon stars sky city road home "
+    + "money party friend lonely broken forever tonight morning golden silver window phone shadow storm wild young happy crazy sweet "
+    + "dark bright cold warm hands eyes lips skin voice song music radio car train beach island mountain garden flower angel devil "
+    + "heaven secret promise memory lie truth time minute hour weekend holiday letter paper picture story careful honest perfect beautiful "
+    + "falling running flying waiting dancing singing crying walking driving drinking breathing burning shining shaking touching holding "
+    + "believe forget remember follow listen whisper scream wonder belong escape travel wake sleep hide chase catch break build "
+    + "glass bottle table chair door floor street corner bridge tower castle king queen soldier stranger lover ghost tiger wolf bird").split(" ");
+  function tableRound() {
+    const inSong = new Set();
+    lyricIdx().forEach((i) => (lines()[i].match(WORD) || []).forEach((w) => inSong.add(w.toLowerCase().replace(/['’ʼ]/g, ""))));
+    const has = (w) => inSong.has(w) || inSong.has(w + "s") || inSong.has(w.replace(/s$/, "")) || inSong.has(w + "ing") || inSong.has(w.replace(/ing$/, ""));
+    const real = shuffle([...inSong].filter((w) => /^[a-z]{4,}$/.test(w) && !STOP.has(w))).slice(0, 8);
+    const fake = shuffle(DECOY.filter((w) => !has(w))).slice(0, Math.max(6, 16 - real.length));
+    const rnd = (a, b) => Math.round(a + Math.random() * (b - a));
+    const where = (w) => lyricIdx().filter((i) => (lines()[i].match(WORD) || []).some((x) => x.toLowerCase().replace(/['’ʼ]/g, "") === w));
+    const words = shuffle([...real.map((w) => ({ w, real: true, at: where(w) })), ...fake.map((w) => ({ w, real: false }))])
+      .map((x) => ({ ...x, picked: false, dx: rnd(-14, 14), dy: rnd(-10, 10), r: rnd(-14, 14), z: rnd(0, 2) }));
+    return { words, show: false };
+  }
+  function tally() {
+    const tb = prac.table || { words: [] }, tr = tb.words.filter((x) => x.real);
+    return {
+      total: prac.cloze.length + prac.heard.length + prac.order.length + prac.mean.length + prac.phrase.length + tr.length,
+      answered: prac.cloze.filter((q) => q.done).length + prac.heard.filter((q) => q.pick != null).length + prac.order.filter((q) => q.done).length + prac.mean.filter((q) => q.pick != null).length + prac.phrase.filter((q) => q.pick != null).length + tb.words.filter((x) => x.picked).length,
+      good: prac.cloze.filter((q) => q.done && !q.revealed).length + prac.heard.filter((q) => q.pick === q.i).length + prac.order.filter((q) => q.done && !q.revealed).length + prac.mean.filter((q) => q.pick === q.i).length + prac.phrase.filter((q) => q.pick === q.k).length + tr.filter((x) => x.picked).length
+    };
+  }
   function newRound() {
     const pool = shuffle(uniqLines());
     if (pool.length < 6) { prac = { empty: true }; return; }
@@ -320,16 +348,14 @@
       const others = shuffle(PH.map((e, k) => k).filter((k) => k !== q.k && phMeaning(k) !== phMeaning(q.k))).slice(0, 2);
       return { ...q, opts: shuffle([q.k, ...others]), pick: null };
     });
-    prac = { cloze, heard, order, mean, phrase };
+    prac = { cloze, heard, order, mean, phrase, table: tableRound() };
     // Translations for «What does it mean?»
     mean.forEach((q) => q.opts.forEach((o) => translate(lines()[o]).then(() => { if (view === "practice") renderPracticePart("mean"); })));
   }
   // Results of the current round (best and last), saved in the person's notebook
   function recordPractice() {
     if (!prac || prac.empty) return;
-    const total = prac.cloze.length + prac.heard.length + prac.order.length + prac.mean.length + prac.phrase.length;
-    const answered = prac.cloze.filter((q) => q.done).length + prac.heard.filter((q) => q.pick != null).length + prac.order.filter((q) => q.done).length + prac.mean.filter((q) => q.pick != null).length + prac.phrase.filter((q) => q.pick != null).length;
-    const good = prac.cloze.filter((q) => q.done && !q.revealed).length + prac.heard.filter((q) => q.pick === q.i).length + prac.order.filter((q) => q.done && !q.revealed).length + prac.mean.filter((q) => q.pick === q.i).length + prac.phrase.filter((q) => q.pick === q.k).length;
+    const { total, answered, good } = tally();
     const pr0 = book.prac || { rounds: 0, best: 0 };
     if (!prac.counted && answered) { prac.counted = true; pr0.rounds = (pr0.rounds || 0) + 1; }
     book.prac = { ...pr0, last: good, total, best: Math.max(pr0.best || 0, good), at: Date.now() };
@@ -353,10 +379,10 @@
     if (!book.lyrics.trim()) return `<div class="sg-paper sg-state"><p>${esc(tx("needLyrics"))}</p></div>`;
     if (!prac) newRound();
     if (prac.empty) return `<div class="sg-paper sg-state"><p>${esc(tx("needLyrics"))}</p></div>`;
-    const total = prac.cloze.length + prac.heard.length + prac.order.length + prac.mean.length + prac.phrase.length;
-    const good = prac.cloze.filter((q) => q.done && !q.revealed).length + prac.heard.filter((q) => q.pick === q.i).length + prac.order.filter((q) => q.done && !q.revealed).length + prac.mean.filter((q) => q.pick === q.i).length + prac.phrase.filter((q) => q.pick === q.k).length;
+    const { total, good } = tally();
     return `<div class="sg-prac">
       <div class="sg-prac-head"><p>${esc(tx("pIntro"))}</p><span class="sg-score">${esc(tx("score")(good, total))}</span><button type="button" class="sg-tool" data-sg="round">${svg("M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5")}${esc(tx("newRound"))}</button></div>
+      ${prac.table && prac.table.words.length ? `<section class="sg-ps" data-part="table"><h3>${esc(tx("pTable"))}</h3><p class="sg-muted">${esc(tx("pTableI"))}</p>${tableHTML()}</section>` : ""}
       <section class="sg-ps" data-part="cloze"><h3>${esc(tx("pCloze"))}</h3><p class="sg-muted">${esc(tx("pClozeI"))}</p>${clozeHTML()}</section>
       <section class="sg-ps" data-part="heard"><h3>${esc(tx("pHeard"))}</h3><p class="sg-muted">${esc(tx("pHeardI"))}</p>${heardHTML()}</section>
       <section class="sg-ps" data-part="order"><h3>${esc(tx("pOrder"))}</h3><p class="sg-muted">${esc(tx("pOrderI"))}</p>${orderHTML()}</section>
@@ -375,9 +401,32 @@
     return `<div class="sg-pq" data-q="${k}">${playBtn(q.i)}<div class="sg-pq-body"><p class="sg-mean-q">${esc(lines()[q.i])}</p><div class="sg-opts">${ready2 ? q.opts.map((o) => `<button type="button" class="sg-opt${q.pick != null ? (o === q.i ? " ok" : o === q.pick ? " bad" : "") : ""}" data-sg="mean" data-q="${k}" data-o="${o}"${q.pick != null ? " disabled" : ""}>${esc(trGet(lines()[o]) || "—")}</button>`).join("") : `<span class="sg-dim">${esc(tx("translating"))}</span>`}</div></div></div>`;
   }).join("");
   const phraseHTML = () => prac.phrase.map((q, k) => `<div class="sg-pq" data-q="${k}">${playBtn(q.i)}<div class="sg-pq-body"><p class="sg-mean-q">«${esc(q.text)}»</p><div class="sg-opts">${q.opts.map((o) => `<button type="button" class="sg-opt${q.pick != null ? (o === q.k ? " ok" : o === q.pick ? " bad" : "") : ""}" data-sg="phrase" data-q="${k}" data-o="${o}"${q.pick != null ? " disabled" : ""}>${esc(phMeaning(o))}</button>`).join("")}</div></div></div>`).join("");
+  const tableHTML = () => {
+    const tb = prac.table, real = tb.words.filter((x) => x.real), found = real.filter((x) => x.picked).length, bad = tb.words.filter((x) => x.picked && !x.real).length;
+    const chips = tb.words.map((x, k) => {
+      const st = x.picked ? (x.real ? " ok" : " bad") : tb.show && x.real ? " miss" : "";
+      const green = st === " ok" || st === " miss";
+      return `<button type="button" class="sg-tw${st}" data-sg="tw" data-q="${k}" style="--dx:${x.dx}px;--dy:${x.dy}px;--r:${x.r}deg;--z:${x.z}"${green ? ` aria-describedby="sg-tw-tip"` : x.picked || tb.show ? " disabled" : ""}>${esc(x.w)}</button>`;
+    }).join("");
+    const done = found === real.length || tb.show;
+    return `<div class="sg-pq sg-pq-table"><div class="sg-table">${chips}</div>
+      <div class="sg-tw-tip" id="sg-tw-tip" aria-live="polite">${tb.tip != null ? twTip(tb.tip) : real.some((x) => x.picked) || tb.show ? `<span class="sg-dim">${esc(tx("pTableTip"))}</span>` : ""}</div>
+      <div class="sg-table-foot"><span class="sg-fb${found === real.length ? " ok" : ""}">${esc(tx("pTableMsg")(found, real.length, bad))}</span>${done ? "" : `<button type="button" class="sg-tool" data-sg="tw-show">${esc(tx("pTableShow"))}</button>`}</div></div>`;
+  };
+  // Line(s) where a green word is, with its time; the word in bold
+  function twTip(k) {
+    const x = prac.table.words[k]; if (!x || !x.at) return "";
+    const seen = new Set(), rows = x.at.filter((i) => { const n = norm(lines()[i]); if (seen.has(n)) return false; seen.add(n); return true; }).slice(0, 3);
+    const bold = (line) => { let out = "", last = 0; line.replace(WORD, (w, off) => { out += esc(line.slice(last, off)) + (w.toLowerCase().replace(/['’ʼ]/g, "") === x.w ? `<b>${esc(w)}</b>` : esc(w)); last = off + w.length; return w; }); return out + esc(line.slice(last)); };
+    return `<small>${esc(tx("pTableWhere")(x.w, x.at.length))}</small>` + rows.map((i) => `<button type="button" class="sg-tw-line" data-sg="tw-play" data-i="${i}">${T(i) != null ? `<span class="sg-tw-t">${fmt(T(i))}</span>` : ""}<span>${bold(lines()[i])}</span></button>`).join("");
+  }
+  function showTwTip(k) {
+    const box = host && host.querySelector("#sg-tw-tip"); if (!box || !prac || !prac.table) return;
+    prac.table.tip = k; box.innerHTML = twTip(k);
+  }
   function renderPracticePart(part) {
     const sec = host && host.querySelector(`.sg-ps[data-part="${part}"]`); if (!sec) return;
-    const body = { cloze: clozeHTML, heard: heardHTML, order: orderHTML, mean: meanHTML, phrase: phraseHTML }[part]();
+    const body = { cloze: clozeHTML, heard: heardHTML, order: orderHTML, mean: meanHTML, phrase: phraseHTML, table: tableHTML }[part]();
     sec.querySelectorAll(".sg-pq").forEach((x) => x.remove());
     sec.insertAdjacentHTML("beforeend", body);
     const sc = host.querySelector(".sg-score");
@@ -443,8 +492,8 @@
           </div>
           <div class="sg-side-btns">
             <button type="button" class="sg-rate" data-sg="rate" title="${esc(tx("speed"))}" aria-label="${esc(tx("speed"))}">${rate}×</button>
-            <button type="button" class="sg-tog" data-sg="lp"${pr(linePause)} title="${esc(tx("linePause"))}" aria-label="${esc(tx("linePause"))}">${svg(IC.lp)}<span class="sg-bl">${esc(tx("linePause"))}</span></button>
-            <button type="button" class="sg-tog" data-sg="loop"${pr(loopIdx != null)} title="${esc(tx("loop"))}" aria-label="${esc(tx("loop"))}">${svg(IC.loop)}<span class="sg-bl">${esc(tx("loop"))}</span></button>
+            <button type="button" class="sg-tog" data-sg="lp"${pr(linePause)} title="${esc(tx("linePauseH"))}" aria-label="${esc(tx("linePause"))}">${svg(IC.lp)}<span class="sg-bl">${esc(tx("linePause"))}</span></button>
+            <button type="button" class="sg-tog" data-sg="loop"${pr(loopIdx != null)} title="${esc(tx("loopH"))}" aria-label="${esc(tx("loop"))}">${svg(IC.loop)}<span class="sg-bl">${esc(tx("loop"))}</span></button>
           </div>
         </div>
       </div>
@@ -797,6 +846,14 @@
           if (!it.done) { const ni = host.querySelector(`.sg-pq[data-q="${q}"] .sg-gapin`); if (ni) { ni.value = inp ? inp.value : ""; ni.focus(); } }
           break;
         }
+        case "tw": {
+          const x = prac.table.words[q];
+          if (x.real && (x.picked || prac.table.show)) { showTwTip(q); if (x.at[0] != null) playSegment(x.at[0]); break; }
+          if (x.picked) break;
+          x.picked = true; answered(x.real); if (x.real) prac.table.tip = q; renderPracticePart("table"); break;
+        }
+        case "tw-play": playSegment(+b.dataset.i); break;
+        case "tw-show": prac.table.show = true; renderPracticePart("table"); break;
         case "heard": prac.heard[q].pick = +b.dataset.o; answered(prac.heard[q].pick === prac.heard[q].i); renderPracticePart("heard"); break;
         case "phrase": prac.phrase[q].pick = +b.dataset.o; answered(prac.phrase[q].pick === prac.phrase[q].k); renderPracticePart("phrase"); break;
         case "mean": prac.mean[q].pick = +b.dataset.o; answered(prac.mean[q].pick === prac.mean[q].i); renderPracticePart("mean"); break;
@@ -837,6 +894,14 @@
       const w = e.target.closest && e.target.closest(".sg-line .w");
       if (w && host.contains(w)) { clearTimeout(glossT); glossT = setTimeout(() => { if (getSelection().isCollapsed && !syncing) showGloss(w, false); }, 260); }
       else if (!e.target.closest || !e.target.closest(".sg-gloss")) { clearTimeout(glossT); glossT = setTimeout(() => hideGloss(false), 200); }
+    });
+    document.addEventListener("mouseover", (e) => {
+      const c = e.target.closest && e.target.closest(".sg-tw.ok, .sg-tw.miss");
+      if (c && host && host.contains(c)) showTwTip(+c.dataset.q);
+    });
+    document.addEventListener("focusin", (e) => {
+      const c = e.target.closest && e.target.closest(".sg-tw.ok, .sg-tw.miss");
+      if (c && host && host.contains(c)) showTwTip(+c.dataset.q);
     });
     document.addEventListener("input", (e) => {
       if (!host || !host.contains(e.target) || !e.target.classList.contains("sg-ntext")) return;
