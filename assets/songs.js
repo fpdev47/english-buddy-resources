@@ -323,10 +323,11 @@
     };
   }
   function newRound() {
-    const pool = shuffle(uniqLines());
-    if (pool.length < 6) { prac = { empty: true }; return; }
-    const take = (n) => pool.splice(0, n);
-    const cloze = take(5).map((i) => {
+    const all = uniqLines();
+    if (all.length < 6) { prac = { empty: true }; return; }
+    // Each section picks its own lines from the whole song (a line can appear in two different sections)
+    const take = (n, ok = () => true) => shuffle(all.filter(ok)).slice(0, n);
+    const cloze = take(10, (i) => (lines()[i].match(WORD) || []).length >= 3).map((i) => {
       const words = (lines()[i].match(WORD) || []);
       // Whole words only (no contractions like don't), not the very common ones
       const cands = words.map((w, k) => ({ w, k })).filter((x) => /^[A-Za-z]{3,}$/.test(x.w) && !STOP.has(x.w.toLowerCase()));
@@ -334,16 +335,16 @@
       return { i, word: pick.w, nth: pick.k, tries: 0, done: false, msg: "" };
     });
     const others = uniqLines();
-    const heard = take(3).map((i) => ({ i, opts: shuffle([i, ...shuffle(others.filter((x) => x !== i && norm(lines()[x]) !== norm(lines()[i]))).slice(0, 2)]), pick: null }));
-    const order = take(3).map((i) => {
+    const heard = take(6).map((i) => ({ i, opts: shuffle([i, ...shuffle(others.filter((x) => x !== i && norm(lines()[x]) !== norm(lines()[i]))).slice(0, 2)]), pick: null }));
+    const order = take(6, (i) => lines()[i].split(/\s+/).filter(Boolean).length >= 3).map((i) => {
       const w = lines()[i].split(/\s+/).filter(Boolean).slice(0, 9);
       let sh = shuffle(w.map((x, k) => k)); if (sh.every((x, k) => x === k)) sh = sh.reverse();
       return { i, words: w, bank: sh, picked: [], done: false, msg: "" };
     });
-    const mean = take(3).map((i) => ({ i, opts: shuffle([i, ...shuffle(others.filter((x) => x !== i && norm(lines()[x]) !== norm(lines()[i]))).slice(0, 2)]), pick: null }));
+    const mean = take(6).map((i) => ({ i, opts: shuffle([i, ...shuffle(others.filter((x) => x !== i && norm(lines()[x]) !== norm(lines()[i]))).slice(0, 2)]), pick: null }));
     // Expressions found in the lyrics (one question each, up to 4), with meanings of other expressions as options
     const seenK = new Set(), phQs = [];
-    shuffle(lyricIdx()).forEach((i) => phrasesIn(lines()[i]).forEach((p) => { if (!seenK.has(p.k) && T(i) != null && phQs.length < 4) { seenK.add(p.k); phQs.push({ i, k: p.k, text: p.text }); } }));
+    shuffle(lyricIdx()).forEach((i) => phrasesIn(lines()[i]).forEach((p) => { if (!seenK.has(p.k) && T(i) != null && phQs.length < 8) { seenK.add(p.k); phQs.push({ i, k: p.k, text: p.text }); } }));
     const phrase = phQs.map((q) => {
       const others = shuffle(PH.map((e, k) => k).filter((k) => k !== q.k && phMeaning(k) !== phMeaning(q.k))).slice(0, 2);
       return { ...q, opts: shuffle([q.k, ...others]), pick: null };
