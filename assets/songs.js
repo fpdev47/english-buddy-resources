@@ -290,9 +290,29 @@
 
   // ——— Practice made from the lyrics ———
   let prac = null;
+  // One line per idea: repeated or almost repeated lines (the chorus with «oh», «yeah», one word more…) count once
+  const FILL = new Set("oh ooh ah yeah hey uh na la mm hmm whoa baby".split(" "));
+  const core = (t) => norm(t).split(" ").filter((w) => w && !FILL.has(w));
   function uniqLines() {
-    const seen = new Set();
-    return lyricIdx().filter((i) => { const n = norm(lines()[i]); if (n.split(" ").length < 3 || seen.has(n)) return false; seen.add(n); return T(i) != null; });
+    const kept = [];
+    return lyricIdx().filter((i) => {
+      if (T(i) == null) return false;
+      const c = core(lines()[i]); if (c.length < 3) return false;
+      const cs = c.join(" "), set = new Set(c);
+      const dup = kept.some((k) => {
+        const ks = k.join(" "); if (ks.includes(cs) || cs.includes(ks)) return true;
+        const inter = k.filter((w) => set.has(w)).length;
+        return inter / new Set([...k, ...c]).size >= 0.6;
+      });
+      if (dup) return false; kept.push(c); return true;
+    });
+  }
+  // n items spread from easiest to hardest (by score): a mix of easy and difficult ones, in that order
+  function spread(items, n, score) {
+    // A little randomness so each round picks different items of similar difficulty
+    const s = items.map((x) => ({ x, v: score(x) + Math.random() * 3 })).sort((a, b) => a.v - b.v).map((o) => o.x);
+    if (s.length <= n) return s;
+    return Array.from({ length: n }, (_, k) => s[Math.round((k * (s.length - 1)) / (n - 1))]);
   }
   // Words that often appear in songs: options for «Which words did you hear?» (only the ones not in this song are used)
   const DECOY = ("heart love night dream fire rain light dance kiss smile tears world baby summer winter river ocean moon stars sky city road home "
@@ -327,16 +347,21 @@
     if (all.length < 6) { prac = { empty: true }; return; }
     // Each section picks its own lines from the whole song (a line can appear in two different sections)
     const take = (n, ok = () => true) => shuffle(all.filter(ok)).slice(0, n);
-    const cloze = take(10, (i) => (lines()[i].match(WORD) || []).length >= 3).map((i) => {
+    // Complete: a different missing word in each line; from easy (short word, short line) to hard (long word, long line)
+    const usedW = new Set(), clozeAll = [];
+    shuffle(all).forEach((i) => {
       const words = (lines()[i].match(WORD) || []);
-      // Whole words only (no contractions like don't), not the very common ones
-      const cands = words.map((w, k) => ({ w, k })).filter((x) => /^[A-Za-z]{3,}$/.test(x.w) && !STOP.has(x.w.toLowerCase()));
-      const pick = (cands.length ? shuffle(cands) : words.map((w, k) => ({ w, k })))[0];
-      return { i, word: pick.w, nth: pick.k, tries: 0, done: false, msg: "" };
+      if (words.length < 3) return;
+      // Whole words only (no contractions like don't), not the very common ones, not one already asked
+      const cands = shuffle(words.map((w, k) => ({ w, k })).filter((x) => /^[A-Za-z]{3,}$/.test(x.w) && !STOP.has(x.w.toLowerCase()) && !usedW.has(x.w.toLowerCase())));
+      if (!cands.length) return;
+      const pick = cands[0]; usedW.add(pick.w.toLowerCase());
+      clozeAll.push({ i, word: pick.w, nth: pick.k, tries: 0, done: false, msg: "", lv: pick.w.length * 2 + words.length });
     });
+    const cloze = spread(clozeAll, 10, (q) => q.lv);
     const others = uniqLines();
     const heard = take(6).map((i) => ({ i, opts: shuffle([i, ...shuffle(others.filter((x) => x !== i && norm(lines()[x]) !== norm(lines()[i]))).slice(0, 2)]), pick: null }));
-    const order = take(6, (i) => lines()[i].split(/\s+/).filter(Boolean).length >= 3).map((i) => {
+    const order = spread(all.filter((i) => lines()[i].split(/\s+/).filter(Boolean).length >= 3), 6, (i) => lines()[i].split(/\s+/).length).map((i) => {
       const w = lines()[i].split(/\s+/).filter(Boolean).slice(0, 9);
       let sh = shuffle(w.map((x, k) => k)); if (sh.every((x, k) => x === k)) sh = sh.reverse();
       return { i, words: w, bank: sh, picked: [], done: false, msg: "" };
@@ -487,9 +512,9 @@
         <div class="sg-views" role="tablist">
           <button type="button" role="tab" data-sg="view" data-v="lyrics" aria-selected="${view === "lyrics"}">${svg(IC.lyrics)}<span>${esc(tx("vLyrics"))}</span></button>
           <button type="button" role="tab" data-sg="view" data-v="practice" aria-selected="${view === "practice"}">${svg(IC.game)}<span class="l-long">${esc(tx("vPractice"))}</span><span class="l-short">${esc(tx("vPracticeS"))}</span></button>
-          ${s.practice ? `<button type="button" data-sg="exercises">${svg(IC.ex)}<span class="l-long">${esc(tx("vGrammar"))}</span><span class="l-short">${esc(tx("vGrammarS"))}</span></button>` : ""}
+          ${s.practice ? `<button type="button" role="tab" data-sg="view" data-v="grammar" aria-selected="${view === "grammar"}">${svg(IC.ex)}<span class="l-long">${esc(tx("vGrammar"))}</span><span class="l-short">${esc(tx("vGrammarS"))}</span></button>` : ""}
         </div>
-        <div class="sg-opts2"${view === "practice" ? " hidden" : ""}>
+        <div class="sg-opts2"${view !== "lyrics" ? " hidden" : ""}>
           <button type="button" class="sg-switch" role="switch" data-sg="follow" aria-checked="${follow}" title="${esc(tx("followHelp"))}"><span class="sg-sw" aria-hidden="true"></span><span class="sg-sw-l">${esc(tx("follow"))}</span></button>
           <button type="button" class="sg-tool" data-sg="tr"${pr(showTr)}>${svg(IC.tr)}<span>${esc(tx("trAll"))}</span></button>
           <button type="button" class="sg-tool" data-sg="notes"${pr(showNotes)}>${svg(IC.note)}<span>${esc(tx("notesOn"))}</span></button>
@@ -506,7 +531,7 @@
           </div>
         </div>
       </div>
-      <div class="sg-main">${view === "practice" ? practiceHTML() : lyricsHTML()}</div>
+      <div class="sg-main">${mainHTML()}</div>
       <p class="sg-keys">${esc(tx("keys"))}</p>
       <div class="sg-tool-pop" hidden>${KINDS.map((k) => `<button type="button" class="k-${k}" data-sg="mk" data-k="${k}">${esc(tx("kinds")[k])}</button>`).join("")}</div>
       <div class="sg-gloss" hidden></div>
@@ -531,13 +556,22 @@
     </div>`;
   }
 
+  // Grammar exercises of the song, drawn by app.js inside the song page (the menu stays)
+  const mainHTML = () => view === "practice" ? practiceHTML() : view === "grammar" && song && song.practice && opts.exercisesHTML ? `<div class="sg-grammar">${opts.exercisesHTML(song.practice)}</div>` : lyricsHTML();
+  // The exercises' score bar sticks just below the song menu, so the menu never gets covered
+  function stickBelowBar() {
+    const bar = $(".sg-bar2"); if (!bar) return;
+    host.style.setProperty("--sg-stick", Math.round(parseFloat(getComputedStyle(bar).top) + bar.offsetHeight) + "px");
+  }
+  function setView(v) { view = v; opts.onView && opts.onView(v); }
   // ——— Rendering ———
   const $ = (sel) => host && host.querySelector(sel);
   function renderMain() {
     const m = $(".sg-main"); if (!m) return;
-    m.innerHTML = view === "practice" ? practiceHTML() : lyricsHTML();
+    m.innerHTML = mainHTML();
+    if (view === "grammar") { stickBelowBar(); opts.onGrammarShown && opts.onGrammarShown(); }
     host.querySelectorAll(".sg-views [data-v]").forEach((b) => b.setAttribute("aria-selected", b.dataset.v === view));
-    const o2 = $(".sg-opts2"); if (o2) o2.hidden = view === "practice";
+    const o2 = $(".sg-opts2"); if (o2) o2.hidden = view !== "lyrics";
     const tb = $('[data-sg="tr"]'); if (tb) tb.setAttribute("aria-pressed", showTr);
     const nb = $('[data-sg="notes"]'); if (nb) nb.setAttribute("aria-pressed", showNotes);
     cur = -1; if (ready) onTick();
@@ -818,10 +852,10 @@
       const row = b.closest(".sg-row"), noteEl = b.closest(".sg-note"), q = prac && b.dataset.q != null ? +b.dataset.q : null;
       const g = $(".sg-gloss");
       switch (act) {
-        case "open": song = SONGS.find((s) => s.id === b.dataset.id) || null; book = song ? load(song.id) : blank(); editing = false; view = "lyrics"; prac = null; lrcState = ""; openTr.clear(); renderAll(); scrollTo({ top: host.getBoundingClientRect().top + scrollY - 70 }); opts.onNav && opts.onNav(song && song.id); break;
+        case "open": song = SONGS.find((s) => s.id === b.dataset.id) || null; book = song ? load(song.id) : blank(); editing = false; setView("lyrics"); prac = null; lrcState = ""; openTr.clear(); renderAll(); scrollTo({ top: host.getBoundingClientRect().top + scrollY - 70 }); opts.onNav && opts.onNav(song && song.id); break;
         case "back": song = null; renderAll(); opts.onNav && opts.onNav(null); break;
         case "exercises": opts.onExercises && opts.onExercises(song.practice); break;
-        case "view": view = b.dataset.v; renderMain(); break;
+        case "view": setView(b.dataset.v); renderMain(); if (view !== "lyrics") { const bar = $(".sg-bar2"); if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start" }); } break;
         case "tr": showTr = !showTr; prefs(); renderMain(); break;
         case "notes": showNotes = !showNotes; prefs(); renderMain(); break;
         case "menu": menu = !menu; renderMenu(); break;
@@ -934,7 +968,7 @@
       const c = e.target.closest && e.target.closest(".sg-tw.ok, .sg-tw.miss");
       if (c && host && host.contains(c)) showTwTip(+c.dataset.q);
     });
-    let twResize; window.addEventListener("resize", () => { clearTimeout(twResize); twResize = setTimeout(() => layoutTable(), 200); });
+    let twResize; window.addEventListener("resize", () => { clearTimeout(twResize); twResize = setTimeout(() => { layoutTable(); if (host && view === "grammar") stickBelowBar(); }, 200); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (prac && prac.table && !prac.table.picked) layoutTable(true); });
     document.addEventListener("input", (e) => {
       if (!host || !host.contains(e.target) || !e.target.classList.contains("sg-ntext")) return;
@@ -995,7 +1029,9 @@
       host = el; opts = o || {}; uid = opts.uid || "guest"; store = opts.store || null; readPrefs();
       song = SONGS.find((s) => s.id === opts.songId) || null;
       book = song ? load(song.id) : blank(); editing = false; prac = null; lrcState = ""; menu = false; openTr.clear();
+      view = ["lyrics", "practice", "grammar"].includes(opts.view) && song && (opts.view !== "grammar" || song.practice) ? opts.view : "lyrics";
       renderAll();
+      if (view === "grammar") { stickBelowBar(); opts.onGrammarShown && opts.onGrammarShown(); }
     },
     unmount() { destroyPlayer(); host = null; song = null; document.documentElement.classList.remove("sg-open"); const g = document.querySelector(".sg-gloss"); if (g) g.hidden = true; }
   };

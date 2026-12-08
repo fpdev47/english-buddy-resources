@@ -1629,3 +1629,7 @@ html.sg-open .bw-fab { bottom: 130px; }
 .sg-player .sg-side-btns .sg-tog { width: auto; height: 40px; border-radius: 999px; padding: 0 14px; display: inline-flex; align-items: center; gap: 7px; font: 600 13px var(--font-body); white-space: nowrap; }
 .sg-player .sg-side-btns .sg-tog svg { width: 17px; height: 17px; flex: none; }
 .sg-bl { display: inline; white-space: nowrap; }
+
+/* Grammar exercises inside a song: the score bar sticks below the song menu (Lyrics / Practice / Grammar) */
+#sg-host .sg-grammar .ex-sticky { top: var(--sg-stick, 128px); }
+#sg-host .sg-grammar .ex-section, #sg-host .sg-grammar .q { scroll-margin-top: calc(var(--sg-stick, 128px) + 120px); }

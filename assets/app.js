@@ -962,6 +962,7 @@
     undoSnapshot = null;
   }
   function currentTopic() {
+    if (state.mode === "canciones") { const sg = (window.YEB_SONGS || []).find((x) => x.id === state.song); if (sg && sg.practice) return EXERCISES.find((x) => x.id === sg.practice); }
     return state.mode === "leer" ? READINGS.find((r) => r.id === state.readTopic) : EXERCISES.find((x) => x.id === state.exTopic);
   }
 
@@ -1331,7 +1332,12 @@
       },
       onAnswer: (ok) => { const d = today(); d.n++; if (ok) d.ok++; if (d.n === 1) { renderStreak(); renderHello(); } save(); },
       onNav: (id) => { state.song = id; save(); writeHash(); },
-      onExercises: (id) => { if (!EXERCISES.some((x) => x.id === id)) return; state.mode = "practicar"; state.exTopic = id; save(); writeHash(); render(); $(".topics-label").scrollIntoView({ behavior: "smooth", block: "start" }); }
+      onExercises: (id) => { if (!EXERCISES.some((x) => x.id === id)) return; state.mode = "practicar"; state.exTopic = id; save(); writeHash(); render(); $(".topics-label").scrollIntoView({ behavior: "smooth", block: "start" }); },
+      // «Grammar exercises» opens inside the song page: same engine and answers as Practice
+      view: state.songView,
+      onView: (v) => { state.songView = v; save(); },
+      exercisesHTML: (id) => { const x = EXERCISES.find((t) => t.id === id); if (!x) return ""; state.exTopic = id; return exerciseBody(x); },
+      onGrammarShown: () => { syncStuck(); spySection(); }
     });
     if (state.mode === "alumnos" && $("#cl-host")) CLASSES.mountTeacher($("#cl-host"));
     syncStuck(); spySection();
