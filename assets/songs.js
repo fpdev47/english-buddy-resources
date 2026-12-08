@@ -820,14 +820,24 @@
         }
       });
     });
-    clearInterval(tick); tick = setInterval(onTick, 100);
+    clearInterval(tick); tick = setInterval(onTick, 50);
   }
   function destroyPlayer() {
     clearInterval(tick);
     try { if (player && player.destroy) player.destroy(); } catch (e) {}
     player = null; ready = false; cur = -1; stopAt = null; loopIdx = null; segEnd = null; syncing = false;
   }
-  const now = () => (ready && player.getCurrentTime ? player.getCurrentTime() : 0);
+  // YouTube reports the time only every ~265 ms: between two reports, the browser clock fills the gap,
+  // so the highlighted line doesn't arrive late
+  let clk = { t: -1, at: 0 };
+  function now() {
+    const t = ready && player.getCurrentTime ? player.getCurrentTime() : 0, p = performance.now();
+    if (t !== clk.t) { clk = { t, at: p }; return t; }
+    if (!playing()) return t;
+    const rate = player.getPlaybackRate ? player.getPlaybackRate() || 1 : 1;
+    return t + Math.min(0.45, ((p - clk.at) / 1000) * rate);
+  }
+  const LEAD = 0.15; // the line lights up a moment before it's sung, so the eye gets there on time
   const playing = () => ready && player.getPlayerState && player.getPlayerState() === 1;
   function seek(t, andPlay) { if (!ready) return; player.seekTo(Math.max(0, t), true); if (andPlay) player.playVideo(); setTimeout(armStop, 60); }
   function togglePlay() { if (!ready) return; segEnd = null; if (playing()) player.pauseVideo(); else player.playVideo(); }
@@ -838,7 +848,7 @@
     b.title = tx(p ? "pause" : "play"); b.setAttribute("aria-label", b.title);
     b.classList.toggle("is-on", p);
   }
-  function lineAt(t) { let r = -1; for (const i of timed()) { if (T(i) <= t + 0.05) r = i; else break; } return r; }
+  function lineAt(t) { let r = -1; for (const i of timed()) { if (T(i) <= t + LEAD) r = i; else break; } return r; }
   // End of a line = start of the next timed entry (also an empty pause entry)
   function lineEnd(i) { const tl = timedAll(), k = tl.indexOf(i); return k >= 0 && k < tl.length - 1 ? T(tl[k + 1]) : null; }
   function nextStart(i) { const tl = timed(), k = tl.indexOf(i); return k >= 0 && k < tl.length - 1 ? T(tl[k + 1]) : null; }
@@ -864,7 +874,7 @@
     if (!follow || cur < 0 || view !== "lyrics") return;
     const row = host.querySelector(`.sg-row[data-i="${cur}"]`); if (!row) return;
     const st = T(cur), en = Math.min(lineEnd(cur) || st + 4, st + 8), dur = Math.max(0.8, (en - st) * 0.9);
-    const fr = (t - st) / dur, ws = row.querySelectorAll(".sg-line .w"), total = lines()[cur].length || 1;
+    const fr = (t + LEAD - st) / dur, ws = row.querySelectorAll(".sg-line .w"), total = lines()[cur].length || 1;
     ws.forEach((w) => w.classList.toggle("sung", +w.dataset.o / total <= fr));
   }
   function setCur(i) {
