@@ -50,7 +50,14 @@
       focus: "Focus", selTip: "Select words to add a note for a whole phrase.",
       // Practice
       pIntro: "Exercises made with the lyrics. Each round is different.", newRound: "New round", score: (a, b) => `${a} / ${b} correct`,
-      pCloze: "Complete while you listen", pClozeI: "Play the line and write the missing word.", pTable: "Which words did you hear?", pTableI: "Listen to the song and tap the words you hear. Green = it's in the song; red = it isn't.", pTableMsg: (f, n, b) => `You found ${f} of ${n}` + (b ? ` · ${b} not in the song` : ""), pTableShow: "Show the missing words", pTableTip: "Hover over (or tap) a green word to see where it is in the song.", pTableWhere: (w, n) => `“${w}” in the song` + (n > 1 ? ` (${n} times)` : "") + " · tap a line to hear it", pHeard: "Which line did you hear?", pHeardI: "Play it and choose the line you heard.",
+      pCloze: "Complete while you listen", pClozeI: "Play the line and write the missing word.", sTable: "Words", sCloze: "Complete", sHeard: "Which line?", sOrder: "Order", sListen: "Listen & discover", sHunt: "Grammar hunt", sMatch: "Match", sPhrase: "Expressions", sMean: "Meaning", pNextPart: "Next",
+      pListen: "Listen and discover", pListenI: "Three kinds of exercise, mixed: what comes next?, dictation and spot the mistake.",
+      pNext: "What comes next?", pNextI: "Listen to the line and choose the one that follows.", pNextHear: "Hear the next line",
+      pDict: "Dictation", pDictI: "Listen to the line and write it all.", pDictPh: "Write what you hear…", pDictScore: (f, n) => `${f} of ${n} words in the right place. Green = right, red = check it. Listen again.`,
+      pErr: "Spot the mistake", pErrI: "One word is not what they sing. Listen and tap it.", pErrNo: "That one is right. Listen again.", pErrFound: "Found it!", pErrWas: (w, r) => `It says “${r}”, not “${w}”.`,
+      pHunt: "Grammar hunt", pHuntI: "Listen to the line and tap all the words you're asked for.", pHuntAsk: "Tap", pHuntLeft: (n) => (n === 1 ? "1 left" : `${n} left`), pHuntDone: (b) => `Done, with ${b} mistake${b === 1 ? "" : "s"}.`, pHuntGave: "The dashed ones were missing.", pShow: "Show",
+      pMatch: "Match", pMatchI: "Tap a phrase in English, then its meaning in Spanish.", pMatchDone: "Board complete!",
+      pTable: "Which words did you hear?", pTableI: "Listen to the song and tap the words you hear. Green = it's in the song; red = it isn't.", pTableMsg: (f, n, b) => `You found ${f} of ${n}` + (b ? ` · ${b} not in the song` : ""), pTableShow: "Show the missing words", pTableTip: "Hover over (or tap) a green word to see where it is in the song.", pTableWhere: (w, n) => `“${w}” in the song` + (n > 1 ? ` (${n} times)` : "") + " · tap a line to hear it", pHeard: "Which line did you hear?", pHeardI: "Play it and choose the line you heard.",
       pOrder: "Put the line in order", pOrderI: "Tap the words in order. Play the line to check.", pMean: "What does it mean?", pMeanI: "Choose the best translation.",
       check: "Check", ok: "Correct!", close: "Almost: check the spelling.", again: "Not yet. Listen again.", answerIs: (a) => `Answer: ${a}`, reset: "Reset", needLyrics: "The lyrics are needed for this practice."
     },
@@ -71,7 +78,14 @@
       otherSong: (t) => `Este cuaderno es de «${t}». ¿Importarlo igual?`, stats: (n) => `${n} notas`, lastRound: (a, b, best) => `Práctica: ${a}/${b} (mejor ${best})`, keys: "Teclas: Espacio reproducir/pausar · ← → 5 s · ↑ ↓ línea · P pausa por línea · R repetir línea",
       focus: "Enfoque", selTip: "Selecciona varias palabras para agregar una nota a una frase.",
       pIntro: "Ejercicios hechos con la letra. Cada ronda es distinta.", newRound: "Nueva ronda", score: (a, b) => `${a} / ${b} correctas`,
-      pCloze: "Completa mientras escuchas", pClozeI: "Reproduce la línea y escribe la palabra que falta.", pTable: "¿Qué palabras escuchaste?", pTableI: "Escucha la canción y toca las palabras que oigas. Verde = está en la canción; rojo = no está.", pTableMsg: (f, n, b) => `Encontraste ${f} de ${n}` + (b ? ` · ${b} no están en la canción` : ""), pTableShow: "Ver las que faltan", pTableTip: "Pasa el mouse (o toca) una palabra verde para ver dónde está en la canción.", pTableWhere: (w, n) => `«${w}» en la canción` + (n > 1 ? ` (${n} veces)` : "") + " · toca una línea para oírla", pHeard: "¿Qué línea escuchaste?", pHeardI: "Reprodúcela y elige la línea que escuchaste.",
+      pCloze: "Completa mientras escuchas", pClozeI: "Reproduce la línea y escribe la palabra que falta.", sTable: "Palabras", sCloze: "Completa", sHeard: "¿Qué línea?", sOrder: "Ordena", sListen: "Escucha y descubre", sHunt: "Caza gramatical", sMatch: "Emparejar", sPhrase: "Expresiones", sMean: "Significado", pNextPart: "Siguiente",
+      pListen: "Escucha y descubre", pListenI: "Tres tipos de ejercicio mezclados: ¿qué viene después?, dictado y detecta el error.",
+      pNext: "¿Qué viene después?", pNextI: "Escucha la línea y elige la que sigue.", pNextHear: "Escuchar la siguiente",
+      pDict: "Dictado", pDictI: "Escucha la línea y escríbela completa.", pDictPh: "Escribe lo que escuchas…", pDictScore: (f, n) => `${f} de ${n} palabras en su lugar. Verde = bien, rojo = revísala. Escucha otra vez.`,
+      pErr: "Detecta el error", pErrI: "Una palabra no es la que se canta. Escucha y tócala.", pErrNo: "Esa está bien. Escucha otra vez.", pErrFound: "¡La encontraste!", pErrWas: (w, r) => `Dice «${r}», no «${w}».`,
+      pHunt: "Caza gramatical", pHuntI: "Escucha la línea y toca todas las palabras que se piden.", pHuntAsk: "Toca", pHuntLeft: (n) => (n === 1 ? "Falta 1" : `Faltan ${n}`), pHuntDone: (b) => `Listo, con ${b} error${b === 1 ? "" : "es"}.`, pHuntGave: "Las punteadas eran las que faltaban.", pShow: "Ver",
+      pMatch: "Emparejar", pMatchI: "Toca una frase en inglés y luego su significado en español.", pMatchDone: "¡Tablero completo!",
+      pTable: "¿Qué palabras escuchaste?", pTableI: "Escucha la canción y toca las palabras que oigas. Verde = está en la canción; rojo = no está.", pTableMsg: (f, n, b) => `Encontraste ${f} de ${n}` + (b ? ` · ${b} no están en la canción` : ""), pTableShow: "Ver las que faltan", pTableTip: "Pasa el mouse (o toca) una palabra verde para ver dónde está en la canción.", pTableWhere: (w, n) => `«${w}» en la canción` + (n > 1 ? ` (${n} veces)` : "") + " · toca una línea para oírla", pHeard: "¿Qué línea escuchaste?", pHeardI: "Reprodúcela y elige la línea que escuchaste.",
       pOrder: "Ordena la línea", pOrderI: "Toca las palabras en orden. Reproduce la línea para comprobar.", pMean: "¿Qué significa?", pMeanI: "Elige la mejor traducción.",
       check: "Revisar", ok: "¡Correcto!", close: "Casi: revisa cómo se escribe.", again: "Todavía no. Escucha otra vez.", answerIs: (a) => `Respuesta: ${a}`, reset: "Borrar", needLyrics: "Para esta práctica hace falta la letra."
     }
@@ -293,17 +307,20 @@
   // One line per idea: repeated or almost repeated lines (the chorus with «oh», «yeah», one word more…) count once
   const FILL = new Set("oh ooh ah yeah hey uh na la mm hmm whoa baby".split(" "));
   const core = (t) => norm(t).split(" ").filter((w) => w && !FILL.has(w));
+  // Two lines are «alike» if one contains the other or they share most of their words
+  function alike(k, c) {
+    const ks = k.join(" "), cs = c.join(" "); if (ks.includes(cs) || cs.includes(ks)) return true;
+    const set = new Set(c), inter = k.filter((w) => set.has(w)).length;
+    return inter / new Set([...k, ...c]).size >= 0.6;
+  }
+  const alikeL = (i, j) => alike(core(lines()[i]), core(lines()[j]));
   function uniqLines() {
     const kept = [];
     return lyricIdx().filter((i) => {
       if (T(i) == null) return false;
       const c = core(lines()[i]); if (c.length < 3) return false;
       const cs = c.join(" "), set = new Set(c);
-      const dup = kept.some((k) => {
-        const ks = k.join(" "); if (ks.includes(cs) || cs.includes(ks)) return true;
-        const inter = k.filter((w) => set.has(w)).length;
-        return inter / new Set([...k, ...c]).size >= 0.6;
-      });
+      const dup = kept.some((k) => alike(k, c));
       if (dup) return false; kept.push(c); return true;
     });
   }
@@ -335,12 +352,7 @@
     return { words, show: false };
   }
   function tally() {
-    const tb = prac.table || { words: [] }, tr = tb.words.filter((x) => x.real);
-    return {
-      total: prac.cloze.length + prac.heard.length + prac.order.length + prac.mean.length + prac.phrase.length + tr.length,
-      answered: prac.cloze.filter((q) => q.done).length + prac.heard.filter((q) => q.pick != null).length + prac.order.filter((q) => q.done).length + prac.mean.filter((q) => q.pick != null).length + prac.phrase.filter((q) => q.pick != null).length + tb.words.filter((x) => x.picked).length,
-      good: prac.cloze.filter((q) => q.done && !q.revealed).length + prac.heard.filter((q) => q.pick === q.i).length + prac.order.filter((q) => q.done && !q.revealed).length + prac.mean.filter((q) => q.pick === q.i).length + prac.phrase.filter((q) => q.pick === q.k).length + tr.filter((x) => x.picked).length
-    };
+    return PARTS.reduce((t, [id]) => { const st = partStats(id); return { total: t.total + st.n, answered: t.answered + st.done, good: t.good + st.good }; }, { total: 0, answered: 0, good: 0 });
   }
   function newRound() {
     const all = uniqLines();
@@ -358,23 +370,25 @@
       const pick = cands[0]; usedW.add(pick.w.toLowerCase());
       clozeAll.push({ i, word: pick.w, nth: pick.k, tries: 0, done: false, msg: "", lv: pick.w.length * 2 + words.length });
     });
-    const cloze = spread(clozeAll, 10, (q) => q.lv);
+    const cloze = spread(clozeAll, 12, (q) => q.lv);
     const others = uniqLines();
-    const heard = take(6).map((i) => ({ i, opts: shuffle([i, ...shuffle(others.filter((x) => x !== i && norm(lines()[x]) !== norm(lines()[i]))).slice(0, 2)]), pick: null }));
-    const order = spread(all.filter((i) => lines()[i].split(/\s+/).filter(Boolean).length >= 3), 6, (i) => lines()[i].split(/\s+/).length).map((i) => {
+    const heard = take(12).map((i) => ({ i, opts: shuffle([i, ...shuffle(others.filter((x) => x !== i && norm(lines()[x]) !== norm(lines()[i]))).slice(0, 2)]), pick: null }));
+    const order = spread(all.filter((i) => lines()[i].split(/\s+/).filter(Boolean).length >= 3), 12, (i) => lines()[i].split(/\s+/).length).map((i) => {
       const w = lines()[i].split(/\s+/).filter(Boolean).slice(0, 9);
       let sh = shuffle(w.map((x, k) => k)); if (sh.every((x, k) => x === k)) sh = sh.reverse();
       return { i, words: w, bank: sh, picked: [], done: false, msg: "" };
     });
-    const mean = take(6).map((i) => ({ i, opts: shuffle([i, ...shuffle(others.filter((x) => x !== i && norm(lines()[x]) !== norm(lines()[i]))).slice(0, 2)]), pick: null }));
+    const mean = take(12).map((i) => ({ i, opts: shuffle([i, ...shuffle(others.filter((x) => x !== i && norm(lines()[x]) !== norm(lines()[i]))).slice(0, 2)]), pick: null }));
     // Expressions found in the lyrics (one question each, up to 4), with meanings of other expressions as options
     const seenK = new Set(), phQs = [];
-    shuffle(lyricIdx()).forEach((i) => phrasesIn(lines()[i]).forEach((p) => { if (!seenK.has(p.k) && T(i) != null && phQs.length < 8) { seenK.add(p.k); phQs.push({ i, k: p.k, text: p.text }); } }));
+    shuffle(lyricIdx()).forEach((i) => phrasesIn(lines()[i]).forEach((p) => { if (!seenK.has(p.k) && T(i) != null && phQs.length < 12) { seenK.add(p.k); phQs.push({ i, k: p.k, text: p.text }); } }));
     const phrase = phQs.map((q) => {
       const others = shuffle(PH.map((e, k) => k).filter((k) => k !== q.k && phMeaning(k) !== phMeaning(q.k))).slice(0, 2);
       return { ...q, opts: shuffle([q.k, ...others]), pick: null };
     });
-    prac = { cloze, heard, order, mean, phrase, table: tableRound() };
+    const part = prac && prac.part;
+    prac = { cloze, heard, order, mean, phrase, table: tableRound(), listen: listenRound(all), hunt: huntRound(all), match: matchRound(all) };
+    prac.part = part && partStats(part).n ? part : "table";
     // Translations for «What does it mean?»
     mean.forEach((q) => q.opts.forEach((o) => translate(lines()[o]).then(() => { if (view === "practice") renderPracticePart("mean"); })));
   }
@@ -408,12 +422,14 @@
     const { total, good } = tally();
     return `<div class="sg-prac">
       <div class="sg-prac-head"><p>${esc(tx("pIntro"))}</p><span class="sg-score">${esc(tx("score")(good, total))}</span><button type="button" class="sg-tool" data-sg="round">${svg("M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5")}${esc(tx("newRound"))}</button></div>
-      ${prac.table && prac.table.words.length ? `<section class="sg-ps" data-part="table"><h3>${esc(tx("pTable"))}</h3><p class="sg-muted">${esc(tx("pTableI"))}</p>${tableHTML()}</section>` : ""}
-      <section class="sg-ps" data-part="cloze"><h3>${esc(tx("pCloze"))}</h3><p class="sg-muted">${esc(tx("pClozeI"))}</p>${clozeHTML()}</section>
-      <section class="sg-ps" data-part="heard"><h3>${esc(tx("pHeard"))}</h3><p class="sg-muted">${esc(tx("pHeardI"))}</p>${heardHTML()}</section>
-      <section class="sg-ps" data-part="order"><h3>${esc(tx("pOrder"))}</h3><p class="sg-muted">${esc(tx("pOrderI"))}</p>${orderHTML()}</section>
-      ${prac.phrase.length ? `<section class="sg-ps" data-part="phrase"><h3>${esc(tx("pPhrase"))}</h3><p class="sg-muted">${esc(tx("pPhraseI"))}</p>${phraseHTML()}</section>` : ""}
-      <section class="sg-ps" data-part="mean"><h3>${esc(tx("pMean"))}</h3><p class="sg-muted">${esc(tx("pMeanI"))}</p>${meanHTML()}</section>
+      ${pnavHTML()}
+      ${(() => {
+        const on = partsOn(), cur = on.find(([id]) => id === prac.part) || on[0];
+        if (!cur) return "";
+        prac.part = cur[0];
+        const nx = on[on.indexOf(cur) + 1];
+        return `<section class="sg-ps" data-part="${cur[0]}"><h3>${esc(tx(cur[1]))}</h3><p class="sg-muted">${esc(tx(cur[2]))}</p>${PART_BODY()[cur[0]]()}<div class="sg-ps-end">${nx ? `<button type="button" class="sg-tool" data-sg="ppart" data-p="${nx[0]}" data-top="1">${esc(tx("pNextPart"))}: ${esc(tx(nx[3]))} →</button>` : ""}</div></section>`;
+      })()}
     </div>`;
   }
   const clozeHTML = () => prac.cloze.map((q, k) => `<div class="sg-pq${q.done ? " is-ok" : ""}" data-q="${k}">${playBtn(q.i)}<div class="sg-pq-body"><div class="sg-cz">${clozeLine(q)}</div>${q.done ? "" : `<button type="button" class="check-btn sg-sm" data-sg="cz-check" data-q="${k}">${esc(tx("check"))}</button>`}${q.msg ? `<p class="sg-fb${q.done ? " ok" : ""}">${esc(q.msg)}</p>` : ""}</div></div>`).join("");
@@ -480,13 +496,185 @@
     const box = host && host.querySelector("#sg-tw-tip"); if (!box || !prac || !prac.table) return;
     prac.table.tip = k; box.innerHTML = twTip(k);
   }
+  // ——— Grammar hunt: categories that can be found word by word ———
+  const ING_NO = new Set("thing nothing something everything anything king ring sing bring spring wing string swing sling during morning evening ceiling darling sting cling fling wedding building".split(" "));
+  const ED_NO = new Set("need feed speed bed red seed indeed shed bleed breed weed hundred sacred naked wicked proceed succeed exceed".split(" "));
+  const IRR = new Set("was were had did went came saw said made took got gave knew thought told felt left found kept ran fell met brought bought sat stood lost held heard became began wrote broke chose drove flew forgot grew hid sang slept spoke spent threw understood woke wore won led paid sent built caught taught fought meant dreamt burnt".split(" "));
+  const low = (w) => w.toLowerCase().replace(/[’ʼ]/g, "'");
+  const HUNT = {
+    ing: { es: "los verbos terminados en -ing", en: "the -ing verbs", t: (w) => /^[a-z]{2,}ing$/.test(low(w)) && !ING_NO.has(low(w)) },
+    past: { es: "los verbos en pasado (was, went, loved…)", en: "the past tense verbs (was, went, loved…)", t: (w) => { const l = low(w); return IRR.has(l) || (/^[a-z]{3,}ed$/.test(l) && !ED_NO.has(l)); } },
+    modal: { es: "los verbos modales y el futuro (will, can, could, 'll…)", en: "the modal verbs and the future (will, can, could, 'll…)", t: (w) => { const l = low(w); return /^(will|would|can|could|should|must|might|may|shall|won't|can't|couldn't|wouldn't|shouldn't|gonna)$/.test(l) || /'ll$/.test(l); } },
+    neg: { es: "las palabras negativas (not, never, don't, can't…)", en: "the negative words (not, never, don't, can't…)", t: (w) => { const l = low(w); return /^(not|never|no|nothing|nobody|nowhere|none|ain't)$/.test(l) || /n't$/.test(l); } },
+    contr: { es: "las contracciones (I'm, don't, we're…)", en: "the contractions (I'm, don't, we're…)", t: (w) => /[a-z]'[a-z]/i.test(low(w)) },
+    subj: { es: "los pronombres sujeto (I, you, he, she, it, we, they)", en: "the subject pronouns (I, you, he, she, it, we, they)", t: (w) => /^(i|you|he|she|it|we|they)$/.test(low(w)) },
+    poss: { es: "los posesivos (my, your, his, our, their, its)", en: "the possessives (my, your, his, our, their, its)", t: (w) => /^(my|your|his|our|their|its)$/.test(low(w)) },
+    obj: { es: "los pronombres objeto (me, him, us, them)", en: "the object pronouns (me, him, us, them)", t: (w) => /^(me|him|us|them)$/.test(low(w)) },
+    prep: { es: "las preposiciones (in, on, at, with, from…)", en: "the prepositions (in, on, at, with, from…)", t: (w) => /^(in|on|at|with|from|into|under|over|through|around|about|of|near|behind|across|without|between|inside|outside|underneath|above|below|upon)$/.test(low(w)) }
+  };
+  const HUNT_ORDER = ["ing", "past", "modal", "neg", "contr", "subj", "poss", "obj", "prep"];
+  const tokens = (line) => { const out = []; line.replace(WORD, (w, off) => { out.push({ w, off }); return w; }); return out; };
+  function huntRound(all) {
+    const cats = (song.hunt && song.hunt.length ? song.hunt : HUNT_ORDER).filter((c) => HUNT[c]);
+    const avail = cats.map((c) => ({ c, ls: shuffle(all.filter((i) => tokens(lines()[i]).some((t) => HUNT[c].t(t.w)))) })).filter((x) => x.ls.length >= 2).slice(0, 4);
+    const used = new Set(), qs = [];
+    for (let round = 0; qs.length < 12 && round < 12; round++) {
+      avail.forEach((a) => { if (qs.length >= 12) return; const i = a.ls.find((x) => !used.has(x)); if (i == null) return; used.add(i); qs.push({ i, c: a.c, hits: [], bad: [], done: false, ok: false }); });
+    }
+    return qs.sort((a, b) => lines()[a.i].length - lines()[b.i].length);
+  }
+  const huntHTML = () => prac.hunt.map((q, k) => {
+    const tk = tokens(lines()[q.i]), line = lines()[q.i];
+    let out = "", last = 0;
+    tk.forEach((t, n) => {
+      const target = HUNT[q.c].t(t.w), st = q.hits.includes(n) ? " ok" : q.bad.includes(n) ? " bad" : q.done && target ? " miss" : "";
+      out += esc(line.slice(last, t.off)) + `<button type="button" class="sg-hw${st}" data-sg="hw" data-q="${k}" data-n="${n}"${q.done ? " disabled" : ""}>${esc(t.w)}</button>`;
+      last = t.off + t.w.length;
+    });
+    out += esc(line.slice(last));
+    const need = tk.filter((t) => HUNT[q.c].t(t.w)).length;
+    const msg = q.done ? (q.ok ? tx("ok") : q.gave ? tx("pHuntGave") : tx("pHuntDone")(q.bad.length)) : tx("pHuntLeft")(need - q.hits.length);
+    return `<div class="sg-pq${q.done && q.ok ? " is-ok" : ""}" data-q="${k}">${playBtn(q.i)}<div class="sg-pq-body">
+      <p class="sg-hunt-ask">${esc(tx("pHuntAsk"))} <b>${esc(L([HUNT[q.c].es, HUNT[q.c].en]))}</b></p>
+      <div class="sg-hunt-line">${out}</div>
+      <div class="sg-hunt-foot"><span class="sg-fb${q.done && q.ok ? " ok" : ""}">${esc(msg)}</span>${q.done ? "" : `<button type="button" class="sg-tool sg-sm" data-sg="hw-give" data-q="${k}">${esc(tx("pShow"))}</button>`}</div></div></div>`;
+  }).join("");
+
+  // ——— Listen and discover: what comes next? · dictation · spot the mistake ———
+  function nextOf(i) {
+    const li = lyricIdx();
+    for (let p = li.indexOf(i) + 1; p < li.length; p++) { const j = li[p]; if (T(j) != null && core(lines()[j]).length >= 2 && !alikeL(i, j)) return j; }
+    return null;
+  }
+  function wrongWord(w, line, pool) {
+    const l = w.toLowerCase(), inLine = new Set(tokens(line).map((t) => t.w.toLowerCase()));
+    const ok = (x) => x !== l && !inLine.has(x) && Math.abs(x.length - l.length) <= 2;
+    const ing = /ing$/.test(l), ed = /ed$/.test(l);
+    let c = pool.filter((x) => ok(x) && x[0] === l[0] && (!ing || /ing$/.test(x)) && (!ed || /ed$/.test(x)));
+    if (!c.length) c = pool.filter((x) => ok(x) && (!ing || /ing$/.test(x)));
+    if (!c.length) c = pool.filter(ok);
+    const r = shuffle(c)[0] || "nothing";
+    return w[0] === w[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r;
+  }
+  function listenRound(all) {
+    const used = new Set(), wc = (i) => (lines()[i].match(WORD) || []).length;
+    const songW = [...new Set(lyricIdx().flatMap((i) => (lines()[i].match(WORD) || []).map((w) => w.toLowerCase())))].filter((w) => /^[a-z]{3,}$/.test(w) && !STOP.has(w));
+    const pool = [...new Set([...songW, ...DECOY])];
+    const pick = (cands, n) => { const r = spread(cands.filter((i) => !used.has(i)), n, wc); r.forEach((i) => used.add(i)); return r; };
+    const nexts = pick(all.filter((i) => nextOf(i) != null), 4).map((i) => {
+      const j = nextOf(i);
+      const others = shuffle(all.filter((x) => x !== i && x !== j && !alikeL(x, j) && !alikeL(x, i))).slice(0, 2);
+      return { kind: "next", i, j, opts: shuffle([j, ...others]), pick: null, done: false, ok: false };
+    });
+    const dicts = pick(all.filter((i) => wc(i) >= 3 && wc(i) <= 12), 4).map((i) => ({ kind: "dict", i, val: "", tries: 0, done: false, ok: false, res: null }));
+    const errs = pick(all.filter((i) => tokens(lines()[i]).some((t) => /^[A-Za-z]{4,}$/.test(t.w) && !STOP.has(t.w.toLowerCase()))), 4).map((i) => {
+      const tk = tokens(lines()[i]), c = shuffle(tk.map((t, n) => ({ ...t, n })).filter((t) => /^[A-Za-z]{4,}$/.test(t.w) && !STOP.has(t.w.toLowerCase())))[0];
+      return { kind: "err", i, nth: c.n, right: c.w, wrong: wrongWord(c.w, lines()[i], pool), picks: [], done: false, ok: false };
+    });
+    const out = [];
+    for (let k = 0; k < 4; k++) [nexts[k], dicts[k], errs[k]].forEach((q) => q && out.push(q));
+    return out;
+  }
+  // Dictation: the words they wrote, in green when they match the line (in order), in red when they don't
+  function dictCheck(want, got) {
+    // Contractions count the same written short or long (we're = we are)
+    const exp = (t) => norm(t).replace(/\bwon't\b/g, "will not").replace(/\bcan't\b/g, "can not").replace(/\bcannot\b/g, "can not").replace(/n't\b/g, " not").replace(/'re\b/g, " are").replace(/'m\b/g, " am").replace(/'ll\b/g, " will").replace(/'ve\b/g, " have").replace(/\b(it|that|what|there|he|she|who|where|here)'s\b/g, "$1 is").replace(/\bgonna\b/g, "going to").replace(/\bwanna\b/g, "want to").replace(/\bgotta\b/g, "got to").replace(/'/g, "");
+    const a = exp(want).split(" ").filter(Boolean), b = exp(got).split(" ").filter(Boolean);
+    const L2 = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+    for (let x = a.length - 1; x >= 0; x--) for (let y = b.length - 1; y >= 0; y--) L2[x][y] = a[x] === b[y] ? L2[x + 1][y + 1] + 1 : Math.max(L2[x + 1][y], L2[x][y + 1]);
+    const hitB = new Set(); let x = 0, y = 0;
+    while (x < a.length && y < b.length) { if (a[x] === b[y]) { hitB.add(y); x++; y++; } else if (L2[x + 1][y] >= L2[x][y + 1]) x++; else y++; }
+    return { words: b.map((w, k) => ({ w, ok: hitB.has(k) })), found: L2[0][0], total: a.length, perfect: L2[0][0] === a.length && b.length === a.length };
+  }
+  const KIND_L = { next: "pNext", dict: "pDict", err: "pErr" };
+  const listenHTML = () => prac.listen.map((q, k) => {
+    const head = `<p class="sg-kind"><span>${esc(tx(KIND_L[q.kind]))}</span> ${esc(tx(KIND_L[q.kind] + "I"))}</p>`;
+    let body = "";
+    if (q.kind === "next") {
+      body = `<p class="sg-mean-q">${esc(lines()[q.i])}</p><div class="sg-opts">${q.opts.map((o) => `<button type="button" class="sg-opt${q.pick != null ? (o === q.j ? " ok" : o === q.pick ? " bad" : "") : ""}" data-sg="nx" data-q="${k}" data-o="${o}"${q.pick != null ? " disabled" : ""}>${esc(lines()[o])}</button>`).join("")}</div>
+        ${q.pick != null ? `<button type="button" class="sg-tool sg-sm" data-sg="seg" data-i="${q.j}">${svg(IC.play)}${esc(tx("pNextHear"))}</button>` : ""}`;
+    } else if (q.kind === "dict") {
+      const r = q.res;
+      body = `${q.done && !q.ok ? `<p class="sg-mean-q">${esc(lines()[q.i])}</p>` : `<textarea class="sg-dict" data-q="${k}" rows="2" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(tx("pDictPh"))}"${q.done ? " disabled" : ""}>${esc(q.val)}</textarea>`}
+        ${r ? `<p class="sg-dict-res">${r.words.map((x) => `<span class="${x.ok ? "ok" : "bad"}">${esc(x.w)}</span>`).join(" ")}</p><p class="sg-fb${q.ok ? " ok" : ""}">${esc(q.ok ? tx("ok") : q.done ? tx("answerIs")(lines()[q.i]) : tx("pDictScore")(r.found, r.total))}</p>` : ""}
+        ${q.done ? "" : `<button type="button" class="check-btn sg-sm" data-sg="dict-check" data-q="${k}">${esc(tx("check"))}</button>`}`;
+    } else {
+      const tk = tokens(lines()[q.i]), line = lines()[q.i];
+      let out = "", last = 0;
+      tk.forEach((t, n) => {
+        const isErr = n === q.nth, st = q.picks.includes(n) ? " bad" : isErr && q.done ? " fixed" : "";
+        const label = isErr ? (q.done ? `<s>${esc(q.wrong)}</s> <b>${esc(q.right)}</b>` : esc(q.wrong)) : esc(t.w);
+        out += esc(line.slice(last, t.off)) + `<button type="button" class="sg-hw${st}" data-sg="er" data-q="${k}" data-n="${n}"${q.done ? " disabled" : ""}>${label}</button>`;
+        last = t.off + t.w.length;
+      });
+      out += esc(line.slice(last));
+      body = `<div class="sg-hunt-line">${out}</div>${q.msg ? `<p class="sg-fb${q.ok ? " ok" : ""}">${esc(q.msg)}</p>` : ""}`;
+    }
+    return `<div class="sg-pq${q.done && q.ok ? " is-ok" : ""}" data-q="${k}">${playBtn(q.i)}<div class="sg-pq-body">${head}${body}</div></div>`;
+  }).join("");
+
+  // ——— Match: song phrases with their meaning ———
+  function matchRound(all) {
+    const pairs = [], seen = new Set();
+    shuffle(lyricIdx()).forEach((i) => phrasesIn(lines()[i]).forEach((p) => { if (pairs.length < 4 && !seen.has(p.k)) { seen.add(p.k); pairs.push({ en: p.text, k: p.k, i, done: false, miss: 0 }); } }));
+    const short = all.filter((i) => { const n = (lines()[i].match(WORD) || []).length; return n >= 3 && n <= 7; });
+    shuffle(short.length >= 8 ? short : all).forEach((i) => { if (pairs.length < 12 && !pairs.some((p) => norm(lines()[i]).includes(norm(p.en)) || norm(p.en) === norm(lines()[i]))) pairs.push({ en: lines()[i], i, done: false, miss: 0 }); });
+    pairs.forEach((p) => { if (p.k == null) translate(p.en).then(() => { if (view === "practice" && prac && prac.part === "match") renderPracticePart("match"); }); });
+    return { pairs, sel: null, wrong: null, boards: [] };
+  }
+  // Always the Spanish meaning (the exercise is English ↔ Spanish)
+  const pairES = (p) => { if (p.k == null) return trGet(p.en); const e = PH[p.k], sp = e.songs && song && e.songs[song.id]; return sp ? sp[0] : e.es; };
+  const matchHTML = () => {
+    const m = prac.match, out = [];
+    for (let b = 0; b * 6 < m.pairs.length; b++) {
+      const idx = m.pairs.map((p, k) => k).slice(b * 6, b * 6 + 6);
+      if (idx.some((k) => pairES(m.pairs[k]) == null)) { out.push(`<div class="sg-pq sg-pq-match"><span class="sg-dim">${esc(tx("translating"))}</span></div>`); continue; }
+      if (!m.boards[b]) {
+        const seenEs = new Set(), keep = idx.filter((k) => { const e = norm(pairES(m.pairs[k]) || ""); if (!e || seenEs.has(e)) return false; seenEs.add(e); return true; });
+        idx.filter((k) => !keep.includes(k)).forEach((k) => { m.pairs[k].skip = true; });
+        m.boards[b] = { en: shuffle(keep), es: shuffle(keep) };
+      }
+      const bd = m.boards[b], doneAll = bd.en.every((k) => m.pairs[k].done);
+      const cell = (side, k) => {
+        const p = m.pairs[k], sel = m.sel && m.sel.side === side && m.sel.k === k, wr = m.wrong && m.wrong[side] === k;
+        return `<button type="button" class="sg-mt${p.done ? " ok" : sel ? " sel" : wr ? " bad" : ""}" data-sg="mt" data-side="${side}" data-k="${k}"${p.done ? " disabled" : ""}>${esc(side === "en" ? p.en : pairES(p))}</button>`;
+      };
+      out.push(`<div class="sg-pq sg-pq-match"><div class="sg-match"><div class="sg-mcol">${bd.en.map((k) => cell("en", k)).join("")}</div><div class="sg-mcol es">${bd.es.map((k) => cell("es", k)).join("")}</div></div>${doneAll ? `<p class="sg-fb ok">${esc(tx("pMatchDone"))}</p>` : ""}</div>`);
+    }
+    return out.join("");
+  };
+
+  // ——— Sections of «Practice with the lyrics»: one at a time, with a menu and progress ———
+  const PARTS = [
+    ["table", "pTable", "pTableI", "sTable"], ["cloze", "pCloze", "pClozeI", "sCloze"], ["heard", "pHeard", "pHeardI", "sHeard"], ["order", "pOrder", "pOrderI", "sOrder"],
+    ["listen", "pListen", "pListenI", "sListen"], ["hunt", "pHunt", "pHuntI", "sHunt"], ["match", "pMatch", "pMatchI", "sMatch"], ["phrase", "pPhrase", "pPhraseI", "sPhrase"], ["mean", "pMean", "pMeanI", "sMean"]
+  ];
+  function partStats(id) {
+    const P = prac, r = (n, done, good) => ({ n, done, good });
+    switch (id) {
+      case "table": { const w = (P.table || { words: [] }).words, real = w.filter((x) => x.real); return r(real.length, Math.min(real.length, w.filter((x) => x.picked).length), real.filter((x) => x.picked).length); }
+      case "cloze": return r(P.cloze.length, P.cloze.filter((q) => q.done).length, P.cloze.filter((q) => q.done && !q.revealed).length);
+      case "heard": return r(P.heard.length, P.heard.filter((q) => q.pick != null).length, P.heard.filter((q) => q.pick === q.i).length);
+      case "order": return r(P.order.length, P.order.filter((q) => q.done).length, P.order.filter((q) => q.done && !q.revealed).length);
+      case "mean": return r(P.mean.length, P.mean.filter((q) => q.pick != null).length, P.mean.filter((q) => q.pick === q.i).length);
+      case "phrase": return r(P.phrase.length, P.phrase.filter((q) => q.pick != null).length, P.phrase.filter((q) => q.pick === q.k).length);
+      case "listen": case "hunt": return r(P[id].length, P[id].filter((q) => q.done).length, P[id].filter((q) => q.done && q.ok).length);
+      case "match": { const ps = P.match.pairs.filter((p) => !p.skip); return r(ps.length, ps.filter((p) => p.done).length, ps.filter((p) => p.done && !p.miss).length); }
+    }
+    return r(0, 0, 0);
+  }
+  // Keep the current section visible in the menu (horizontal scroll only, the page doesn't move)
+  function centerPnav() { const nav = $(".sg-pnav"), cur = nav && nav.querySelector('[aria-current="true"]'); if (cur) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2; }
+  const partsOn = () => PARTS.filter(([id]) => partStats(id).n > 0);
+  const pnavHTML = () => `<nav class="sg-pnav" aria-label="${esc(tx("vPractice"))}">${partsOn().map(([id, , , s]) => { const st = partStats(id); return `<button type="button" data-sg="ppart" data-p="${id}" aria-current="${prac.part === id}" class="${st.done === st.n ? "full" : ""}"><span>${esc(tx(s))}</span><small>${st.done}/${st.n}</small></button>`; }).join("")}</nav>`;
+
+  const PART_BODY = () => ({ cloze: clozeHTML, heard: heardHTML, order: orderHTML, mean: meanHTML, phrase: phraseHTML, table: tableHTML, listen: listenHTML, hunt: huntHTML, match: matchHTML });
   function renderPracticePart(part) {
-    const sec = host && host.querySelector(`.sg-ps[data-part="${part}"]`); if (!sec) return;
-    const body = { cloze: clozeHTML, heard: heardHTML, order: orderHTML, mean: meanHTML, phrase: phraseHTML, table: tableHTML }[part]();
-    sec.querySelectorAll(".sg-pq").forEach((x) => x.remove());
-    sec.insertAdjacentHTML("beforeend", body);
-    const sc = host.querySelector(".sg-score");
-    if (sc) { const tmp = document.createElement("div"); tmp.innerHTML = practiceHTML(); const n = tmp.querySelector(".sg-score"); if (n) sc.textContent = n.textContent; }
+    if (!host || !prac || prac.empty) return;
+    const sec = host.querySelector(`.sg-ps[data-part="${part}"]`);
+    if (sec) { sec.querySelectorAll(".sg-pq").forEach((x) => x.remove()); sec.querySelector(".sg-ps-end").insertAdjacentHTML("beforebegin", PART_BODY()[part]()); }
+    const sc = host.querySelector(".sg-score"); if (sc) { const { total, good } = tally(); sc.textContent = tx("score")(good, total); }
+    const nav = host.querySelector(".sg-pnav"); if (nav) { const x = nav.scrollLeft; nav.outerHTML = pnavHTML(); const n2 = host.querySelector(".sg-pnav"); if (n2) n2.scrollLeft = x; }
   }
 
   // ——— Page ———
@@ -920,6 +1108,53 @@
         case "tw-play": playSegment(+b.dataset.i); break;
         case "tw-show": prac.table.show = true; renderPracticePart("table"); break;
         case "heard": prac.heard[q].pick = +b.dataset.o; answered(prac.heard[q].pick === prac.heard[q].i); renderPracticePart("heard"); break;
+        case "ppart": {
+          prac.part = b.dataset.p; renderMain();
+          centerPnav();
+          if (b.dataset.top) { const ps = $(".sg-prac"); if (ps) scrollTo({ top: ps.getBoundingClientRect().top + scrollY - 130, behavior: "smooth" }); }
+          break;
+        }
+        case "hw": {
+          const it = prac.hunt[q], n = +b.dataset.n; if (it.done || it.hits.includes(n) || it.bad.includes(n)) break;
+          const tk = tokens(lines()[it.i]);
+          if (HUNT[it.c].t(tk[n].w)) it.hits.push(n); else it.bad.push(n);
+          const need = tk.filter((t) => HUNT[it.c].t(t.w)).length;
+          if (it.hits.length === need) { it.done = true; it.ok = it.bad.length === 0; answered(it.ok); }
+          renderPracticePart("hunt"); break;
+        }
+        case "hw-give": { const it = prac.hunt[q]; if (it.done) break; it.done = true; it.gave = true; it.ok = false; answered(false); renderPracticePart("hunt"); break; }
+        case "nx": { const it = prac.listen[q]; if (it.pick != null) break; it.pick = +b.dataset.o; it.done = true; it.ok = it.pick === it.j; answered(it.ok); renderPracticePart("listen"); break; }
+        case "dict-check": {
+          const it = prac.listen[q], ta = host.querySelector(`.sg-dict[data-q="${q}"]`); if (ta) it.val = ta.value;
+          if (!it.val.trim()) break;
+          it.tries++; it.res = dictCheck(lines()[it.i], it.val);
+          if (it.res.perfect) { it.done = true; it.ok = true; answered(true); }
+          else if (it.tries >= 3) { it.done = true; it.ok = false; answered(false); }
+          renderPracticePart("listen");
+          if (!it.done) { const t2 = host.querySelector(`.sg-dict[data-q="${q}"]`); if (t2) { t2.focus(); t2.setSelectionRange(t2.value.length, t2.value.length); } }
+          break;
+        }
+        case "er": {
+          const it = prac.listen[q], n = +b.dataset.n; if (it.done || it.picks.includes(n)) break;
+          if (n === it.nth) { it.done = true; it.ok = it.picks.length === 0; it.msg = it.ok ? tx("ok") : tx("pErrFound"); answered(it.ok); }
+          else { it.picks.push(n); it.msg = tx("pErrNo"); if (it.picks.length >= 3) { it.done = true; it.ok = false; it.msg = tx("pErrWas")(it.wrong, it.right); answered(false); } }
+          renderPracticePart("listen"); break;
+        }
+        case "mt": {
+          const m = prac.match, side = b.dataset.side, k = +b.dataset.k;
+          if (m.pairs[k].done) break;
+          m.wrong = null;
+          if (!m.sel || m.sel.side === side) { m.sel = { side, k }; renderPracticePart("match"); break; }
+          const a2 = m.sel.k; m.sel = null;
+          if (a2 === k) { m.pairs[k].done = true; answered(!m.pairs[k].miss); renderPracticePart("match"); }
+          else {
+            m.pairs[side === "en" ? k : a2].miss++;
+            m.wrong = side === "en" ? { en: k, es: a2 } : { en: a2, es: k };
+            renderPracticePart("match");
+            clearTimeout(m.t); m.t = setTimeout(() => { if (prac && prac.match === m) { m.wrong = null; renderPracticePart("match"); } }, 700);
+          }
+          break;
+        }
         case "phrase": prac.phrase[q].pick = +b.dataset.o; answered(prac.phrase[q].pick === prac.phrase[q].k); renderPracticePart("phrase"); break;
         case "mean": prac.mean[q].pick = +b.dataset.o; answered(prac.mean[q].pick === prac.mean[q].i); renderPracticePart("mean"); break;
         case "ord-pick": case "ord-back": {
@@ -970,6 +1205,13 @@
     });
     let twResize; window.addEventListener("resize", () => { clearTimeout(twResize); twResize = setTimeout(() => { layoutTable(); if (host && view === "grammar") stickBelowBar(); }, 200); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (prac && prac.table && !prac.table.picked) layoutTable(true); });
+    document.addEventListener("input", (e) => {
+      if (host && e.target.classList && e.target.classList.contains("sg-dict") && prac && prac.listen) { const it = prac.listen[+e.target.dataset.q]; if (it) it.val = e.target.value; }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!host || !e.target.classList || !e.target.classList.contains("sg-dict") || e.key !== "Enter" || e.shiftKey) return;
+      e.preventDefault(); const b = host.querySelector(`[data-sg="dict-check"][data-q="${e.target.dataset.q}"]`); if (b) b.click();
+    }, true);
     document.addEventListener("input", (e) => {
       if (!host || !host.contains(e.target) || !e.target.classList.contains("sg-ntext")) return;
       const n = book.notes.find((x) => x.id === e.target.closest(".sg-note").dataset.n);

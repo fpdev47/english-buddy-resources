@@ -1633,3 +1633,47 @@ html.sg-open .bw-fab { bottom: 130px; }
 /* Grammar exercises inside a song: the score bar sticks below the song menu (Lyrics / Practice / Grammar) */
 #sg-host .sg-grammar .ex-sticky { top: var(--sg-stick, 128px); }
 #sg-host .sg-grammar .ex-section, #sg-host .sg-grammar .q { scroll-margin-top: calc(var(--sg-stick, 128px) + 120px); }
+/* Practice sections menu (one section at a time) */
+.sg-pnav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 10px; margin: 4px 0 6px; }
+.sg-pnav::-webkit-scrollbar { display: none; }
+.sg-pnav button { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: 700 13px var(--font-body); cursor: pointer; }
+.sg-pnav button small { font-weight: 700; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sg-pnav button[aria-current="true"] { background: var(--solid); border-color: var(--solid); color: #fff; }
+.sg-pnav button[aria-current="true"] small { color: var(--lime); }
+.sg-pnav button.full:not([aria-current="true"]) { border-color: var(--ok-line); }
+.sg-ps-end { display: flex; justify-content: flex-end; margin-top: 12px; }
+.sg-ps-end:empty { display: none; }
+/* Kind of question (Listen and discover) */
+.sg-kind { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+.sg-kind span { display: inline-block; margin-right: 4px; padding: 2px 9px; border-radius: 999px; background: var(--tag-bg); color: var(--tag-fg); font-weight: 800; font-size: 12px; }
+/* Tappable words: grammar hunt and spot the mistake */
+.sg-hunt-ask { margin: 0 0 8px; font-size: 14px; color: var(--text); }
+.sg-hunt-ask b { color: var(--ink); }
+.sg-hunt-line { font: 600 17px/2.1 var(--font-body); color: var(--ink); }
+.sg-hw { font: inherit; color: inherit; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; padding: 1px 7px; margin: 0 1px; cursor: pointer; line-height: 1.6; }
+@media (hover: hover) { .sg-hw:not(:disabled):hover { border-color: var(--brand); } }
+.sg-hw.ok, .sg-hw.fixed { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.sg-hw.bad { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-fg); }
+.sg-hw.miss { border: 2px dashed var(--ok-line); }
+.sg-hw.fixed s { opacity: .7; color: var(--bad-fg); }
+.sg-hw:disabled { cursor: default; }
+.sg-hunt-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+/* Dictation */
+.sg-dict { width: 100%; box-sizing: border-box; min-height: 56px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 500 16px var(--font-body); resize: vertical; }
+.sg-dict:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.sg-dict-res { margin: 8px 0 0; font-size: 15px; line-height: 1.9; }
+.sg-dict-res span { padding: 1px 5px; border-radius: 5px; }
+.sg-dict-res .ok { background: var(--ok-bg); color: var(--ok-fg); }
+.sg-dict-res .bad { background: var(--bad-bg); color: var(--bad-fg); text-decoration: underline wavy; }
+/* Match */
+.sg-pq-match { display: block; }
+.sg-match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sg-mcol { display: grid; gap: 8px; align-content: start; }
+.sg-mt { text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 14px/1.35 var(--font-body); cursor: pointer; transition: background .15s, border-color .15s, transform .1s; }
+.sg-mcol.es .sg-mt { font-weight: 500; color: var(--text); }
+@media (hover: hover) { .sg-mt:not(:disabled):hover { border-color: var(--brand); } }
+.sg-mt.sel { border: 2px solid var(--brand); background: var(--tag-bg); }
+.sg-mt.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.sg-mt.bad { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-fg); animation: sg-shake .3s; }
+@keyframes sg-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (max-width: 560px) { .sg-match { gap: 6px; } .sg-mt { padding: 9px 9px; font-size: 13px; } .sg-hunt-line { font-size: 16px; } }

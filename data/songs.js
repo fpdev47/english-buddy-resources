@@ -17,11 +17,12 @@
     focus  = { es, en }   qué gramática y vocabulario trabaja
     about  = { es, en }   de qué trata
     practice = id del tema de ejercicios (data/exercises-songs.js)
+    hunt   = (opcional) categorías de la «Caza gramatical», en orden: ing, past, modal, neg, contr, subj, poss, obj, prep
     tasks  = { before: [[es, en], …], while: […], after: […] }   guía para usarla en clase
 */
 window.YEB_SONGS = [
   {
-    id: "i-dont-care", title: "I Don't Care", artist: "Ed Sheeran & Justin Bieber", lrc: { track: "I Don't Care", artist: "Ed Sheeran" }, year: 2019, yt: "7hDam9i-Aps", video: "y83x7MgzWOA", dur: 220, level: "A1–A2",
+    id: "i-dont-care", hunt: ["neg", "contr", "subj", "ing"], title: "I Don't Care", artist: "Ed Sheeran & Justin Bieber", lrc: { track: "I Don't Care", artist: "Ed Sheeran" }, year: 2019, yt: "7hDam9i-Aps", video: "y83x7MgzWOA", dur: 220, level: "A1–A2",
     focus: { es: "like / don't like + sustantivos y verbos (-ing), sentimientos", en: "like / don't like + nouns and verbs (-ing), feelings" },
     about: {
       es: "Dos personas en una fiesta que no disfrutan: no les gusta el lugar ni la gente, se sienten fuera de lugar… pero con la persona que quieren al lado, todo está bien.",
@@ -45,7 +46,7 @@ window.YEB_SONGS = [
     }
   },
   {
-    id: "night-changes", title: "Night Changes", artist: "One Direction", year: 2014, yt: "8BiLurrzFRw", video: "syFZfO_wfMQ", dur: 227, level: "A2–B1",
+    id: "night-changes", hunt: ["ing", "past", "modal", "neg"], title: "Night Changes", artist: "One Direction", year: 2014, yt: "8BiLurrzFRw", video: "syFZfO_wfMQ", dur: 227, level: "A2–B1",
     focus: { es: "Presente continuo para cambios (getting older), comparativos, futuro con gonna / will", en: "Present continuous for change (getting older), comparatives, future with gonna / will" },
     about: {
       es: "Una pareja sale de noche. El tiempo pasa, crecen y las noches cambian, pero el cantante promete que lo que siente por ella no va a cambiar.",
@@ -68,7 +69,7 @@ window.YEB_SONGS = [
     }
   },
   {
-    id: "end-of-beginning", title: "End of Beginning", artist: "Djo", year: 2022, yt: "xy3AcmW0lrQ", video: "oXSw8DGjf5E", dur: 159, level: "B1–B2",
+    id: "end-of-beginning", hunt: ["past", "contr", "subj", "prep"], title: "End of Beginning", artist: "Djo", year: 2022, yt: "xy3AcmW0lrQ", video: "oXSw8DGjf5E", dur: 159, level: "B1–B2",
     focus: { es: "Pasado vs. presente, nostalgia y sentimientos; extra: used to", en: "Past vs. present, nostalgia and feelings; extra: used to" },
     about: {
       es: "El cantante vuelve con la memoria a Chicago, la ciudad de su juventud. Siente nostalgia por la persona que era y entiende que esa etapa terminó: es «el fin del comienzo».",
@@ -91,7 +92,7 @@ window.YEB_SONGS = [
     }
   },
   {
-    id: "shivers", title: "Shivers", artist: "Ed Sheeran", year: 2021, yt: "G1ej5up7JG0", video: "otp3PbPLSI4", dur: 208, level: "A2–B1",
+    id: "shivers", hunt: ["ing", "obj", "contr", "neg"], title: "Shivers", artist: "Ed Sheeran", year: 2021, yt: "G1ej5up7JG0", video: "otp3PbPLSI4", dur: 208, level: "A2–B1",
     focus: { es: "Sentimientos y sensaciones, make + persona + verbo / adjetivo, want to / wanna", en: "Feelings and sensations, make + person + verb / adjective, want to / wanna" },
     about: {
       es: "Una canción alegre para bailar: el cantante está muy atraído por alguien y lo que siente es tan fuerte que le da escalofríos (shivers). Quiere estar con esa persona todo el tiempo.",
@@ -114,7 +115,7 @@ window.YEB_SONGS = [
     }
   },
   {
-    id: "final-countdown", title: "The Final Countdown", artist: "Europe", year: 1986, yt: "4hj8M8XZpis", video: "9jK-NcRmVcw", dur: 310, level: "A2–B1",
+    id: "final-countdown", hunt: ["ing", "modal", "contr", "subj"], title: "The Final Countdown", artist: "Europe", year: 1986, yt: "4hj8M8XZpis", video: "9jK-NcRmVcw", dur: 310, level: "A2–B1",
     focus: { es: "Presente continuo para planes (we're leaving), futuro con will y preguntas con will; vocabulario del espacio y de viajes", en: "Present continuous for plans (we're leaving), future with will and will questions; space and travel vocabulary" },
     about: {
       es: "Un clásico del rock de los 80. Un grupo de personas deja la Tierra en una nave rumbo a otro planeta. Se despiden, sienten nostalgia y se preguntan si algo volverá a ser igual. La cuenta regresiva ya empezó.",
