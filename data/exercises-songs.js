@@ -243,11 +243,12 @@
   const blame = T("song-blame", ["Canción: Blame (Calvin Harris)", "Song: Blame (Calvin Harris)"], "A2–B1",
     ["Imperativos, blame something on someone y pronombres objeto con una canción.", "Imperatives, blame something on someone and object pronouns with a song."], [
     S(["Comprensión", "Comprehension"], ["Escucha la canción y elige la mejor respuesta.", "Listen to the song and choose the best answer."], [
-      M(["¿De qué trata la canción?", "What is the song about?"], "Someone who did something wrong and doesn't want the blame", ["A trip to the mountains", "A birthday party for a friend", "A person looking for a new job"], ["Hizo algo malo y no quiere aceptar la culpa.", "He did something wrong and doesn't want to accept the blame."]),
-      M(["¿A qué le echa la culpa el cantante?", "What does the singer blame?"], "The night and the atmosphere", ["His mother", "His car", "The weather forecast"], ["Culpa a la noche y al ambiente, no a sí mismo.", "He blames the night and the atmosphere, not himself."]),
-      M(["¿Cómo se siente probablemente su pareja?", "How does his partner probably feel?"], "Hurt and angry", ["Bored", "Very proud", "Hungry and tired"], ["Él la lastimó, así que está dolida y enojada.", "He hurt her, so she's hurt and angry."]),
-      M(["¿Qué tipo de música es?", "What kind of music is it?"], "Electronic dance music", ["Classical music", "Country music", "Jazz"], ["Calvin Harris es DJ y productor de música electrónica.", "Calvin Harris is an electronic music DJ and producer."]),
-      M(["«It wasn't my fault» significa…", "“It wasn't my fault” means…"], "No fue mi culpa", ["No fue mi falta de tiempo", "No me gustó", "No lo encontré"], ["fault = culpa.", "fault = when something bad is your responsibility."])
+      M(["¿De qué trata la canción?", "What is the song about?"], "A man who did something wrong and doesn't want the blame", ["A trip to the mountains", "A birthday party for a friend", "A person looking for a new job"], ["Hizo algo malo con otra mujer y no quiere aceptar la culpa.", "He did something wrong with another woman and doesn't want to accept the blame."]),
+      M(["¿Por qué no puede dormir al principio?", "Why can't he sleep at the beginning?"], "He feels guilty", ["He drank too much coffee", "The music is too loud", "He has to work early"], ["Siente culpa (guilt) y le duele por dentro.", "He feels guilt and he's hurting inside."]),
+      M(["¿A qué le echa la culpa?", "What does he blame?"], "The night", ["His mother", "His car", "The weather"], ["Pide que culpen a la noche, no a él.", "He asks for the night to be blamed, not him."]),
+      M(["¿Qué excusa pone?", "What excuse does he give?"], "He says he had no choice", ["He says he was sick", "He says he forgot", "He says it was a joke"], ["Dice que lo manipularon y que no tuvo opción.", "He says he was manipulated and had no choice."]),
+      M(["¿Qué hace al final?", "What does he do at the end?"], "He says sorry and promises to be better", ["He leaves the city", "He gets angry and shouts", "He goes back to sleep"], ["Pide perdón y promete: I'll be better.", "He apologizes and promises: I'll be better."]),
+      M(["¿Qué tipo de música es?", "What kind of music is it?"], "Electronic dance music", ["Classical music", "Country music", "Jazz"], ["Calvin Harris es DJ y productor de música electrónica.", "Calvin Harris is an electronic music DJ and producer."])
     ]),
     S(["Gramática: el imperativo", "Grammar: the imperative"], [
       "El imperativo da órdenes o consejos: verbo en forma base (Blame it on the night). Negativo: Don't + verbo (Don't blame me). Sin sujeto.",
@@ -273,8 +274,9 @@
       M("to blame", "culpar", ["llamar", "brillar"], ["Don't blame me = no me culpes.", "blame = say someone caused a problem."]),
       M("fault", "culpa", ["falda", "fiesta"], ["It's my fault = es mi culpa.", "fault = responsibility for something bad."]),
       M("to hurt someone", "lastimar a alguien", ["cuidar a alguien", "abrazar a alguien"], ["hurt = causar dolor.", "hurt = cause pain."]),
-      M("darkness", "oscuridad", ["tristeza", "distancia"], ["dark + -ness.", "dark + -ness."]),
-      M("to lose control", "perder el control", ["perder el autobús", "ganar el control"], ["lose = perder.", "lose control = stop controlling what you do."])
+      M("guilt", "sentimiento de culpa", ["guitarra", "regalo"], ["I feel guilty = me siento culpable.", "guilt = the bad feeling after doing something wrong."]),
+      M("I had no choice", "no tuve opción", ["no tuve tiempo", "no tuve suerte"], ["choice = opción, elección.", "choice = the possibility to choose."]),
+      M("to promise", "prometer", ["proponer", "probar"], ["I promise I'll be better = prometo que voy a ser mejor.", "promise = say you will really do something."])
     ])
   ]);
   blame.speaking = speak([
@@ -296,15 +298,16 @@
       M(["Según él, ¿qué pasará si ella se va?", "According to him, what will happen if she leaves?"], "She'll take away the most important part of him", ["He'll move to another city", "He'll find a new girlfriend", "He'll be happy"], ["Si se va, se lleva la parte más importante de él.", "If she leaves, she takes the most important part of him."]),
       M(["¿Cómo describe su amor?", "How does he describe their love?"], "Special and hard to find", ["Boring and easy", "New and short", "Funny and silly"], ["Un amor así es difícil de encontrar.", "A love like theirs is hard to find."]),
       M(["¿Qué tipo de canción es?", "What kind of song is it?"], "A slow romantic ballad", ["A fast dance song", "A rap song", "A children's song"], ["Es una balada lenta de 1976.", "It's a slow ballad from 1976."]),
-      M(["¿Cómo se siente el cantante?", "How does the singer feel?"], "Sad and worried", ["Angry and loud", "Excited and happy", "Bored"], ["Está triste y preocupado por perderla.", "He's sad and worried about losing her."])
+      M(["¿Cómo se siente el cantante?", "How does the singer feel?"], "Sad and worried", ["Angry and loud", "Excited and happy", "Bored"], ["Está triste y preocupado por perderla.", "He's sad and worried about losing her."]),
+      M(["¿De qué se arrepentirán mañana?", "What will they regret tomorrow?"], "The things they said today", ["Buying a new car", "Missing a concert", "Moving to a new city"], ["Parece que pelearon: se arrepentirán de lo que se dijeron.", "It seems they had a fight: they'll regret what they said."])
     ]),
     S(["Gramática: el primer condicional", "Grammar: the first conditional"], [
       "Primer condicional = algo posible en el futuro y su resultado: If + presente simple, will / 'll + verbo. If you leave, I'll be sad. La parte con if puede ir al final: I'll be sad if you leave.",
       "First conditional = a possible future situation and its result: If + present simple, will / 'll + verb. If you leave, I'll be sad. The if part can go at the end: I'll be sad if you leave."
     ], [
       M("If you ___ me now, I'll be very sad.", "leave", ["will leave", "left"], ["Después de if → presente simple.", "After if → present simple."], { "will leave": ["No se usa will después de if: If you leave…", "Don't use will after if: If you leave…"] }),
-      M("If it rains tomorrow, we ___ at home.", "'ll stay", ["stay", "stayed"], ["Resultado → will / 'll + verbo.", "Result → will / 'll + verb."]),
-      M("She ___ the bus if she doesn't hurry.", "will miss", ["misses", "is miss"], ["Resultado futuro → will miss.", "Future result → will miss."]),
+      M("If it rains tomorrow, we ___ at home.", "'ll stay", ["stayed", "staying"], ["Resultado → will / 'll + verbo.", "Result → will / 'll + verb."]),
+      M("She ___ the bus tomorrow if she doesn't hurry.", "will miss", ["missed", "is miss"], ["Resultado futuro → will miss.", "Future result → will miss."]),
       M(["¿Cuál es correcta?", "Which one is correct?"], "If he calls, I'll answer.", ["If he will call, I'll answer.", "If he calls, I answer tomorrow."], ["if + presente, will + verbo.", "if + present, will + verb."]),
       W(["If you ___ (study), you'll pass the test.", "If you ___ (study), you'll pass the test."], ["study"], ["Después de if → presente: study.", "After if → present: study."]),
       W(["If we leave now, we ___ (arrive) on time.", "If we leave now, we ___ (arrive) on time."], ["will arrive", "'ll arrive"], ["Resultado → will arrive.", "Result → will arrive."])
@@ -322,8 +325,9 @@
       M("to leave someone", "dejar a alguien", ["llevar a alguien", "llamar a alguien"], ["leave = irse / dejar.", "leave = go away from someone."], { "llevar a alguien": ["Ojo: llevar es take. leave es dejar o irse.", "Careful: llevar is take. leave is dejar / irse."] }),
       M("to take away", "llevarse, quitar", ["tomar el desayuno", "tomar una foto"], ["take away = quitar o llevarse algo.", "take away = remove something."]),
       M("hard to find", "difícil de encontrar", ["duro de comer", "fácil de ver"], ["hard = difícil aquí.", "hard = difficult here."]),
-      M("to beg", "suplicar, rogar", ["empezar", "pelear"], ["beg = pedir con mucha emoción.", "beg = ask in a very emotional way."]),
-      M("to miss someone", "extrañar a alguien", ["perder a alguien en la calle", "fallar a alguien"], ["I'll miss you = te voy a extrañar.", "I'll miss you = I'll feel sad without you."])
+      M("to regret", "arrepentirse de", ["regresar", "regalar"], ["We'll regret it = nos vamos a arrepentir.", "regret = feel sorry about something you did."], { "regresar": ["Ojo: regresar es come back. regret es arrepentirse.", "Careful: regresar is come back. regret is arrepentirse."] }),
+      M("to slip away", "escaparse, perderse poco a poco", ["resbalar en la calle", "dormirse"], ["let it slip away = dejar que se pierda.", "slip away = be lost slowly."]),
+      M("to leave it all behind", "dejarlo todo atrás", ["dejarlo para después", "llevarlo todo"], ["behind = atrás.", "leave behind = go away and not take it with you."])
     ])
   ]);
   iylmn.speaking = speak([

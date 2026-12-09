@@ -207,7 +207,16 @@
 
   // ——— Translation (MyMemory), cached on this device ———
   const trMem = {};
-  const trKey = (t) => `yeb-tr:${norm(t)}`;
+  try { Object.keys(localStorage).forEach((k) => { if (k.startsWith("yeb-tr:")) localStorage.removeItem(k); }); } catch (e) {}
+  // yeb-tr2: the first version kept community matches that were sometimes wrong or still in English
+  const trKey = (t) => `yeb-tr2:${norm(t)}`;
+  // A "translation" that is mostly the same English words is not a translation
+  const trWords = (t) => String(t).toLowerCase().match(/[a-záéíóúñü']+/g) || [];
+  function englishy(src, out) {
+    const a = new Set(trWords(src)), b = trWords(out);
+    if (!b.length) return true;
+    return b.filter((w) => a.has(w)).length / b.length > 0.5;
+  }
   const trGet = (t) => { const k = trKey(t); if (k in trMem) return trMem[k]; try { const v = localStorage.getItem(k); if (v != null) trMem[k] = v; return v; } catch (e) { return null; } };
   const trQueue = []; let trBusy = 0;
   function translate(text) {
@@ -221,9 +230,19 @@
     const c = trGet(text);
     if (c != null) { trBusy--; res(c); pump(); return; }
     fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|es`).then((r) => r.json()).then((d) => {
-      let out = d && d.responseStatus == 200 && d.responseData ? d.responseData.translatedText : "";
+      const ok = d && d.responseStatus == 200 && d.responseData;
+      let out = ok ? d.responseData.translatedText || "" : "";
       if (!out || /MYMEMORY WARNING|QUERY LENGTH/i.test(out)) out = "";
-      else { out = out.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&"); const k = trKey(text); trMem[k] = out; try { localStorage.setItem(k, out); } catch (e) {} }
+      else {
+        const dec = (x) => String(x || "").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").trim();
+        // The machine translation ("MT!") is more reliable than the community memory, which can be
+        // another song's line or English left untouched
+        const ms = Array.isArray(d.matches) ? d.matches : [];
+        const mt = ms.find((m) => m["created-by"] === "MT!" && m.translation);
+        out = dec(mt ? mt.translation : out);
+        if (englishy(text, out)) { const alt = ms.map((m) => dec(m.translation)).find((x) => x && !englishy(text, x)); out = alt || ""; }
+        const k = trKey(text); trMem[k] = out; try { localStorage.setItem(k, out); } catch (e) {}
+      }
       res(out);
     }).catch(() => res("")).finally(() => { trBusy--; setTimeout(pump, 120); });
   }

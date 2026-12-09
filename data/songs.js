@@ -140,10 +140,10 @@ window.YEB_SONGS = [
   },
   {
     id: "blame", hunt: ["neg", "obj", "past", "contr"], title: "Blame", artist: "Calvin Harris ft. John Newman", lrc: { track: "Blame", artist: "Calvin Harris" }, year: 2014, yt: "HJb0VYVtaNc", video: "6ACl8s_tBzE", dur: 213, level: "A2–B1",
-    focus: { es: "Imperativo afirmativo y negativo (blame it… / don't blame…), blame something on someone, pronombres objeto y vocabulario de la noche y las emociones", en: "Positive and negative imperatives (blame it… / don't blame…), blame something on someone, object pronouns and vocabulary about the night and feelings" },
+    focus: { es: "Imperativo afirmativo y negativo (blame it… / don't blame…), blame something on someone, pronombres objeto, promesas con will y vocabulario de la culpa y las excusas", en: "Positive and negative imperatives (blame it… / don't blame…), blame something on someone, object pronouns, promises with will and vocabulary about guilt and excuses" },
     about: {
-      es: "Un éxito de música electrónica de 2014. El cantante hizo algo que lastimó a su pareja durante una noche de fiesta y, en vez de aceptar la culpa, le pide que culpe a la noche, a la oscuridad o al ambiente, no a él. Es buena para hablar de responsabilidad y excusas.",
-      en: "A 2014 electronic dance hit. The singer did something that hurt his partner during a night out and, instead of taking the blame, he asks her to blame the night, the darkness or the atmosphere, not him. It's great for talking about responsibility and excuses."
+      es: "Un éxito de música electrónica de 2014. El cantante no puede dormir: se siente culpable por algo que pasó una noche con otra mujer. Primero pone excusas (dice que lo manipularon, que no tuvo opción) y pide que culpen a la noche y no a él; al final pide perdón y promete ser mejor. Es buena para hablar de responsabilidad, excusas y promesas.",
+      en: "A 2014 electronic dance hit. The singer can't sleep: he feels guilty about something that happened one night with another woman. First he makes excuses (he says he was manipulated, that he had no choice) and asks for the night to be blamed, not him; in the end he says sorry and promises to be better. It's great for talking about responsibility, excuses and promises."
     },
     practice: "song-blame",
     tasks: {
@@ -154,11 +154,12 @@ window.YEB_SONGS = [
       while: [
         ["Primera escucha: ¿a quién o a qué quiere culpar el cantante?", "First listen: who or what does the singer want to blame?"],
         ["Marca cada orden (imperativo) y fíjate si es afirmativa o negativa.", "Highlight every command (imperative) and notice if it's positive or negative."],
-        ["Busca los pronombres objeto (me, it) después de los verbos.", "Find the object pronouns (me, it) after the verbs."]
+        ["Busca los pronombres objeto (me, it, her) después de los verbos.", "Find the object pronouns (me, it, her) after the verbs."],
+        ["Al final: ¿qué promete? Escribe la promesa con will en la nota.", "At the end: what does he promise? Write the promise with will in the note."]
       ],
       after: [
         ["¿Te parece justo lo que pide el cantante? ¿Por qué?", "Do you think what the singer asks is fair? Why?"],
-        ["Escribe tres excusas con «Blame it on…» y una frase honesta con «It was my fault».", "Write three excuses with “Blame it on…” and one honest sentence with “It was my fault”."]
+        ["Escribe tres excusas con «Blame it on…», una frase honesta con «It was my fault» y una promesa con «I'll…».", "Write three excuses with “Blame it on…”, one honest sentence with “It was my fault” and a promise with “I'll…”."]
       ]
     }
   },
@@ -166,8 +167,8 @@ window.YEB_SONGS = [
     id: "if-you-leave-me-now", hunt: ["modal", "subj", "obj", "neg"], title: "If You Leave Me Now", artist: "Chicago", year: 1976, yt: "OaOQdWyN67U", video: "-9_d-sFhmRM", dur: 237, level: "A2–B1",
     focus: { es: "Primer condicional (if + presente, will / 'll), please + imperativo (please don't go) y vocabulario del amor y las despedidas", en: "First conditional (if + present, will / 'll), please + imperative (please don't go) and vocabulary about love and goodbyes" },
     about: {
-      es: "Una balada romántica de 1976 que llegó al número 1 en Estados Unidos y el Reino Unido. El cantante le pide a su pareja que no se vaya: si se va ahora, se llevará la parte más importante de él. Recuerda los buenos momentos y dice que un amor así es difícil de encontrar.",
-      en: "A 1976 love ballad that reached number 1 in the US and the UK. The singer begs his partner not to leave: if she leaves now, she'll take away the most important part of him. He remembers the good times and says a love like theirs is hard to find."
+      es: "Una balada romántica de 1976 que llegó al número 1 en Estados Unidos y el Reino Unido. Después de una pelea, el cantante le pide a su pareja que no se vaya: si se va ahora, se llevará la parte más importante de él. Dice que un amor así es difícil de encontrar, que han llegado demasiado lejos para dejarlo todo y que mañana los dos se arrepentirán de lo que se dijeron hoy.",
+      en: "A 1976 love ballad that reached number 1 in the US and the UK. After a fight, the singer begs his partner not to leave: if she leaves now, she'll take away the most important part of him. He says a love like theirs is hard to find, they've come too far to leave it all behind, and tomorrow they'll both regret the things they said today."
     },
     practice: "song-if-you-leave-me-now",
     tasks: {
@@ -178,6 +179,7 @@ window.YEB_SONGS = [
       while: [
         ["Primera escucha: ¿qué le pide el cantante a su pareja?", "First listen: what does the singer ask his partner?"],
         ["Marca la frase con if y la parte con will ('ll): es un primer condicional.", "Highlight the sentence with if and the part with will ('ll): it's a first conditional."],
+        ["Busca las dos preguntas con How could we…? ¿Qué quieren decir?", "Find the two questions with How could we…? What do they mean?"],
         ["Usa «Pausa por línea» y repite despacio: la canción es lenta y clara, ideal para pronunciar.", "Turn on “Pause each line” and repeat slowly: the song is slow and clear, perfect for pronunciation."]
       ],
       after: [
