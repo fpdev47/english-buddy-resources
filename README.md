@@ -244,6 +244,7 @@ El botón de las cuatro esquinas (junto a PDF) pone la pizarra en pantalla compl
 
 ## Canciones (#canciones)
 
+- **Filtro por dificultad** arriba de la lista: Todas / Fáciles (nivel A1…) / Media (A2–B1) / Difíciles (B1 o más). Sale del campo `level` de cada canción; solo aparecen los niveles que tienen canciones y se recuerda la elección.
 - Lista de canciones en `data/songs.js` (video oficial de YouTube, duración, nivel, enfoque y guía para clase). Ejercicios de gramática en `data/exercises-songs.js`.
 - **Letra sincronizada automática:** la página la pide a LRCLIB (lrclib.net) en el navegador de quien abre la canción. No se guarda en el repositorio.
 - **Sin desfase:** cada canción suena con su audio oficial (canal «Topic» / «Official Audio», misma duración que el disco). De las versiones de LRCLIB con esa duración se elige la que más coincide con las demás (consenso). El videoclip queda como enlace. «Más» → «Ajustar tiempo» solo para casos raros.

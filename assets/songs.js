@@ -33,7 +33,7 @@
 
   const TXT = {
     en: {
-      tab: "Songs", title: "Learn with songs", intro: "Listen with synced lyrics, hover any word to see what it means, pause line by line and practice with the lyrics.",
+      tab: "Songs", lvAll: "All", lvEasy: "Easy", lvMid: "Medium", lvHard: "Hard", lvLabel: "Filter by difficulty", title: "Learn with songs", intro: "Listen with synced lyrics, hover any word to see what it means, pause line by line and practice with the lyrics.",
       back: "All songs", vLyrics: "Lyrics", vPractice: "Practice with the lyrics", vGrammar: "Grammar exercises", vPracticeS: "Practice", vGrammarS: "Grammar",
       trAll: "Translation", notesOn: "Notes", more: "More", guide: "Class guide", before: "Before listening", whileL: "While listening", after: "After listening",
       loading: "Loading the synced lyrics…", lrcFail: "Couldn't load the lyrics automatically.", retry: "Try again", useOwn: "Use my own lyrics", useAuto: "Back to the automatic lyrics",
@@ -62,7 +62,7 @@
       check: "Check", ok: "Correct!", close: "Almost: check the spelling.", again: "Not yet. Listen again.", answerIs: (a) => `Answer: ${a}`, reset: "Reset", needLyrics: "The lyrics are needed for this practice."
     },
     es: {
-      tab: "Canciones", title: "Aprende con canciones", intro: "Escucha con la letra sincronizada, pasa el mouse por cualquier palabra para ver qué significa, pausa línea por línea y practica con la letra.",
+      tab: "Canciones", lvAll: "Todas", lvEasy: "Fáciles", lvMid: "Media", lvHard: "Difíciles", lvLabel: "Filtrar por dificultad", title: "Aprende con canciones", intro: "Escucha con la letra sincronizada, pasa el mouse por cualquier palabra para ver qué significa, pausa línea por línea y practica con la letra.",
       back: "Todas las canciones", vLyrics: "Letra", vPractice: "Practicar con la letra", vGrammar: "Ejercicios de gramática", vPracticeS: "Practicar", vGrammarS: "Gramática",
       trAll: "Traducción", notesOn: "Notas", more: "Más", guide: "Guía para clase", before: "Antes de escuchar", whileL: "Mientras escuchas", after: "Después de escuchar",
       loading: "Cargando la letra sincronizada…", lrcFail: "No se pudo cargar la letra automáticamente.", retry: "Intentar de nuevo", useOwn: "Usar mi propia letra", useAuto: "Volver a la letra automática",
@@ -256,9 +256,20 @@
   const prefs = () => { if (store) store.setPrefs({ linePause, follow, showNotes, showTr }); };
 
   // ——— List ———
+  // Difficulty from the level: starts at A1 = easy, starts at B = hard, the rest (A2–B1) = medium
+  const LEVELS = [["easy", "lvEasy"], ["mid", "lvMid"], ["hard", "lvHard"]];
+  const diffOf = (s) => (/^A1/.test(s.level) ? "easy" : /^B|^C/.test(s.level) ? "hard" : "mid");
+  let lvFilter = "all";
+  try { lvFilter = localStorage.getItem("yeb-sg-level") || "all"; } catch (e) {}
   function listHTML() {
+    const count = (k) => SONGS.filter((s) => diffOf(s) === k).length;
+    const groups = LEVELS.filter(([k]) => count(k));
+    if (lvFilter !== "all" && !count(lvFilter)) lvFilter = "all";
+    const chip = (k, label, n) => `<button type="button" class="sg-lv${lvFilter === k ? " on" : ""}" data-sg="lvl" data-v="${k}" aria-pressed="${lvFilter === k}">${esc(label)} <span>${n}</span></button>`;
+    const shown = SONGS.filter((s) => lvFilter === "all" || diffOf(s) === lvFilter);
     return `<div class="sg-list-head"><h2>${esc(tx("title"))}</h2><p>${esc(tx("intro"))}</p></div>
-      <div class="sg-grid">${SONGS.map((s) => {
+      ${groups.length > 1 ? `<div class="sg-lvs" role="group" aria-label="${esc(tx("lvLabel"))}">${chip("all", tx("lvAll"), SONGS.length)}${groups.map(([k, key]) => chip(k, tx(key), count(k))).join("")}</div>` : ""}
+      <div class="sg-grid">${shown.map((s) => {
         const b = load(s.id);
         return `<button type="button" class="sg-card" data-sg="open" data-id="${esc(s.id)}">
           <span class="sg-thumb"><img src="https://i.ytimg.com/vi/${esc(s.video || s.yt)}/mqdefault.jpg" alt="" loading="lazy"><span class="sg-play-ico">${svg(IC.play)}</span></span>
@@ -1077,6 +1088,7 @@
       const g = $(".sg-gloss");
       switch (act) {
         case "open": song = SONGS.find((s) => s.id === b.dataset.id) || null; book = song ? load(song.id) : blank(); editing = false; setView("lyrics"); prac = null; lrcState = ""; openTr.clear(); renderAll(); scrollTo({ top: host.getBoundingClientRect().top + scrollY - 70 }); opts.onNav && opts.onNav(song && song.id); break;
+        case "lvl": lvFilter = b.dataset.v; try { localStorage.setItem("yeb-sg-level", lvFilter); } catch (e) {} renderAll(); break;
         case "back": song = null; renderAll(); opts.onNav && opts.onNav(null); break;
         case "exercises": opts.onExercises && opts.onExercises(song.practice); break;
         case "view": setView(b.dataset.v); renderMain(); if (view !== "lyrics") { const bar = $(".sg-bar2"); if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start" }); } break;

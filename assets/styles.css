@@ -1723,3 +1723,17 @@ html.sg-open .bw-fab { bottom: 130px; }
   .bd-title { flex: 1 1 40px; min-width: 0; }
   .bd-pages .bd-b.sm, .bd-zoom .bd-b.sm { width: 30px; }
 }
+
+/* Songs: difficulty filter */
+.sg-lvs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.sg-lv { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 14px var(--font-body); cursor: pointer; }
+.sg-lv span { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: var(--bg-soft); color: var(--muted); font-size: 12px; text-align: center; }
+.sg-lv:hover { border-color: var(--brand); }
+.sg-lv.on { background: var(--solid); border-color: var(--solid); color: #fff; }
+.sg-lv.on span { background: rgba(255, 255, 255, .2); color: #fff; }
+@media (max-width: 640px) {
+  .sg-lvs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; margin: 0 -16px 14px; padding: 0 16px; }
+  .sg-lvs::-webkit-scrollbar { display: none; }
+  .sg-lv { flex: none; min-height: 36px; padding: 5px 13px; font-size: 14px; gap: 5px; }
+  .sg-lv span { display: none; }
+}
