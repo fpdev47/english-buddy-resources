@@ -189,17 +189,28 @@ Publicado con GitHub Pages desde la rama `main`: cada cambio que subas se public
   cualquier ejercicio. La ventana se mueve arrastrando la barra, cambia de tamaño por las esquinas,
   se agranda o achica con ⤢ y se esconde con −. «Abrir a página completa» lleva a la pestaña.
 
-Herramientas: seleccionar/mover (V), lápiz (P), texto S/M/L (T), post-its de 4 colores (N),
-cuadros con esquinas redondeadas sin relleno, con relleno suave o sólido (R), líneas y flechas (L),
-imágenes (pegar una captura con Ctrl/⌘+V, arrastrar un archivo o el botón). 5 colores.
-Un toque sobre un texto o post-it ya seleccionado (o doble clic) permite escribir en él.
-Mientras escribes, selecciona unas palabras y elige un color o S/M/L: solo esas palabras cambian.
-Sin palabras seleccionadas (o con la caja seleccionada), el color y el tamaño cambian toda la caja.
-Selección múltiple como en el escritorio: arrastrar un rectángulo sobre la página vacía, Shift/⌘-clic
-para sumar o quitar, ⌘A para todo; luego mover, duplicar, cambiar color o borrar todo junto.
-En la pestaña Board solo quedan las pestañas arriba y la pizarra ocupa el resto de la ventana.
-Deshacer/rehacer, duplicar (⌘D), copiar/pegar elementos, borrar (Supr), flechas para mover.
-Varias páginas; **PDF** descarga todas las páginas (A4 horizontal), generado en el navegador sin librerías.
+**Lienzo infinito:** cada página sigue hacia cualquier lado. Moverse: rueda o trackpad, espacio + arrastrar,
+botón del medio, o un dedo sobre el fondo en el celular. Zoom: Ctrl/⌘ + rueda, pellizcar, − / + abajo
+(el % abajo = ver todo, ⇧1). Al escribir en una ventana chica la pizarra se acerca sola para que se lea
+y sigue al cursor.
+
+Herramientas: seleccionar/mover (V), lápiz (P), texto S/M/L (T; doble clic en el fondo también escribe),
+post-its de 5 colores (N, crecen con el texto), formas (R): cuadro, óvalo o rombo, sin relleno, suave o
+sólido, con texto adentro (doble clic); flechas y líneas (A/L): si empiezan o terminan sobre una forma,
+post-it, texto o imagen quedan **pegadas** y la siguen al moverla. Imágenes: pegar con Ctrl/⌘+V, arrastrar
+un archivo o el botón. Puntero rojo (K).
+
+- El texto sigue en **una sola línea** mientras escribes; baja de línea solo con Enter o si le das un ancho
+  con el punto de la derecha.
+- Mientras escribes, selecciona unas palabras y elige color, S/M/L, **B**, U (subrayado) o S (tachado):
+  solo esas palabras cambian. Sin palabras seleccionadas, se aplica a toda la caja. ⌘B / ⌘U también.
+- Al seleccionar aparece una barrita encima: traer al frente ( ] ), enviar al fondo ( [ ), agrupar /
+  desagrupar (⌘G / ⇧⌘G), copiar (⌘C), duplicar (⌘D) y borrar (Supr). Pegar: ⌘V o el botón de arriba.
+  Clic derecho sobre un elemento también lo selecciona.
+- Selección múltiple: arrastrar un rectángulo sobre el fondo, Shift/⌘-clic, ⌘A. Un grupo se selecciona entero.
+- Páginas: ‹ › y + abajo; el botón de la papelera borra **esta página** o **todas** (empieza una pizarra vacía).
+- **PDF**: esta página o todas en un solo archivo. Cada página del PDF abarca todo lo dibujado en ella.
+- Deshacer/rehacer (⌘Z / ⇧⌘Z), flechas del teclado para mover. Lo escrito se guarda mientras escribes.
 
 Se guarda en el navegador del profesor (`yeb-board`). Las imágenes se reducen a 1600 px; si el
 almacenamiento se llena, la pizarra lo avisa: descargar el PDF y empezar una pizarra nueva.
@@ -229,7 +240,7 @@ En **Students → Progress**, cada estudiante tiene el botón **View as …**: a
 
 ## Pizarra en pantalla completa
 
-El botón de las cuatro esquinas (junto a PDF) pone la pizarra en pantalla completa; **Esc** sale.
+El botón de las cuatro esquinas (junto a PDF) pone la pizarra en pantalla completa; **Esc** sale (no aparece en pantallas angostas).
 
 ## Canciones (#canciones)
 

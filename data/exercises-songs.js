@@ -239,5 +239,103 @@
       a: ["I think robots will do a lot of jobs.", "I don't think people will live on Mars.", "Cars will probably fly."] }
   ]);
 
-  window.YEB_EXERCISES.push(care, night, end, shiv, fc);
+  // ——— Calvin Harris ft. John Newman · Blame ———
+  const blame = T("song-blame", ["Canción: Blame (Calvin Harris)", "Song: Blame (Calvin Harris)"], "A2–B1",
+    ["Imperativos, blame something on someone y pronombres objeto con una canción.", "Imperatives, blame something on someone and object pronouns with a song."], [
+    S(["Comprensión", "Comprehension"], ["Escucha la canción y elige la mejor respuesta.", "Listen to the song and choose the best answer."], [
+      M(["¿De qué trata la canción?", "What is the song about?"], "Someone who did something wrong and doesn't want the blame", ["A trip to the mountains", "A birthday party for a friend", "A person looking for a new job"], ["Hizo algo malo y no quiere aceptar la culpa.", "He did something wrong and doesn't want to accept the blame."]),
+      M(["¿A qué le echa la culpa el cantante?", "What does the singer blame?"], "The night and the atmosphere", ["His mother", "His car", "The weather forecast"], ["Culpa a la noche y al ambiente, no a sí mismo.", "He blames the night and the atmosphere, not himself."]),
+      M(["¿Cómo se siente probablemente su pareja?", "How does his partner probably feel?"], "Hurt and angry", ["Bored", "Very proud", "Hungry and tired"], ["Él la lastimó, así que está dolida y enojada.", "He hurt her, so she's hurt and angry."]),
+      M(["¿Qué tipo de música es?", "What kind of music is it?"], "Electronic dance music", ["Classical music", "Country music", "Jazz"], ["Calvin Harris es DJ y productor de música electrónica.", "Calvin Harris is an electronic music DJ and producer."]),
+      M(["«It wasn't my fault» significa…", "“It wasn't my fault” means…"], "No fue mi culpa", ["No fue mi falta de tiempo", "No me gustó", "No lo encontré"], ["fault = culpa.", "fault = when something bad is your responsibility."])
+    ]),
+    S(["Gramática: el imperativo", "Grammar: the imperative"], [
+      "El imperativo da órdenes o consejos: verbo en forma base (Blame it on the night). Negativo: Don't + verbo (Don't blame me). Sin sujeto.",
+      "The imperative gives orders or advice: base verb (Blame it on the night). Negative: Don't + verb (Don't blame me). No subject."
+    ], [
+      M("___ me, it was the music!", "Don't blame", ["Not blame", "Doesn't blame"], ["Imperativo negativo: Don't + verbo.", "Negative imperative: Don't + verb."], { "Doesn't blame": ["El imperativo siempre usa don't, nunca doesn't.", "The imperative always uses don't, never doesn't."] }),
+      M(["¿Cuál es un imperativo?", "Which one is an imperative?"], "Close the door, please.", ["You close the door.", "She closes the door."], ["Empieza con el verbo y no tiene sujeto.", "It starts with the verb and has no subject."]),
+      M("___ angry with me. I'm sorry!", "Don't be", ["Not be", "Don't are"], ["Con be: Don't be + adjetivo.", "With be: Don't be + adjective."], { "Don't are": ["Después de don't va la forma base: be.", "After don't use the base form: be."] }),
+      W(["___ (call) me tomorrow, OK?", "___ (call) me tomorrow, OK?"], ["call"], ["Imperativo = forma base: Call me tomorrow.", "Imperative = base form: Call me tomorrow."]),
+      W(["___ (not / tell) anyone my secret!", "___ (not / tell) anyone my secret!"], ["don't tell", "do not tell"], ["Negativo: Don't tell…", "Negative: Don't tell…"])
+    ]),
+    S(["Gramática: blame + pronombres objeto", "Grammar: blame + object pronouns"], [
+      "blame someone (culpar a alguien) / blame something on someone (echarle la culpa de algo a alguien). Después del verbo van los pronombres objeto: me, you, him, her, it, us, them.",
+      "blame someone / blame something on someone. After the verb use object pronouns: me, you, him, her, it, us, them."
+    ], [
+      M("Don't blame ___. It wasn't my idea!", "me", ["I", "my"], ["Después del verbo → me.", "After the verb → me."], { "I": ["I es sujeto. Después del verbo va me.", "I is a subject. After the verb use me."] }),
+      M("She broke the glass, but she blamed it ___ her brother.", "on", ["at", "to"], ["blame something on someone.", "blame something on someone."]),
+      M("They lost the game and blamed ___ (the referee).", "him", ["he", "his"], ["the referee = him (objeto).", "the referee = him (object)."]),
+      M("Our team was late. The boss blamed ___.", "us", ["we", "our"], ["we → us después del verbo.", "we → us after the verb."]),
+      W(["I lost your book. You can blame ___ . (yo)", "I lost your book. You can blame ___ ."], ["me"], ["Pronombre objeto de I → me.", "Object pronoun of I → me."])
+    ]),
+    S(["Vocabulario: culpa y emociones", "Vocabulary: blame and feelings"], ["Elige el significado.", "Choose the meaning."], [
+      M("to blame", "culpar", ["llamar", "brillar"], ["Don't blame me = no me culpes.", "blame = say someone caused a problem."]),
+      M("fault", "culpa", ["falda", "fiesta"], ["It's my fault = es mi culpa.", "fault = responsibility for something bad."]),
+      M("to hurt someone", "lastimar a alguien", ["cuidar a alguien", "abrazar a alguien"], ["hurt = causar dolor.", "hurt = cause pain."]),
+      M("darkness", "oscuridad", ["tristeza", "distancia"], ["dark + -ness.", "dark + -ness."]),
+      M("to lose control", "perder el control", ["perder el autobús", "ganar el control"], ["lose = perder.", "lose control = stop controlling what you do."])
+    ])
+  ]);
+  blame.speaking = speak([
+    { q: "When was the last time you blamed something else for a problem?", hint: ["I blamed… on… / It was because of…", "I blamed… on… / It was because of…"],
+      a: ["I was late and I blamed it on the traffic.", "I blamed my phone because I didn't hear the alarm.", "I never blame other things, I say it's my fault."] },
+    { q: "Is it easy for you to say “It was my fault”? Why?", hint: ["Yes, because… / No, because…", "Yes, because… / No, because…"],
+      a: ["Yes, because I prefer to be honest.", "No, because I feel embarrassed.", "It depends on the situation."] },
+    { q: "Give three tips (imperatives) to a friend who made a mistake.", hint: ["Say sorry… / Don't…", "Say sorry… / Don't…"],
+      a: ["Say sorry and be honest.", "Don't blame other people.", "Talk to them and fix the problem."] },
+    { q: "Do you like dance music? Where do you listen to it?", hint: ["I love… / I don't really like…", "I love… / I don't really like…"],
+      a: ["Yes, I listen to it at the gym.", "I like it at parties, not at home.", "Not really, I prefer rock."] }
+  ]);
+
+  // ——— Chicago · If You Leave Me Now ———
+  const iylmn = T("song-if-you-leave-me-now", ["Canción: If You Leave Me Now (Chicago)", "Song: If You Leave Me Now (Chicago)"], "A2–B1",
+    ["Primer condicional, please + imperativo y vocabulario del amor con una canción.", "First conditional, please + imperative and love vocabulary with a song."], [
+    S(["Comprensión", "Comprehension"], ["Escucha la canción y elige la mejor respuesta.", "Listen to the song and choose the best answer."], [
+      M(["¿Qué le pide el cantante a su pareja?", "What does the singer ask his partner?"], "Not to leave him", ["To call him later", "To buy a new house", "To go to a concert"], ["Le pide que no se vaya.", "He asks her not to leave."]),
+      M(["Según él, ¿qué pasará si ella se va?", "According to him, what will happen if she leaves?"], "She'll take away the most important part of him", ["He'll move to another city", "He'll find a new girlfriend", "He'll be happy"], ["Si se va, se lleva la parte más importante de él.", "If she leaves, she takes the most important part of him."]),
+      M(["¿Cómo describe su amor?", "How does he describe their love?"], "Special and hard to find", ["Boring and easy", "New and short", "Funny and silly"], ["Un amor así es difícil de encontrar.", "A love like theirs is hard to find."]),
+      M(["¿Qué tipo de canción es?", "What kind of song is it?"], "A slow romantic ballad", ["A fast dance song", "A rap song", "A children's song"], ["Es una balada lenta de 1976.", "It's a slow ballad from 1976."]),
+      M(["¿Cómo se siente el cantante?", "How does the singer feel?"], "Sad and worried", ["Angry and loud", "Excited and happy", "Bored"], ["Está triste y preocupado por perderla.", "He's sad and worried about losing her."])
+    ]),
+    S(["Gramática: el primer condicional", "Grammar: the first conditional"], [
+      "Primer condicional = algo posible en el futuro y su resultado: If + presente simple, will / 'll + verbo. If you leave, I'll be sad. La parte con if puede ir al final: I'll be sad if you leave.",
+      "First conditional = a possible future situation and its result: If + present simple, will / 'll + verb. If you leave, I'll be sad. The if part can go at the end: I'll be sad if you leave."
+    ], [
+      M("If you ___ me now, I'll be very sad.", "leave", ["will leave", "left"], ["Después de if → presente simple.", "After if → present simple."], { "will leave": ["No se usa will después de if: If you leave…", "Don't use will after if: If you leave…"] }),
+      M("If it rains tomorrow, we ___ at home.", "'ll stay", ["stay", "stayed"], ["Resultado → will / 'll + verbo.", "Result → will / 'll + verb."]),
+      M("She ___ the bus if she doesn't hurry.", "will miss", ["misses", "is miss"], ["Resultado futuro → will miss.", "Future result → will miss."]),
+      M(["¿Cuál es correcta?", "Which one is correct?"], "If he calls, I'll answer.", ["If he will call, I'll answer.", "If he calls, I answer tomorrow."], ["if + presente, will + verbo.", "if + present, will + verb."]),
+      W(["If you ___ (study), you'll pass the test.", "If you ___ (study), you'll pass the test."], ["study"], ["Después de if → presente: study.", "After if → present: study."]),
+      W(["If we leave now, we ___ (arrive) on time.", "If we leave now, we ___ (arrive) on time."], ["will arrive", "'ll arrive"], ["Resultado → will arrive.", "Result → will arrive."])
+    ]),
+    S(["Gramática: please + imperativo", "Grammar: please + imperative"], [
+      "Para pedir algo con amabilidad: Please + verbo (Please stay). Negativo: Please don't + verbo (Please don't go). Also: Don't go, please.",
+      "To ask for something politely: Please + verb (Please stay). Negative: Please don't + verb (Please don't go). Also: Don't go, please."
+    ], [
+      M("Please ___ go. I need you here.", "don't", ["not", "doesn't"], ["Please don't + verbo.", "Please don't + verb."], { "not": ["Hace falta don't: Please don't go.", "You need don't: Please don't go."] }),
+      M("Please ___ with me tonight.", "stay", ["staying", "to stay"], ["Después de please → forma base.", "After please → base form."]),
+      M(["¿Cuál es la forma más amable?", "Which one is the most polite?"], "Please wait for me.", ["Wait me.", "You wait."], ["please + verbo + for me.", "please + verb + for me."]),
+      W(["Please ___ (not / cry). Everything will be OK.", "Please ___ (not / cry). Everything will be OK."], ["don't cry", "do not cry"], ["Please don't cry.", "Please don't cry."])
+    ]),
+    S(["Vocabulario: amor y despedidas", "Vocabulary: love and goodbyes"], ["Elige el significado.", "Choose the meaning."], [
+      M("to leave someone", "dejar a alguien", ["llevar a alguien", "llamar a alguien"], ["leave = irse / dejar.", "leave = go away from someone."], { "llevar a alguien": ["Ojo: llevar es take. leave es dejar o irse.", "Careful: llevar is take. leave is dejar / irse."] }),
+      M("to take away", "llevarse, quitar", ["tomar el desayuno", "tomar una foto"], ["take away = quitar o llevarse algo.", "take away = remove something."]),
+      M("hard to find", "difícil de encontrar", ["duro de comer", "fácil de ver"], ["hard = difícil aquí.", "hard = difficult here."]),
+      M("to beg", "suplicar, rogar", ["empezar", "pelear"], ["beg = pedir con mucha emoción.", "beg = ask in a very emotional way."]),
+      M("to miss someone", "extrañar a alguien", ["perder a alguien en la calle", "fallar a alguien"], ["I'll miss you = te voy a extrañar.", "I'll miss you = I'll feel sad without you."])
+    ])
+  ]);
+  iylmn.speaking = speak([
+    { q: "What will you do if you have a free day this week?", hint: ["If I have a free day, I'll…", "If I have a free day, I'll…"],
+      a: ["If I have a free day, I'll go to the beach.", "If I have a free day, I'll sleep a lot.", "I'll visit my friends if I have time."] },
+    { q: "What will happen if you don't practice English for a month?", hint: ["If I don't…, I'll…", "If I don't…, I'll…"],
+      a: ["If I don't practice, I'll forget words.", "I'll feel less confident if I stop.", "If I don't practice, my listening will get worse."] },
+    { q: "Do you like old songs from the 70s or 80s? Which ones?", hint: ["I love… / My parents listen to…", "I love… / My parents listen to…"],
+      a: ["Yes, I love classic rock ballads.", "My parents listen to them in the car.", "Not much, I prefer new music."] },
+    { q: "What would you say to someone to ask them to stay?", hint: ["Please don't… / Please stay…", "Please don't… / Please stay…"],
+      a: ["Please don't go, I'll miss you.", "Please stay a little longer.", "If you stay, I'll cook dinner for you."] }
+  ]);
+
+  window.YEB_EXERCISES.push(care, night, end, shiv, fc, blame, iylmn);
 })();

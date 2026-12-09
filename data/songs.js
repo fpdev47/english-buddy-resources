@@ -137,5 +137,53 @@ window.YEB_SONGS = [
         ["Escribe tus planes para el próximo mes con el presente continuo: «Next week I'm…»", "Write your plans for next month with the present continuous: “Next week I'm…”"]
       ]
     }
+  },
+  {
+    id: "blame", hunt: ["neg", "obj", "past", "contr"], title: "Blame", artist: "Calvin Harris ft. John Newman", lrc: { track: "Blame", artist: "Calvin Harris" }, year: 2014, yt: "HJb0VYVtaNc", video: "6ACl8s_tBzE", dur: 213, level: "A2–B1",
+    focus: { es: "Imperativo afirmativo y negativo (blame it… / don't blame…), blame something on someone, pronombres objeto y vocabulario de la noche y las emociones", en: "Positive and negative imperatives (blame it… / don't blame…), blame something on someone, object pronouns and vocabulary about the night and feelings" },
+    about: {
+      es: "Un éxito de música electrónica de 2014. El cantante hizo algo que lastimó a su pareja durante una noche de fiesta y, en vez de aceptar la culpa, le pide que culpe a la noche, a la oscuridad o al ambiente, no a él. Es buena para hablar de responsabilidad y excusas.",
+      en: "A 2014 electronic dance hit. The singer did something that hurt his partner during a night out and, instead of taking the blame, he asks her to blame the night, the darkness or the atmosphere, not him. It's great for talking about responsibility and excuses."
+    },
+    practice: "song-blame",
+    tasks: {
+      before: [
+        ["¿Qué significa «blame»? Da un ejemplo: «Don't blame me, it was…»", "What does “blame” mean? Give an example: “Don't blame me, it was…”"],
+        ["¿Alguna vez culpaste a otra cosa (el tráfico, el clima) por algo que hiciste tú?", "Have you ever blamed something else (traffic, the weather) for something you did?"]
+      ],
+      while: [
+        ["Primera escucha: ¿a quién o a qué quiere culpar el cantante?", "First listen: who or what does the singer want to blame?"],
+        ["Marca cada orden (imperativo) y fíjate si es afirmativa o negativa.", "Highlight every command (imperative) and notice if it's positive or negative."],
+        ["Busca los pronombres objeto (me, it) después de los verbos.", "Find the object pronouns (me, it) after the verbs."]
+      ],
+      after: [
+        ["¿Te parece justo lo que pide el cantante? ¿Por qué?", "Do you think what the singer asks is fair? Why?"],
+        ["Escribe tres excusas con «Blame it on…» y una frase honesta con «It was my fault».", "Write three excuses with “Blame it on…” and one honest sentence with “It was my fault”."]
+      ]
+    }
+  },
+  {
+    id: "if-you-leave-me-now", hunt: ["modal", "subj", "obj", "neg"], title: "If You Leave Me Now", artist: "Chicago", year: 1976, yt: "OaOQdWyN67U", video: "-9_d-sFhmRM", dur: 237, level: "A2–B1",
+    focus: { es: "Primer condicional (if + presente, will / 'll), please + imperativo (please don't go) y vocabulario del amor y las despedidas", en: "First conditional (if + present, will / 'll), please + imperative (please don't go) and vocabulary about love and goodbyes" },
+    about: {
+      es: "Una balada romántica de 1976 que llegó al número 1 en Estados Unidos y el Reino Unido. El cantante le pide a su pareja que no se vaya: si se va ahora, se llevará la parte más importante de él. Recuerda los buenos momentos y dice que un amor así es difícil de encontrar.",
+      en: "A 1976 love ballad that reached number 1 in the US and the UK. The singer begs his partner not to leave: if she leaves now, she'll take away the most important part of him. He remembers the good times and says a love like theirs is hard to find."
+    },
+    practice: "song-if-you-leave-me-now",
+    tasks: {
+      before: [
+        ["Completa: «If you leave me now, I'll…» Inventa tres finales.", "Complete: “If you leave me now, I'll…” Invent three endings."],
+        ["¿Conoces canciones de los años 70? ¿Qué instrumentos crees que vas a oír en una balada?", "Do you know any songs from the 70s? What instruments do you think you'll hear in a ballad?"]
+      ],
+      while: [
+        ["Primera escucha: ¿qué le pide el cantante a su pareja?", "First listen: what does the singer ask his partner?"],
+        ["Marca la frase con if y la parte con will ('ll): es un primer condicional.", "Highlight the sentence with if and the part with will ('ll): it's a first conditional."],
+        ["Usa «Pausa por línea» y repite despacio: la canción es lenta y clara, ideal para pronunciar.", "Turn on “Pause each line” and repeat slowly: the song is slow and clear, perfect for pronunciation."]
+      ],
+      after: [
+        ["¿Crees que la pareja se queda o se va? Escribe el final de la historia.", "Do you think the partner stays or leaves? Write the end of the story."],
+        ["Escribe cinco frases con primer condicional sobre tu semana: «If it rains, I'll…»", "Write five first conditional sentences about your week: “If it rains, I'll…”"]
+      ]
+    }
   }
 ];
