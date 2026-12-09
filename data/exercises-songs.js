@@ -341,5 +341,57 @@
       a: ["Please don't go, I'll miss you.", "Please stay a little longer.", "If you stay, I'll cook dinner for you."] }
   ]);
 
-  window.YEB_EXERCISES.push(care, night, end, shiv, fc, blame, iylmn);
+  // ——— Ricky Montgomery · Mr Loverman ———
+  const lover = T("song-mr-loverman", ["Canción: Mr Loverman (Ricky Montgomery)", "Song: Mr Loverman (Ricky Montgomery)"], "B1–B2",
+    ["Presente continuo para sentimientos, miss, be supposed to y vocabulario de las emociones con una canción.", "Present continuous for feelings, miss, be supposed to and vocabulary about emotions with a song."], [
+    S(["Comprensión", "Comprehension"], ["Escucha la canción y elige la mejor respuesta.", "Listen to the song and choose the best answer."], [
+      M(["¿De qué trata la canción?", "What is the song about?"], "A man who is falling apart after a breakup", ["A man who is planning his wedding", "A trip with friends", "A man who wins a prize"], ["Después de una ruptura, está deshecho y extraña a su pareja.", "After a breakup, he's falling apart and misses his partner."]),
+      M(["¿Qué extraña el cantante?", "What does the singer miss?"], "His lover", ["His old car", "His job", "His hometown"], ["«I miss my lover» = extraño a mi amor.", "“I miss my lover” = he feels sad without the person he loves."]),
+      M(["¿Cómo está su cuerpo al principio?", "How is his body at the beginning?"], "His legs are shaking and he's falling to the floor", ["He's running very fast", "He's sleeping well", "He's dancing happily"], ["Le tiemblan las piernas y va directo al piso.", "His legs are shaking and he's headed for the floor."]),
+      M(["¿Por qué se siente así, en parte?", "Partly, why does he feel like this?"], "He drank too much alcohol", ["He ate too much sugar", "He ran a marathon", "He didn't sleep for a week"], ["La letra menciona el alcohol.", "The lyrics mention alcohol."]),
+      M(["¿Qué pregunta hace al final?", "What question does he ask near the end?"], "What he's supposed to do without that person", ["Where his keys are", "What time it is", "Who wants to dance"], ["«What am I supposed to do without you?»", "“What am I supposed to do without you?”"]),
+      M(["¿Qué juego de palabras hay en el estribillo?", "What's the wordplay in the chorus?"], "“lover, man” and “loverman” sound almost the same", ["“man” and “moon” rhyme", "He says his name backwards", "He sings in two languages"], ["«my lover, man» (hablándole a alguien) y «my loverman» (mi hombre amado) suenan igual.", "“my lover, man” (talking to someone) and “my loverman” sound the same."])
+    ]),
+    S(["Gramática: presente continuo para lo que sientes ahora", "Grammar: present continuous for what you feel now"], [
+      "am / is / are + verbo-ing describe lo que está pasando ahora mismo, también en el cuerpo o en las emociones: I'm shaking. You're cracking up. My head is spinning.",
+      "am / is / are + verb-ing describes what is happening right now, also in your body or your feelings: I'm shaking. You're cracking up. My head is spinning."
+    ], [
+      M("Look at me! My hands ___ .", "are shaking", ["shake", "is shaking"], ["Ahora mismo + plural (hands) → are shaking.", "Right now + plural (hands) → are shaking."], { "is shaking": ["hands es plural → are.", "hands is plural → are."] }),
+      M("I can't talk now, I ___ .", "'m crying", ["cry", "cried"], ["Algo que pasa en este momento → I'm crying.", "Happening at this moment → I'm crying."]),
+      M(["¿Cuál describe algo que pasa ahora mismo?", "Which one describes something happening right now?"], "She's feeling sad today.", ["She feels sad every Monday.", "She felt sad last year."], ["today + -ing → ahora.", "today + -ing → now."]),
+      M("Why ___ you ___ ? Is something funny?", "are / laughing", ["do / laughing", "are / laugh"], ["Pregunta en presente continuo: Why are you laughing?", "Present continuous question: Why are you laughing?"]),
+      W(["My heart ___ (beat) so fast right now!", "My heart ___ (beat) so fast right now!"], ["is beating", "'s beating"], ["My heart = it → is beating.", "My heart = it → is beating."]),
+      W(["We ___ (not / sleep) well these days.", "We ___ (not / sleep) well these days."], ["aren't sleeping", "are not sleeping", "'re not sleeping"], ["Negativo: aren't + -ing.", "Negative: aren't + -ing."])
+    ]),
+    S(["Gramática: be supposed to", "Grammar: be supposed to"], [
+      "be supposed to + verbo = lo que se espera, lo planeado o lo que «deberías» hacer: I'm supposed to study tonight. What am I supposed to do? (¿Qué se supone que debo hacer?)",
+      "be supposed to + verb = what is expected, planned or what you “should” do: I'm supposed to study tonight. What am I supposed to do?"
+    ], [
+      M("What am I ___ to do without you?", "supposed", ["suppose", "supposing"], ["La forma es be + supposed to.", "The form is be + supposed to."], { "suppose": ["Se dice «supposed» (con -d), aunque casi no se oye.", "It's “supposed” (with -d), even if you can't hear it."] }),
+      M("The class ___ supposed to start at 8, but the teacher is late.", "is", ["does", "has"], ["be supposed to → is supposed to.", "be supposed to → is supposed to."]),
+      M("You ___ supposed to use your phone in the exam.", "aren't", ["don't", "not"], ["Negativo: aren't supposed to = no se debe.", "Negative: aren't supposed to = it's not allowed."]),
+      M(["«I'm supposed to call my mom» significa…", "“I'm supposed to call my mom” means…"], "Se supone que tengo que llamar a mi mamá", ["Supongo que llamé a mi mamá", "Mi mamá me va a llamar"], ["Es algo que debo hacer (lo esperan de mí).", "It's something I should do (it's expected)."]),
+      W(["We ___ supposed to be here at 9. We're late!", "We ___ supposed to be here at 9. We're late!"], ["were", "are"], ["En pasado: were supposed to; en presente: are supposed to.", "Past: were supposed to; present: are supposed to."])
+    ]),
+    S(["Vocabulario: emociones y cuerpo", "Vocabulary: feelings and the body"], ["Elige el significado.", "Choose the meaning."], [
+      M("to miss someone", "extrañar a alguien", ["perder a alguien", "equivocarse con alguien"], ["I miss my lover = extraño a mi amor. (I missed the bus = perdí el bus.)", "miss someone = feel sad without them."], { "perder a alguien": ["Con personas, miss = extrañar. «Perder el bus» sí es miss the bus.", "With people, miss = extrañar. “Miss the bus” is perder el bus."] }),
+      M("to crack up", "derrumbarse (o reírse sin parar)", ["arreglar algo", "subir rápido"], ["Depende del contexto: llorar/derrumbarse o reír mucho.", "It depends: fall apart, or laugh a lot."]),
+      M("shattered", "hecho pedazos", ["muy contento", "bien vestido"], ["Como un vidrio roto: «I've shattered».", "Like broken glass."]),
+      M("daft", "tonto, atontado", ["valiente", "rápido"], ["Palabra informal (muy británica).", "Informal word: silly."]),
+      M("to shake", "temblar, sacudir", ["compartir", "cocinar"], ["I've got this shake in my legs = me tiemblan las piernas.", "shake = move quickly from side to side."]),
+      M("my lover", "mi amor, mi pareja", ["mi amante de la música", "mi amigo"], ["lover = la persona que amas (pareja).", "lover = the person you love (partner)."])
+    ])
+  ]);
+  lover.speaking = speak([
+    { q: "Who or what do you miss? Why?", hint: ["I miss… because… / I really miss…", "I miss… because… / I really miss…"],
+      a: ["I miss my grandmother because she lives far away.", "I miss my old school friends.", "I really miss the food from my country."] },
+    { q: "How are you feeling right now? Use the present continuous.", hint: ["Right now I'm feeling… / I'm thinking about…", "Right now I'm feeling… / I'm thinking about…"],
+      a: ["Right now I'm feeling a bit tired.", "I'm feeling happy because I'm learning a song.", "I'm thinking about my weekend plans."] },
+    { q: "What are you supposed to do this week that you don't want to do?", hint: ["I'm supposed to…, but…", "I'm supposed to…, but…"],
+      a: ["I'm supposed to clean my room, but I'm lazy.", "I'm supposed to go to the dentist.", "I'm supposed to finish a project at work."] },
+    { q: "What advice would you give to someone after a breakup?", hint: ["You should… / Don't… / Try to…", "You should… / Don't… / Try to…"],
+      a: ["You should talk to your friends.", "Don't call your ex every day.", "Try to do things you enjoy."] }
+  ]);
+
+  window.YEB_EXERCISES.push(care, night, end, shiv, fc, blame, iylmn, lover);
 })();

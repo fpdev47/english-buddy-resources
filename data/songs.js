@@ -187,5 +187,30 @@ window.YEB_SONGS = [
         ["Escribe cinco frases con primer condicional sobre tu semana: «If it rains, I'll…»", "Write five first conditional sentences about your week: “If it rains, I'll…”"]
       ]
     }
+  },
+  {
+    id: "mr-loverman", hunt: ["ing", "contr", "subj", "poss"], title: "Mr Loverman", artist: "Ricky Montgomery", year: 2016, yt: "MxXM3H2VGy4", video: "DPn1jwz3Wqk", dur: 217, level: "B1–B2",
+    focus: { es: "Presente continuo para describir cómo te sientes ahora (I'm cramping up, you're cracking up), miss = extrañar, be supposed to y vocabulario de las emociones y del cuerpo", en: "Present continuous to describe how you feel right now (I'm cramping up, you're cracking up), miss = feel sad without someone, be supposed to and vocabulary about feelings and the body" },
+    about: {
+      es: "Canción indie de 2016 que se volvió viral en TikTok en 2020. Después de una ruptura, el cantante está deshecho: tomó de más, le tiemblan las piernas, se siente roto en mil pedazos y extraña a su pareja. Se pregunta qué se supone que debe hacer sin esa persona. Tiene vocabulario exigente, ideal para B1–B2.",
+      en: "A 2016 indie song that went viral on TikTok in 2020. After a breakup, the singer is falling apart: he drank too much, his legs are shaking, he feels shattered and he misses his partner. He wonders what he's supposed to do without that person. The vocabulary is challenging, great for B1–B2."
+    },
+    practice: "song-mr-loverman",
+    tasks: {
+      before: [
+        ["¿Qué significa «I miss you»? ¿Y «I missed the bus»? ¿Cuál es la diferencia?", "What does “I miss you” mean? And “I missed the bus”? What's the difference?"],
+        ["El título es «Mr Loverman». ¿Qué tipo de persona imaginas? ¿Feliz o triste?", "The title is “Mr Loverman”. What kind of person do you imagine? Happy or sad?"]
+      ],
+      while: [
+        ["Primera escucha: ¿cómo se siente el cantante? Escribe tres adjetivos en una nota.", "First listen: how does the singer feel? Write three adjectives in a note."],
+        ["Marca los verbos en presente continuo (-ing) que describen lo que le pasa ahora mismo.", "Highlight the present continuous verbs (-ing) that describe what is happening to him right now."],
+        ["Busca la pregunta con «supposed to» al final. ¿Qué quiere decir?", "Find the question with “supposed to” near the end. What does it mean?"],
+        ["Escucha el estribillo: «lover, man» y «loverman» suenan casi igual. ¿Qué juego de palabras hay?", "Listen to the chorus: “lover, man” and “loverman” sound almost the same. What's the wordplay?"]
+      ],
+      after: [
+        ["¿Qué le dirías a un amigo que se siente como el cantante? Da tres consejos.", "What would you tell a friend who feels like the singer? Give three pieces of advice."],
+        ["Describe cómo te sientes hoy con el presente continuo: «Today I'm feeling…, I'm thinking about…»", "Describe how you feel today with the present continuous: “Today I'm feeling…, I'm thinking about…”"]
+      ]
+    }
   }
 ];
